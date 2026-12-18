@@ -1,0 +1,361 @@
+city,segment,month,index,basis,confidence
+Kochi,1 Arts/crafts,1,1.07,calendar,low
+Kochi,1 Arts/crafts,2,1.07,calendar,low
+Kochi,1 Arts/crafts,3,0.92,calendar,low
+Kochi,1 Arts/crafts,4,1.05,calendar,low
+Kochi,1 Arts/crafts,5,1.27,calendar,low
+Kochi,1 Arts/crafts,6,0.85,calendar,low
+Kochi,1 Arts/crafts,7,0.76,calendar,low
+Kochi,1 Arts/crafts,8,0.81,calendar,low
+Kochi,1 Arts/crafts,9,0.87,calendar,low
+Kochi,1 Arts/crafts,10,1.02,calendar,low
+Kochi,1 Arts/crafts,11,1.12,calendar,low
+Kochi,1 Arts/crafts,12,1.17,calendar,low
+Kochi,2 Professional masterclasses,1,1.16,calendar,low
+Kochi,2 Professional masterclasses,2,1.16,calendar,low
+Kochi,2 Professional masterclasses,3,0.86,calendar,low
+Kochi,2 Professional masterclasses,4,0.96,calendar,low
+Kochi,2 Professional masterclasses,5,0.96,calendar,low
+Kochi,2 Professional masterclasses,6,1.06,calendar,low
+Kochi,2 Professional masterclasses,7,1.06,calendar,low
+Kochi,2 Professional masterclasses,8,1.06,calendar,low
+Kochi,2 Professional masterclasses,9,1.06,calendar,low
+Kochi,2 Professional masterclasses,10,0.91,calendar,low
+Kochi,2 Professional masterclasses,11,0.96,calendar,low
+Kochi,2 Professional masterclasses,12,0.81,calendar,low
+Kochi,3 Software/technical,1,1.11,calendar,low
+Kochi,3 Software/technical,2,1.11,calendar,low
+Kochi,3 Software/technical,3,0.91,calendar,low
+Kochi,3 Software/technical,4,0.91,calendar,low
+Kochi,3 Software/technical,5,0.96,calendar,low
+Kochi,3 Software/technical,6,1.01,calendar,low
+Kochi,3 Software/technical,7,1.06,calendar,low
+Kochi,3 Software/technical,8,1.06,calendar,low
+Kochi,3 Software/technical,9,1.06,calendar,low
+Kochi,3 Software/technical,10,0.96,calendar,low
+Kochi,3 Software/technical,11,1.01,calendar,low
+Kochi,3 Software/technical,12,0.86,calendar,low
+Kochi,4 Fitness/wellness,1,1.37,calendar,med
+Kochi,4 Fitness/wellness,2,1.16,calendar,low
+Kochi,4 Fitness/wellness,3,1.0,calendar,low
+Kochi,4 Fitness/wellness,4,0.9,calendar,low
+Kochi,4 Fitness/wellness,5,0.9,calendar,low
+Kochi,4 Fitness/wellness,6,1.07,calendar,low
+Kochi,4 Fitness/wellness,7,0.79,calendar,low
+Kochi,4 Fitness/wellness,8,0.79,calendar,low
+Kochi,4 Fitness/wellness,9,0.95,calendar,low
+Kochi,4 Fitness/wellness,10,1.0,calendar,low
+Kochi,4 Fitness/wellness,11,1.06,calendar,low
+Kochi,4 Fitness/wellness,12,1.0,calendar,low
+Kochi,5 Hobby learning,1,1.03,calendar,low
+Kochi,5 Hobby learning,2,1.08,calendar,low
+Kochi,5 Hobby learning,3,0.87,calendar,low
+Kochi,5 Hobby learning,4,1.05,calendar,low
+Kochi,5 Hobby learning,5,1.27,calendar,low
+Kochi,5 Hobby learning,6,0.86,calendar,low
+Kochi,5 Hobby learning,7,0.77,calendar,low
+Kochi,5 Hobby learning,8,0.81,calendar,low
+Kochi,5 Hobby learning,9,0.88,calendar,low
+Kochi,5 Hobby learning,10,1.03,calendar,low
+Kochi,5 Hobby learning,11,1.13,calendar,low
+Kochi,5 Hobby learning,12,1.23,calendar,low
+Kochi,6 Niche experiences,1,1.32,calendar,low
+Kochi,6 Niche experiences,2,1.26,calendar,low
+Kochi,6 Niche experiences,3,1.05,calendar,low
+Kochi,6 Niche experiences,4,0.84,calendar,low
+Kochi,6 Niche experiences,5,0.79,calendar,low
+Kochi,6 Niche experiences,6,0.59,calendar,low
+Kochi,6 Niche experiences,7,0.63,calendar,low
+Kochi,6 Niche experiences,8,0.67,calendar,low
+Kochi,6 Niche experiences,9,0.85,calendar,low
+Kochi,6 Niche experiences,10,1.16,calendar,low
+Kochi,6 Niche experiences,11,1.32,calendar,low
+Kochi,6 Niche experiences,12,1.51,calendar,low
+Bengaluru,1 Arts/crafts,1,1.05,calendar,low
+Bengaluru,1 Arts/crafts,2,1.05,calendar,low
+Bengaluru,1 Arts/crafts,3,0.9,calendar,low
+Bengaluru,1 Arts/crafts,4,0.95,calendar,low
+Bengaluru,1 Arts/crafts,5,1.15,calendar,low
+Bengaluru,1 Arts/crafts,6,0.95,calendar,low
+Bengaluru,1 Arts/crafts,7,0.85,calendar,low
+Bengaluru,1 Arts/crafts,8,0.9,calendar,low
+Bengaluru,1 Arts/crafts,9,0.95,calendar,low
+Bengaluru,1 Arts/crafts,10,1.0,calendar,low
+Bengaluru,1 Arts/crafts,11,1.1,calendar,low
+Bengaluru,1 Arts/crafts,12,1.15,calendar,low
+Bengaluru,2 Professional masterclasses,1,1.16,calendar,low
+Bengaluru,2 Professional masterclasses,2,1.16,calendar,low
+Bengaluru,2 Professional masterclasses,3,0.86,calendar,low
+Bengaluru,2 Professional masterclasses,4,0.96,calendar,low
+Bengaluru,2 Professional masterclasses,5,0.96,calendar,low
+Bengaluru,2 Professional masterclasses,6,1.06,calendar,low
+Bengaluru,2 Professional masterclasses,7,1.06,calendar,low
+Bengaluru,2 Professional masterclasses,8,1.06,calendar,low
+Bengaluru,2 Professional masterclasses,9,1.06,calendar,low
+Bengaluru,2 Professional masterclasses,10,0.91,calendar,low
+Bengaluru,2 Professional masterclasses,11,0.96,calendar,low
+Bengaluru,2 Professional masterclasses,12,0.81,calendar,low
+Bengaluru,3 Software/technical,1,1.11,calendar,low
+Bengaluru,3 Software/technical,2,1.11,calendar,low
+Bengaluru,3 Software/technical,3,0.91,calendar,low
+Bengaluru,3 Software/technical,4,0.91,calendar,low
+Bengaluru,3 Software/technical,5,0.96,calendar,low
+Bengaluru,3 Software/technical,6,1.01,calendar,low
+Bengaluru,3 Software/technical,7,1.06,calendar,low
+Bengaluru,3 Software/technical,8,1.06,calendar,low
+Bengaluru,3 Software/technical,9,1.06,calendar,low
+Bengaluru,3 Software/technical,10,0.96,calendar,low
+Bengaluru,3 Software/technical,11,1.01,calendar,low
+Bengaluru,3 Software/technical,12,0.86,calendar,low
+Bengaluru,4 Fitness/wellness,1,1.33,calendar,med
+Bengaluru,4 Fitness/wellness,2,1.13,calendar,low
+Bengaluru,4 Fitness/wellness,3,0.97,calendar,low
+Bengaluru,4 Fitness/wellness,4,0.87,calendar,low
+Bengaluru,4 Fitness/wellness,5,0.87,calendar,low
+Bengaluru,4 Fitness/wellness,6,1.18,calendar,low
+Bengaluru,4 Fitness/wellness,7,0.87,calendar,low
+Bengaluru,4 Fitness/wellness,8,0.87,calendar,low
+Bengaluru,4 Fitness/wellness,9,0.92,calendar,low
+Bengaluru,4 Fitness/wellness,10,0.97,calendar,low
+Bengaluru,4 Fitness/wellness,11,1.03,calendar,low
+Bengaluru,4 Fitness/wellness,12,0.97,calendar,low
+Bengaluru,5 Hobby learning,1,1.0,calendar,low
+Bengaluru,5 Hobby learning,2,1.05,calendar,low
+Bengaluru,5 Hobby learning,3,0.85,calendar,low
+Bengaluru,5 Hobby learning,4,0.95,calendar,low
+Bengaluru,5 Hobby learning,5,1.15,calendar,low
+Bengaluru,5 Hobby learning,6,0.95,calendar,low
+Bengaluru,5 Hobby learning,7,0.85,calendar,low
+Bengaluru,5 Hobby learning,8,0.9,calendar,low
+Bengaluru,5 Hobby learning,9,0.95,calendar,low
+Bengaluru,5 Hobby learning,10,1.0,calendar,low
+Bengaluru,5 Hobby learning,11,1.1,calendar,low
+Bengaluru,5 Hobby learning,12,1.21,calendar,low
+Bengaluru,6 Niche experiences,1,1.25,calendar,low
+Bengaluru,6 Niche experiences,2,1.2,calendar,low
+Bengaluru,6 Niche experiences,3,1.0,calendar,low
+Bengaluru,6 Niche experiences,4,0.8,calendar,low
+Bengaluru,6 Niche experiences,5,0.75,calendar,low
+Bengaluru,6 Niche experiences,6,0.7,calendar,low
+Bengaluru,6 Niche experiences,7,0.83,calendar,low
+Bengaluru,6 Niche experiences,8,0.88,calendar,low
+Bengaluru,6 Niche experiences,9,0.9,calendar,low
+Bengaluru,6 Niche experiences,10,1.1,calendar,low
+Bengaluru,6 Niche experiences,11,1.25,calendar,low
+Bengaluru,6 Niche experiences,12,1.3,calendar,low
+Delhi NCR,1 Arts/crafts,1,1.05,calendar,low
+Delhi NCR,1 Arts/crafts,2,1.05,calendar,low
+Delhi NCR,1 Arts/crafts,3,0.9,calendar,low
+Delhi NCR,1 Arts/crafts,4,0.95,calendar,low
+Delhi NCR,1 Arts/crafts,5,1.15,calendar,low
+Delhi NCR,1 Arts/crafts,6,0.95,calendar,low
+Delhi NCR,1 Arts/crafts,7,0.85,calendar,low
+Delhi NCR,1 Arts/crafts,8,0.9,calendar,low
+Delhi NCR,1 Arts/crafts,9,0.95,calendar,low
+Delhi NCR,1 Arts/crafts,10,1.0,calendar,low
+Delhi NCR,1 Arts/crafts,11,1.1,calendar,low
+Delhi NCR,1 Arts/crafts,12,1.15,calendar,low
+Delhi NCR,2 Professional masterclasses,1,1.16,calendar,low
+Delhi NCR,2 Professional masterclasses,2,1.16,calendar,low
+Delhi NCR,2 Professional masterclasses,3,0.86,calendar,low
+Delhi NCR,2 Professional masterclasses,4,0.96,calendar,low
+Delhi NCR,2 Professional masterclasses,5,0.96,calendar,low
+Delhi NCR,2 Professional masterclasses,6,1.06,calendar,low
+Delhi NCR,2 Professional masterclasses,7,1.06,calendar,low
+Delhi NCR,2 Professional masterclasses,8,1.06,calendar,low
+Delhi NCR,2 Professional masterclasses,9,1.06,calendar,low
+Delhi NCR,2 Professional masterclasses,10,0.91,calendar,low
+Delhi NCR,2 Professional masterclasses,11,0.96,calendar,low
+Delhi NCR,2 Professional masterclasses,12,0.81,calendar,low
+Delhi NCR,3 Software/technical,1,1.11,calendar,low
+Delhi NCR,3 Software/technical,2,1.11,calendar,low
+Delhi NCR,3 Software/technical,3,0.91,calendar,low
+Delhi NCR,3 Software/technical,4,0.91,calendar,low
+Delhi NCR,3 Software/technical,5,0.96,calendar,low
+Delhi NCR,3 Software/technical,6,1.01,calendar,low
+Delhi NCR,3 Software/technical,7,1.06,calendar,low
+Delhi NCR,3 Software/technical,8,1.06,calendar,low
+Delhi NCR,3 Software/technical,9,1.06,calendar,low
+Delhi NCR,3 Software/technical,10,0.96,calendar,low
+Delhi NCR,3 Software/technical,11,1.01,calendar,low
+Delhi NCR,3 Software/technical,12,0.86,calendar,low
+Delhi NCR,4 Fitness/wellness,1,1.38,calendar,med
+Delhi NCR,4 Fitness/wellness,2,1.17,calendar,low
+Delhi NCR,4 Fitness/wellness,3,1.01,calendar,low
+Delhi NCR,4 Fitness/wellness,4,0.9,calendar,low
+Delhi NCR,4 Fitness/wellness,5,0.77,calendar,low
+Delhi NCR,4 Fitness/wellness,6,1.04,calendar,low
+Delhi NCR,4 Fitness/wellness,7,0.9,calendar,low
+Delhi NCR,4 Fitness/wellness,8,0.9,calendar,low
+Delhi NCR,4 Fitness/wellness,9,0.96,calendar,low
+Delhi NCR,4 Fitness/wellness,10,1.01,calendar,low
+Delhi NCR,4 Fitness/wellness,11,0.96,calendar,low
+Delhi NCR,4 Fitness/wellness,12,1.01,calendar,low
+Delhi NCR,5 Hobby learning,1,1.0,calendar,low
+Delhi NCR,5 Hobby learning,2,1.05,calendar,low
+Delhi NCR,5 Hobby learning,3,0.85,calendar,low
+Delhi NCR,5 Hobby learning,4,0.95,calendar,low
+Delhi NCR,5 Hobby learning,5,1.15,calendar,low
+Delhi NCR,5 Hobby learning,6,0.95,calendar,low
+Delhi NCR,5 Hobby learning,7,0.85,calendar,low
+Delhi NCR,5 Hobby learning,8,0.9,calendar,low
+Delhi NCR,5 Hobby learning,9,0.95,calendar,low
+Delhi NCR,5 Hobby learning,10,1.0,calendar,low
+Delhi NCR,5 Hobby learning,11,1.1,calendar,low
+Delhi NCR,5 Hobby learning,12,1.21,calendar,low
+Delhi NCR,6 Niche experiences,1,1.36,calendar,low
+Delhi NCR,6 Niche experiences,2,1.31,calendar,low
+Delhi NCR,6 Niche experiences,3,1.04,calendar,low
+Delhi NCR,6 Niche experiences,4,0.83,calendar,low
+Delhi NCR,6 Niche experiences,5,0.66,calendar,low
+Delhi NCR,6 Niche experiences,6,0.62,calendar,low
+Delhi NCR,6 Niche experiences,7,0.78,calendar,low
+Delhi NCR,6 Niche experiences,8,0.83,calendar,low
+Delhi NCR,6 Niche experiences,9,0.93,calendar,low
+Delhi NCR,6 Niche experiences,10,1.14,calendar,low
+Delhi NCR,6 Niche experiences,11,1.17,calendar,low
+Delhi NCR,6 Niche experiences,12,1.35,calendar,low
+Mumbai,1 Arts/crafts,1,1.07,calendar,low
+Mumbai,1 Arts/crafts,2,1.07,calendar,low
+Mumbai,1 Arts/crafts,3,0.91,calendar,low
+Mumbai,1 Arts/crafts,4,0.97,calendar,low
+Mumbai,1 Arts/crafts,5,1.17,calendar,low
+Mumbai,1 Arts/crafts,6,0.9,calendar,low
+Mumbai,1 Arts/crafts,7,0.8,calendar,low
+Mumbai,1 Arts/crafts,8,0.85,calendar,low
+Mumbai,1 Arts/crafts,9,0.97,calendar,low
+Mumbai,1 Arts/crafts,10,1.02,calendar,low
+Mumbai,1 Arts/crafts,11,1.12,calendar,low
+Mumbai,1 Arts/crafts,12,1.17,calendar,low
+Mumbai,2 Professional masterclasses,1,1.16,calendar,low
+Mumbai,2 Professional masterclasses,2,1.16,calendar,low
+Mumbai,2 Professional masterclasses,3,0.86,calendar,low
+Mumbai,2 Professional masterclasses,4,0.96,calendar,low
+Mumbai,2 Professional masterclasses,5,0.96,calendar,low
+Mumbai,2 Professional masterclasses,6,1.06,calendar,low
+Mumbai,2 Professional masterclasses,7,1.06,calendar,low
+Mumbai,2 Professional masterclasses,8,1.06,calendar,low
+Mumbai,2 Professional masterclasses,9,1.06,calendar,low
+Mumbai,2 Professional masterclasses,10,0.91,calendar,low
+Mumbai,2 Professional masterclasses,11,0.96,calendar,low
+Mumbai,2 Professional masterclasses,12,0.81,calendar,low
+Mumbai,3 Software/technical,1,1.11,calendar,low
+Mumbai,3 Software/technical,2,1.11,calendar,low
+Mumbai,3 Software/technical,3,0.91,calendar,low
+Mumbai,3 Software/technical,4,0.91,calendar,low
+Mumbai,3 Software/technical,5,0.96,calendar,low
+Mumbai,3 Software/technical,6,1.01,calendar,low
+Mumbai,3 Software/technical,7,1.06,calendar,low
+Mumbai,3 Software/technical,8,1.06,calendar,low
+Mumbai,3 Software/technical,9,1.06,calendar,low
+Mumbai,3 Software/technical,10,0.96,calendar,low
+Mumbai,3 Software/technical,11,1.01,calendar,low
+Mumbai,3 Software/technical,12,0.86,calendar,low
+Mumbai,4 Fitness/wellness,1,1.33,calendar,med
+Mumbai,4 Fitness/wellness,2,1.13,calendar,low
+Mumbai,4 Fitness/wellness,3,0.97,calendar,low
+Mumbai,4 Fitness/wellness,4,0.87,calendar,low
+Mumbai,4 Fitness/wellness,5,0.87,calendar,low
+Mumbai,4 Fitness/wellness,6,1.18,calendar,low
+Mumbai,4 Fitness/wellness,7,0.87,calendar,low
+Mumbai,4 Fitness/wellness,8,0.87,calendar,low
+Mumbai,4 Fitness/wellness,9,0.92,calendar,low
+Mumbai,4 Fitness/wellness,10,0.97,calendar,low
+Mumbai,4 Fitness/wellness,11,1.03,calendar,low
+Mumbai,4 Fitness/wellness,12,0.97,calendar,low
+Mumbai,5 Hobby learning,1,1.02,calendar,low
+Mumbai,5 Hobby learning,2,1.07,calendar,low
+Mumbai,5 Hobby learning,3,0.87,calendar,low
+Mumbai,5 Hobby learning,4,0.97,calendar,low
+Mumbai,5 Hobby learning,5,1.17,calendar,low
+Mumbai,5 Hobby learning,6,0.9,calendar,low
+Mumbai,5 Hobby learning,7,0.81,calendar,low
+Mumbai,5 Hobby learning,8,0.85,calendar,low
+Mumbai,5 Hobby learning,9,0.97,calendar,low
+Mumbai,5 Hobby learning,10,1.02,calendar,low
+Mumbai,5 Hobby learning,11,1.12,calendar,low
+Mumbai,5 Hobby learning,12,1.22,calendar,low
+Mumbai,6 Niche experiences,1,1.22,calendar,low
+Mumbai,6 Niche experiences,2,1.17,calendar,low
+Mumbai,6 Niche experiences,3,0.97,calendar,low
+Mumbai,6 Niche experiences,4,0.78,calendar,low
+Mumbai,6 Niche experiences,5,0.73,calendar,low
+Mumbai,6 Niche experiences,6,0.68,calendar,low
+Mumbai,6 Niche experiences,7,0.98,calendar,low
+Mumbai,6 Niche experiences,8,1.05,calendar,low
+Mumbai,6 Niche experiences,9,0.88,calendar,low
+Mumbai,6 Niche experiences,10,1.07,calendar,low
+Mumbai,6 Niche experiences,11,1.22,calendar,low
+Mumbai,6 Niche experiences,12,1.26,calendar,low
+Hyderabad,1 Arts/crafts,1,1.06,calendar,low
+Hyderabad,1 Arts/crafts,2,1.01,calendar,low
+Hyderabad,1 Arts/crafts,3,0.86,calendar,low
+Hyderabad,1 Arts/crafts,4,0.96,calendar,low
+Hyderabad,1 Arts/crafts,5,1.16,calendar,low
+Hyderabad,1 Arts/crafts,6,0.96,calendar,low
+Hyderabad,1 Arts/crafts,7,0.86,calendar,low
+Hyderabad,1 Arts/crafts,8,0.91,calendar,low
+Hyderabad,1 Arts/crafts,9,0.96,calendar,low
+Hyderabad,1 Arts/crafts,10,1.01,calendar,low
+Hyderabad,1 Arts/crafts,11,1.11,calendar,low
+Hyderabad,1 Arts/crafts,12,1.16,calendar,low
+Hyderabad,2 Professional masterclasses,1,1.17,calendar,low
+Hyderabad,2 Professional masterclasses,2,1.11,calendar,low
+Hyderabad,2 Professional masterclasses,3,0.82,calendar,low
+Hyderabad,2 Professional masterclasses,4,0.97,calendar,low
+Hyderabad,2 Professional masterclasses,5,0.97,calendar,low
+Hyderabad,2 Professional masterclasses,6,1.07,calendar,low
+Hyderabad,2 Professional masterclasses,7,1.07,calendar,low
+Hyderabad,2 Professional masterclasses,8,1.07,calendar,low
+Hyderabad,2 Professional masterclasses,9,1.07,calendar,low
+Hyderabad,2 Professional masterclasses,10,0.92,calendar,low
+Hyderabad,2 Professional masterclasses,11,0.97,calendar,low
+Hyderabad,2 Professional masterclasses,12,0.81,calendar,low
+Hyderabad,3 Software/technical,1,1.12,calendar,low
+Hyderabad,3 Software/technical,2,1.06,calendar,low
+Hyderabad,3 Software/technical,3,0.87,calendar,low
+Hyderabad,3 Software/technical,4,0.92,calendar,low
+Hyderabad,3 Software/technical,5,0.97,calendar,low
+Hyderabad,3 Software/technical,6,1.02,calendar,low
+Hyderabad,3 Software/technical,7,1.07,calendar,low
+Hyderabad,3 Software/technical,8,1.07,calendar,low
+Hyderabad,3 Software/technical,9,1.07,calendar,low
+Hyderabad,3 Software/technical,10,0.97,calendar,low
+Hyderabad,3 Software/technical,11,1.02,calendar,low
+Hyderabad,3 Software/technical,12,0.86,calendar,low
+Hyderabad,4 Fitness/wellness,1,1.35,calendar,med
+Hyderabad,4 Fitness/wellness,2,1.08,calendar,low
+Hyderabad,4 Fitness/wellness,3,0.93,calendar,low
+Hyderabad,4 Fitness/wellness,4,0.88,calendar,low
+Hyderabad,4 Fitness/wellness,5,0.88,calendar,low
+Hyderabad,4 Fitness/wellness,6,1.19,calendar,low
+Hyderabad,4 Fitness/wellness,7,0.88,calendar,low
+Hyderabad,4 Fitness/wellness,8,0.88,calendar,low
+Hyderabad,4 Fitness/wellness,9,0.93,calendar,low
+Hyderabad,4 Fitness/wellness,10,0.98,calendar,low
+Hyderabad,4 Fitness/wellness,11,1.03,calendar,low
+Hyderabad,4 Fitness/wellness,12,0.98,calendar,low
+Hyderabad,5 Hobby learning,1,1.01,calendar,low
+Hyderabad,5 Hobby learning,2,1.01,calendar,low
+Hyderabad,5 Hobby learning,3,0.82,calendar,low
+Hyderabad,5 Hobby learning,4,0.96,calendar,low
+Hyderabad,5 Hobby learning,5,1.16,calendar,low
+Hyderabad,5 Hobby learning,6,0.96,calendar,low
+Hyderabad,5 Hobby learning,7,0.86,calendar,low
+Hyderabad,5 Hobby learning,8,0.91,calendar,low
+Hyderabad,5 Hobby learning,9,0.96,calendar,low
+Hyderabad,5 Hobby learning,10,1.01,calendar,low
+Hyderabad,5 Hobby learning,11,1.11,calendar,low
+Hyderabad,5 Hobby learning,12,1.21,calendar,low
+Hyderabad,6 Niche experiences,1,1.31,calendar,low
+Hyderabad,6 Niche experiences,2,1.19,calendar,low
+Hyderabad,6 Niche experiences,3,0.99,calendar,low
+Hyderabad,6 Niche experiences,4,0.71,calendar,low
+Hyderabad,6 Niche experiences,5,0.67,calendar,low
+Hyderabad,6 Niche experiences,6,0.73,calendar,low
+Hyderabad,6 Niche experiences,7,0.79,calendar,low
+Hyderabad,6 Niche experiences,8,0.84,calendar,low
+Hyderabad,6 Niche experiences,9,0.94,calendar,low
+Hyderabad,6 Niche experiences,10,1.15,calendar,low
+Hyderabad,6 Niche experiences,11,1.31,calendar,low
+Hyderabad,6 Niche experiences,12,1.36,calendar,low

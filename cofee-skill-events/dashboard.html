@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COFEE Skill Events — Market &amp; Revenue Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--panel:#F5F6F8;--panel2:#ECEEF1;--ink:#0D1117;--ink2:#3A4250;--mute:#68707D;--line:#E3E6EA;
+--go:#0A7D62;--go2:#62C2A6;--go3:#D6F0E7;--goT:#075E4A;--amber:#A35F00;--amberS:#FFF3E0;--red:#B42318;--redS:#FDECEA;
+--blue:#3B6FD8;--blueS:#EBF0FB;--purp:#7C3AED;--purpS:#F0EAFF;--r:10px;color-scheme:light;
+--catA:#3B82F6;--catB:#8B5CF6;--catC:#F59E0B;--catD:#10B981;--catE:#EF4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 14.5px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+.num{font-variant-numeric:tabular-nums}
+
+/* Layout */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:240px;min-height:100vh;background:#111318;color:#9ca0ab;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;display:flex;flex-direction:column}
+.sb-logo{padding:18px 20px;border-bottom:1px solid #25282f;display:flex;align-items:center;gap:10px}
+.sb-logo .ico{width:32px;height:32px;background:linear-gradient(135deg,var(--go),var(--go2));border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.sb-logo span{font-weight:600;font-size:14.5px;color:#fff;letter-spacing:-.01em}
+.sb-nav{padding:12px 10px;flex:1}
+.sb-nav button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:7px;font-size:13.5px;font-weight:500;color:#9ca0ab;text-align:left;transition:all .15s}
+.sb-nav button:hover{background:#1a1d25;color:#ccc}
+.sb-nav button.on{background:#1e2129;color:#fff}
+.sb-nav button .num-badge{margin-left:auto;font-family:"Geist Mono";font-size:10.5px;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;background:#25282f;color:#9ca0ab}
+.sb-nav button.on .num-badge{background:var(--go);color:#fff}
+.sb-foot{padding:14px 20px;border-top:1px solid #25282f;font-size:12px;color:#555}
+
+.main{margin-left:240px;flex:1;min-width:0;padding:28px 36px 60px}
+.pane{display:none}.pane.on{display:block}
+
+/* Typography */
+h1{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 6px}
+h2{font-size:20px;font-weight:650;letter-spacing:-.02em;margin:0 0 4px}
+h3{font-size:14.5px;font-weight:650;margin:0 0 6px}
+.lead{color:var(--ink2);font-size:15.5px;margin:0}
+.sub{color:var(--mute);font-size:12.5px}
+.eyebrow{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+
+/* Cards & Grid */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.g2,.g3,.g5{grid-template-columns:1fr}}
+.mt{margin-top:16px}.mt2{margin-top:28px}.mb{margin-bottom:16px}
+
+/* KPI */
+.kpi{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kpi .n{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.kpi .l{font-size:12px;color:var(--ink2);margin-top:3px}
+.kpi .r{font-size:11px;color:var(--mute);margin-top:4px}
+.kpi.go{background:var(--go3)}.kpi.go .n{color:var(--goT)}
+.kpi.am{background:var(--amberS)}.kpi.am .n{color:var(--amber)}
+.kpi.rd{background:var(--redS)}.kpi.rd .n{color:var(--red)}
+
+/* Tags */
+.tag{display:inline-flex;align-items:center;font-family:"Geist Mono";font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:5px;font-weight:500;white-space:nowrap}
+.tag.go{background:var(--go3);color:var(--goT)}.tag.am{background:var(--amberS);color:var(--amber)}.tag.rd{background:var(--redS);color:var(--red)}
+.tag.bl{background:var(--blueS);color:var(--blue)}.tag.pu{background:var(--purpS);color:var(--purp)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-family:"Geist Mono";font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;padding:6px 10px;border-bottom:1.5px solid var(--ink)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right}
+.tbl .bold{font-weight:650}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:500;background:var(--panel);color:var(--ink2);transition:all .15s}
+.pill:hover{background:var(--panel2)}.pill.on{background:var(--ink);color:#fff}
+.slider-wrap{display:flex;align-items:center;gap:10px;margin:6px 0}
+.slider-wrap label{font-size:12.5px;color:var(--ink2);min-width:160px}
+.slider-wrap input[type=range]{flex:1;accent-color:var(--go);height:6px}
+.slider-wrap .sv{font-family:"Geist Mono";font-size:12px;min-width:50px;text-align:right;font-weight:600}
+
+/* Chart containers */
+.ch{position:relative;width:100%;max-height:320px}
+.ch canvas{width:100%!important;max-height:320px}
+.ch-sm{max-height:200px}.ch-sm canvas{max-height:200px}
+
+/* Funnel */
+.funnel{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.funnel-step{display:flex;align-items:center;gap:12px}
+.funnel-bar{height:36px;border-radius:6px;display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:13px;color:#fff;min-width:40px;transition:width .4s}
+.funnel-label{font-size:13px;color:var(--ink2);white-space:nowrap}
+
+/* Risk table */
+.risk-row{display:grid;grid-template-columns:40px 1fr 90px 90px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.risk-row.head{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+
+/* Scenario strip */
+.sc-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.sc-card{border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .15s}
+.sc-card:hover{border-color:var(--go2)}
+.sc-card.on{border-color:var(--go);background:var(--go3)}
+.sc-card .sc-name{font-weight:650;font-size:14px;margin-bottom:6px}
+.sc-card .sc-val{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.sc-card .sc-sub{font-size:11.5px;color:var(--mute);margin-top:2px}
+
+/* Waterfall bars */
+.wf{display:flex;flex-direction:column;gap:3px;margin:10px 0}
+.wf-row{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.wf-label{min-width:120px;text-align:right;color:var(--ink2)}
+.wf-bar-wrap{flex:1;height:20px;position:relative}
+.wf-bar{position:absolute;top:0;height:100%;border-radius:4px}
+.wf-val{min-width:60px;font-family:"Geist Mono";font-size:11.5px;font-weight:600}
+
+@media(max-width:800px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:16px}
+  .sc-strip{grid-template-columns:1fr}
+  .risk-row{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="sb-logo"><div class="ico">CE</div><span>COFEE Events</span></div>
+  <div class="sb-nav" id="nav"></div>
+  <div class="sb-foot">Market Study &middot; Dec 2026<br>5 Cities &middot; Skill Events Only</div>
+</nav>
+
+<!-- Main -->
+<div class="main" id="main"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA (embedded from model.json)
+// ═══════════════════════════════════════════════════════════
+const D = {
+  cities: {
+    kochi:     {name:'Kochi',     pop:2.1,  tam:{low:7.5,base:14,high:24},     sam:{low:2.41,base:4.49,high:7.66},   orgs:{total:[40,60,100],listed:[15,25,40],accessible:[13,20,33],independent:[25,35,60]}, broader:[25,42,65]},
+    bengaluru: {name:'Bengaluru', pop:14,   tam:{low:161,base:230,high:325},   sam:{low:52.35,base:75.28,high:106.97},orgs:{total:[800,1200,2000],listed:[250,400,600],accessible:[350,550,900],independent:[550,800,1400]}, broader:[220,320,440]},
+    hyderabad: {name:'Hyderabad', pop:10.5, tam:{low:99,base:155,high:230},    sam:{low:32.06,base:50.37,high:74.9}, orgs:{total:[500,800,1300],listed:[180,300,450],accessible:[220,350,580],independent:[320,500,850]}, broader:[175,255,350]},
+    delhi_ncr: {name:'Delhi NCR', pop:32,   tam:{low:158,base:240,high:360},   sam:{low:51.18,base:77.74,high:116.45},orgs:{total:[1200,1800,3000],listed:[300,450,700],accessible:[500,750,1200],independent:[900,1350,2300]}, broader:[130,190,270]},
+    mumbai:    {name:'Mumbai',    pop:21,   tam:{low:185,base:280,high:400},   sam:{low:59.21,base:89.84,high:128.93},orgs:{total:[900,1400,2200],listed:[300,500,750],accessible:[380,600,950],independent:[600,900,1450]}, broader:[300,440,600]}
+  },
+  categories: {
+    A:{name:'Arts, Crafts & Creative', tam:{low:129.5,base:199.8,high:290}, sam:{low:36.9,base:56.9,high:82.6}, share:21.7, color:'#3B82F6',ticket:850},
+    B:{name:'Professional Masterclasses',tam:{low:190,base:288.5,high:424}, sam:{low:73,base:110.8,high:162.8}, share:31.4, color:'#8B5CF6',ticket:2750},
+    C:{name:'Software & Technical',     tam:{low:74,base:117.8,high:182},  sam:{low:24.2,base:38.5,high:59.5}, share:12.8, color:'#F59E0B',ticket:8500},
+    D:{name:'Lifestyle & Personal Dev', tam:{low:184.5,base:261.5,high:366},sam:{low:51,base:72.2,high:101.1}, share:28.5, color:'#10B981',ticket:1350},
+    E:{name:'Niche Skill-Based',        tam:{low:32.5,base:51.4,high:77},  sam:{low:12.2,base:19.2,high:28.8}, share:5.6,  color:'#EF4444',ticket:1750}
+  },
+  samFilters: {
+    catCompat: {A:.95,B:.8,C:.7,D:.85,E:.8},
+    notLocked: {A:.6,B:.8,C:.85,D:.65,E:.85},
+    orgWilling:{A:.5,B:.6,C:.55,D:.5,E:.55}
+  },
+  tamTotal:{low:610.5,base:919,high:1339},
+  samTotal:{low:197.2,base:297.7,high:434.9},
+  unitEcon: {
+    orgFee:3,buyerFee:3,totalFee:6,gst:18,
+    blendedMDR:0.355,paCost:1.0,ticketsPerOrder:1.5,refundRate:2,chargebackRate:0.3,chargebackCost:300,cardShare:0.17,supportPerTicket:1.5,
+    waterfalls:{
+      500:{price:500,gross:30,processing:1.84,pa:.67,refund:.6,chargeback:.1,support:1.5,contribution:25.29,buyerPays:517.7,orgCostGST:17.7},
+      1000:{price:1000,gross:60,processing:3.68,pa:.67,refund:1.2,chargeback:.1,support:1.5,contribution:52.86,buyerPays:1035.4,orgCostGST:35.4},
+      2000:{price:2000,gross:120,processing:7.35,pa:.67,refund:2.4,chargeback:.1,support:1.5,contribution:107.98,buyerPays:2070.8,orgCostGST:70.8},
+      5000:{price:5000,gross:300,processing:18.38,pa:.67,refund:6,chargeback:.1,support:1.5,contribution:273.35,buyerPays:5177,orgCostGST:177},
+      10000:{price:10000,gross:600,processing:36.76,pa:.67,refund:12,chargeback:.1,support:1.5,contribution:548.97,buyerPays:10354,orgCostGST:354}
+    }
+  },
+  competitors:[
+    // Tier: Buyers (marketplace discovery)
+    {name:'BookMyShow',take:'~12% (anecdotal)',orgCost:'Negotiated',buyerFee:'Convenience fee (undisclosed)',pos:'Marketplace + discovery',tier:'Buyers',label:'unknown'},
+    {name:'District (Zomato)',take:'Commission % (contract)',orgCost:'Negotiated',buyerFee:'Variable',pos:'Marketplace + Zomato cross-sell',tier:'Buyers',label:'unknown'},
+    {name:'ClassBento (intl)',take:'20% / 3.9% own-widget',orgCost:'₹200 / ₹39',buyerFee:'None',pos:'Workshop marketplace (benchmark)',tier:'Buyers',label:'published'},
+    // Tier: Admin + storefront
+    {name:'Topmate',take:'10% + 2%',orgCost:'₹120',buyerFee:'₹5–10 per order',pos:'Creator tool, mostly online',tier:'Admin',label:'published'},
+    {name:'Superprofile',take:'5% + ₹499/mo plan',orgCost:'₹50 + plan',buyerFee:'None',pos:'Creator storefront',tier:'Admin',label:'published'},
+    {name:'KonfHub Lite',take:'2–2.5% + GST',orgCost:'₹24–30',buyerFee:'Can pass to buyer',pos:'Tech events, UPI-only ≤300 regs',tier:'Admin',label:'published'},
+    {name:'KonfHub Silver',take:'~3.75% incl PG',orgCost:'₹44',buyerFee:'Can pass to buyer',pos:'Tech events, all payments',tier:'Admin',label:'published'},
+    {name:'Townscript',take:'1.99% + ₹10 + 1.99% PG',orgCost:'~₹50',buyerFee:'~2%',pos:'Shut down — orphaned organisers',tier:'Admin',label:'reported'},
+    {name:'TicketCookie',take:'3% buyer fee',orgCost:'Unknown',buyerFee:'₹30 (3%)',pos:'Kerala local (Manorama group)',tier:'Admin',label:'published'},
+    // Tier: Payment links only
+    {name:'Cashfree Pages',take:'0% (promo until Mar 2027)',orgCost:'₹0',buyerFee:'None',pos:'Payment link; 1.95% after promo',tier:'Payment',label:'published'},
+    {name:'Razorpay Pages',take:'2% + GST',orgCost:'₹23.60',buyerFee:'None',pos:'Payment link, most popular',tier:'Payment',label:'published'},
+    {name:'Instamojo',take:'2% + ₹3',orgCost:'₹23',buyerFee:'None',pos:'Payment link + mini-store',tier:'Payment',label:'published'},
+    // Tier: Free / DIY
+    {name:'DIY: UPI + Google Form',take:'0%',orgCost:'₹0',buyerFee:'None',pos:'Manual, no ticketing — most common',tier:'DIY',label:'observed'},
+    {name:'WhatsApp + UPI',take:'0%',orgCost:'₹0',buyerFee:'None',pos:'Where the audience already is',tier:'DIY',label:'observed'}
+  ],
+  fixedCosts:{singleCity:17.5,perAdditionalCity:10},
+  scenarios:{
+    conservative:{label:'Conservative',params:{adoption:.10,eventsPerOrg:2,txnShare:.60,retY2:.50,retY3:.40,newCitiesY2:0,newCitiesY3:1,priceMult:.85},
+      years:[{active:1,orgs:2,tickets:78,gmv:.01,rev:.07,contrib:.06,fixed:17.5,mkt:.72,profit:-18.16},
+             {active:1,orgs:4,tickets:156,gmv:.02,rev:.13,contrib:.12,fixed:17.5,mkt:.72,profit:-18.10},
+             {active:2,orgs:87,tickets:2266,gmv:.64,rev:3.86,contrib:3.50,fixed:27.5,mkt:1.44,profit:-25.44}],cumProfit:-61.7},
+    base:{label:'Base Case',params:{adoption:.25,eventsPerOrg:4,txnShare:.75,retY2:.65,retY3:.55,newCitiesY2:1,newCitiesY3:2,priceMult:1.0},
+      years:[{active:1,orgs:5,tickets:306,gmv:.06,rev:.38,contrib:.34,fixed:17.5,mkt:.72,profit:-17.88},
+             {active:2,orgs:148,tickets:9459,gmv:3.25,rev:19.48,contrib:17.69,fixed:27.5,mkt:1.44,profit:-11.25},
+             {active:3,orgs:382,tickets:22893,gmv:8.08,rev:48.45,contrib:44.0,fixed:37.5,mkt:2.16,profit:4.34}],cumProfit:-24.79},
+    optimistic:{label:'Optimistic',params:{adoption:.40,eventsPerOrg:6,txnShare:.85,retY2:.75,retY3:.65,newCitiesY2:2,newCitiesY3:3,priceMult:1.1},
+      years:[{active:1,orgs:7,tickets:852,gmv:.18,rev:1.07,contrib:.96,fixed:17.5,mkt:.72,profit:-17.26},
+             {active:3,orgs:373,tickets:38311,gmv:14.66,rev:87.93,contrib:79.92,fixed:37.5,mkt:2.16,profit:40.26},
+             {active:4,orgs:1064,tickets:105412,gmv:39.14,rev:234.82,contrib:213.35,fixed:47.5,mkt:2.88,profit:162.97}],cumProfit:185.97}
+  },
+  sensitivity:[
+    {name:'Total fee: 4% vs 8%',worse:5.41,better:2.50,base:3.42},
+    {name:'Fixed costs: +50% vs −30%',worse:5.07,better:2.44,base:3.42},
+    {name:'Refund rate: 5% vs 0.5%',worse:3.54,better:3.37,base:3.42},
+    {name:'Avg ticket: ₹700 vs ₹2,000',worse:3.51,better:3.37,base:3.42},
+    {name:'UPI MDR on >₹2K orders',worse:3.53,better:3.42,base:3.42},
+    {name:'Organiser adoption: 10% vs 40%',worse:3.42,better:3.42,base:3.42}
+  ],
+  risks:[
+    {id:'R1',cat:'Market size',risk:'Addressable pool is only ~300 organisers in Kochi+BLR. Even at zero CAC, mid case yields only 6 active orgs at month 24. Market size, not cost, is the binding constraint.',likelihood:'High',impact:'Critical'},
+    {id:'R2',cat:'Distribution',risk:'COFEE has no event discovery or audience traffic — organisers must bring own audience. This is permanent unless COFEE builds a consumer app.',likelihood:'Certain',impact:'High'},
+    {id:'R3',cat:'Pricing',risk:'6% fee is 2.5–3× Razorpay Pages (2%) and infinitely more than UPI (0%). No buyer traffic to justify the gap. StubHub study shows transparent fees cost conversion.',likelihood:'High',impact:'High'},
+    {id:'R4',cat:'Competition',risk:'Cashfree offers 0% platform fee (promo until Mar 2027). Razorpay at 2%+GST. TicketCookie bundles Manorama media coverage. Free alternatives exist everywhere.',likelihood:'Certain',impact:'High'},
+    {id:'R5',cat:'Churn model bias',risk:'SaaS churn (3–8%/mo) is the wrong concept for episodic workshop organisers. A studio pausing for monsoon is dormant, not churned. Model likely overstates attrition 1.5–3×.',likelihood:'Certain',impact:'Medium'},
+    {id:'R6',cat:'2.5% pricing dead',risk:'At 2.5% all-in with 1.95% PG cost, COFEE keeps ~0.55% of GMV. Never breaks even in any scenario. Unless CoFee Connect UPI cost ≈ 0, this pricing is eliminated.',likelihood:'Certain',impact:'High'},
+    {id:'R7',cat:'Buyer fee unknown',risk:'StubHub -14% measures hidden vs transparent fees, NOT fee vs no-fee. Real buyer drop-off from adding 3% surcharge vs free alternatives is unknown. No Indian study exists.',likelihood:'High',impact:'Medium'},
+    {id:'R8',cat:'Seasonality unverified',risk:'All 360 seasonality indices are basis=calendar, confidence=low. No Google Trends or listing archives were obtained. ±0.15–0.25 error per month.',likelihood:'Certain',impact:'Low'},
+    {id:'R9',cat:'Data reliability',risk:'Off-platform multiplier (2–3×) is the biggest TAM assumption. Instagram/WhatsApp organisers are invisible to web search. Could be 1.5× (TAM 20% smaller) or 4× (TAM 40% larger).',likelihood:'High',impact:'Medium'},
+    {id:'R10',cat:'PG margin unknown',risk:'CoFee Connect Cashfree rate card is still a placeholder (1%). The real UPI margin decides whether thin pricing (2–2.5%) is viable. One internal email settles this.',likelihood:'Medium',impact:'Critical'}
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const cr = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html) e.innerHTML = html; return e; };
+const fmt = (v, d=1) => v >= 100 ? Math.round(v).toLocaleString('en-IN') : v.toFixed(d);
+const fmtCr = v => v >= 100 ? '₹'+Math.round(v)+' cr' : v >= 1 ? '₹'+v.toFixed(1)+' cr' : '₹'+(v*100).toFixed(0)+' L';
+const fmtL = v => v >= 100 ? '₹'+Math.round(v)+' L' : '₹'+v.toFixed(1)+' L';
+const fmtRs = v => '₹'+Math.round(v).toLocaleString('en-IN');
+const fmtPct = v => v.toFixed(1)+'%';
+const pct = (v, t) => t ? (v/t*100).toFixed(1)+'%' : '0%';
+
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { backgroundColor:'#1a1d25', titleFont:{family:'Geist',weight:'600'}, bodyFont:{family:'Geist Mono',size:12}, cornerRadius:8, padding:10 }},
+  scales: { x: { grid:{display:false}, ticks:{font:{family:'Geist',size:11}} }, y: { grid:{color:'#E3E6EA'}, ticks:{font:{family:'Geist Mono',size:11}} }}
+};
+
+const charts = {};
+function makeChart(id, cfg) {
+  if(charts[id]) charts[id].destroy();
+  const ctx = document.getElementById(id);
+  if(!ctx) return;
+  charts[id] = new Chart(ctx, cfg);
+  return charts[id];
+}
+
+// ═══════════════════════════════════════════════════════════
+// SECTIONS
+// ═══════════════════════════════════════════════════════════
+const sections = [
+  {id:'overview', icon:'◉', label:'Market Overview'},
+  {id:'access',   icon:'⊕', label:'Accessibility'},
+  {id:'cities',   icon:'◎', label:'City Analysis'},
+  {id:'cats',     icon:'▣', label:'Category Analysis'},
+  {id:'compete',  icon:'⇄', label:'Competitive Landscape'},
+  {id:'revenue',  icon:'₹', label:'Revenue Model'},
+  {id:'kerala',   icon:'📅', label:'Kerala Monthly'},
+  {id:'breakeven',icon:'◈', label:'Break-Even Model'},
+  {id:'risks',    icon:'⚠', label:'Risks'}
+];
+
+let activeSection = 'overview';
+let activeScenario = 'base';
+
+// ═══════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function buildNav() {
+  const nav = $('#nav');
+  nav.innerHTML = '';
+  sections.forEach((s, i) => {
+    const btn = cr('button', '', `<span>${s.icon}</span> ${s.label} <span class="num-badge">${i+1}</span>`);
+    if(s.id === activeSection) btn.classList.add('on');
+    btn.onclick = () => { activeSection = s.id; render(); };
+    nav.appendChild(btn);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════
+function render() {
+  buildNav();
+  const main = $('#main');
+  main.innerHTML = '';
+  const pane = cr('div','pane on');
+  pane.id = 'pane-'+activeSection;
+  main.appendChild(pane);
+
+  switch(activeSection) {
+    case 'overview': renderOverview(pane); break;
+    case 'access': renderAccess(pane); break;
+    case 'cities': renderCities(pane); break;
+    case 'cats': renderCategories(pane); break;
+    case 'compete': renderCompete(pane); break;
+    case 'revenue': renderRevenue(pane); break;
+    case 'kerala': renderKeralaMoM(pane); break;
+    case 'breakeven': renderBreakEven(pane); break;
+    case 'risks': renderRisks(pane); break;
+  }
+}
+
+// ───────────────────────────────────────────────────────────
+// 1. MARKET OVERVIEW
+// ───────────────────────────────────────────────────────────
+function renderOverview(el) {
+  const sc = D.scenarios[activeScenario];
+  const y3 = sc.years[2];
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 1 of 9 — Market Overview</div>
+    <h1>COFEE Skill Events: 5-City Opportunity</h1>
+    <p class="lead">Paid classes, workshops, masterclasses and skill-based experiences across Kochi, Bengaluru, Hyderabad, Delhi NCR and Mumbai.</p>
+
+    <div class="grid g4 mt2">
+      <div class="kpi"><div class="eyebrow">TAM (Base)</div><div class="n num">₹${fmt(D.tamTotal.base,0)} cr</div><div class="l">Total ticket GMV, 5 cities</div><div class="r">Range: ₹${fmt(D.tamTotal.low,0)}–${fmt(D.tamTotal.high,0)} cr</div></div>
+      <div class="kpi"><div class="eyebrow">SAM (Base)</div><div class="n num">₹${fmt(D.samTotal.base,0)} cr</div><div class="l">Serviceable available market</div><div class="r">${pct(D.samTotal.base,D.tamTotal.base)} of TAM</div></div>
+      <div class="kpi ${y3.profit>0?'go':'rd'}"><div class="eyebrow">Y3 GMV (${sc.label})</div><div class="n num">₹${fmt(y3.gmv,1)} cr</div><div class="l">${y3.orgs.toLocaleString()} organisers, ${y3.active} cities</div><div class="r">${pct(y3.gmv,D.samTotal.base)} of SAM</div></div>
+      <div class="kpi ${y3.profit>0?'go':'rd'}"><div class="eyebrow">Y3 Profit (${sc.label})</div><div class="n num">${fmtL(y3.profit)}</div><div class="l">Operating profit after fixed costs</div><div class="r">On ₹${fmt(y3.rev,1)} L revenue</div></div>
+    </div>
+
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>TAM → SAM → SOM Funnel</h3>
+        <div class="sub mb">How the total market narrows to COFEE's reachable share</div>
+        <div class="ch" style="height:280px"><canvas id="ch-funnel"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>TAM by Category</h3>
+        <div class="sub mb">Base case, ₹ crore</div>
+        <div class="ch" style="height:280px"><canvas id="ch-cat-tam"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>3-Year Scenario Comparison</h3>
+      <div class="controls mt">
+        ${['conservative','base','optimistic'].map(k => `<button class="pill ${k===activeScenario?'on':''}" onclick="activeScenario='${k}';render()">${D.scenarios[k].label}</button>`).join('')}
+      </div>
+      <div class="ch" style="height:280px"><canvas id="ch-scenarios"></canvas></div>
+    </div>
+
+    <div class="card mt2" style="border:1.5px dashed var(--line);background:#fafbfc">
+      <h3>Broader Events Context <span class="tag bl">Secondary — Not Included in Primary Analysis</span></h3>
+      <div class="sub mb">Concerts, comedy, festivals, NYE parties — shown for scale comparison only</div>
+      <div class="grid g3 mt">
+        <div class="kpi"><div class="eyebrow">Broader Events GMV</div><div class="n num">₹1,247 cr</div><div class="l">Base estimate, 5 cities combined</div><div class="r">8.6× larger than skill-events TAM</div></div>
+        <div class="kpi"><div class="eyebrow">Skill Events Share</div><div class="n num">42%</div><div class="l">Of total paid-events market</div><div class="r">Skill events ₹919 cr of ₹2,166 cr total</div></div>
+        <div class="kpi"><div class="eyebrow">Why Excluded?</div><div class="n" style="font-size:14px;font-weight:500;line-height:1.4">Different competitive dynamics — BMS/District dominate entertainment. COFEE has no audience to offer.</div></div>
+      </div>
+    </div>
+
+    <div class="card mt2" style="border:2px solid var(--red);background:var(--redS)">
+      <h3 style="color:var(--red)">⚠ Key Finding: Market Size is the Binding Constraint</h3>
+      <div class="sub mt">${FUNNEL.keyInsight}</div>
+      <div class="grid g3 mt">
+        <div class="kpi rd"><div class="eyebrow">Mid-Case Ad Spend</div><div class="n num">₹825/mo</div><div class="l">Only ₹9,900/year — tiny</div></div>
+        <div class="kpi rd"><div class="eyebrow">Ops Cost</div><div class="n num">₹10,000/mo</div><div class="l">12× the acquisition cost</div></div>
+        <div class="kpi rd"><div class="eyebrow">Active Orgs at M24</div><div class="n num">~6 (mid)</div><div class="l">From ~300 SAM organisers</div></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Hypothesis Status <span class="tag am">Week 1 Desk Research</span></h3>
+      <div class="sub mb">Status from research2/findings.md. Only desk research done — no interviews, ad tests or pilots yet.</div>
+      <table class="tbl mt">
+        <tr><th>ID</th><th>Hypothesis</th><th>Status</th><th>Detail</th></tr>
+        ${FUNNEL.hypotheses.map(h => '<tr><td class="bold">'+h.id+'</td><td class="bold">'+h.name+'</td><td><span class="tag '+h.color+'">'+(h.status)+'</span></td><td class="sub">'+h.detail+'</td></tr>').join('')}
+      </table>
+    </div>
+
+    <div class="card mt2">
+      <h3>Key Assumptions <span class="tag am">Important</span></h3>
+      <div class="grid g3 mt">
+        <div><div class="sub">Pricing Model</div><div style="font-weight:600">3% organiser + 3% buyer = 6%</div></div>
+        <div><div class="sub">Build Cost</div><div style="font-weight:600">≈Zero (existing system)</div></div>
+        <div><div class="sub">First Cities</div><div style="font-weight:600">Kochi + Bengaluru</div></div>
+        <div><div class="sub">Active Organisers (Mid)</div><div style="font-weight:600">~300 in 2 cities (110+190)</div></div>
+        <div><div class="sub">Churn (Mid)</div><div style="font-weight:600">5%/mo SaaS proxy (overstates for episodic orgs)</div></div>
+        <div><div class="sub">Fixed Cost</div><div style="font-weight:600">₹10k/mo support + admin</div></div>
+        <div><div class="sub">PG Cost (Cashfree)</div><div style="font-weight:600">1.95% (actual CoFee Connect rate TBD)</div></div>
+        <div><div class="sub">2.5% All-In Pricing</div><div style="font-weight:600;color:var(--red)">✗ Disproved — keeps ~0.55% of GMV</div></div>
+        <div><div class="sub">Buyer Fee Study</div><div style="font-weight:600;color:var(--amber)">⚠ StubHub study is hidden-vs-transparent, not fee-vs-no-fee</div></div>
+      </div>
+    </div>
+  `;
+
+  // Funnel chart
+  const somGMV = D.scenarios[activeScenario].years[2].gmv;
+  makeChart('ch-funnel', {
+    type:'bar',
+    data:{
+      labels:['TAM','SAM','SOM (Y3 '+D.scenarios[activeScenario].label+')'],
+      datasets:[{data:[D.tamTotal.base, D.samTotal.base, somGMV],
+        backgroundColor:['#3B82F6','#8B5CF6','#10B981'],borderRadius:6,barPercentage:.55}]
+    },
+    options:{...chartDefaults, indexAxis:'y',
+      plugins:{...chartDefaults.plugins, tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>'₹'+fmt(c.raw)+' cr'}}},
+      scales:{x:{grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11},callback:v=>'₹'+v+' cr'}},y:{grid:{display:false},ticks:{font:{family:'Geist',size:12,weight:'600'}}}}}
+  });
+
+  // Category TAM donut
+  const catKeys = Object.keys(D.categories);
+  makeChart('ch-cat-tam', {
+    type:'doughnut',
+    data:{
+      labels:catKeys.map(k=>D.categories[k].name),
+      datasets:[{data:catKeys.map(k=>D.categories[k].tam.base), backgroundColor:catKeys.map(k=>D.categories[k].color), borderWidth:0}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+      plugins:{legend:{display:true,position:'right',labels:{font:{family:'Geist',size:11},padding:8,usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>'₹'+fmt(c.raw)+' cr ('+pct(c.raw,D.tamTotal.base)+')'}}}}
+  });
+
+  // Scenario comparison
+  const scNames = ['conservative','base','optimistic'];
+  const scColors = ['#EF4444','#3B82F6','#10B981'];
+  makeChart('ch-scenarios', {
+    type:'bar',
+    data:{
+      labels:['Year 1','Year 2','Year 3'],
+      datasets: scNames.map((k,i) => ({
+        label: D.scenarios[k].label,
+        data: D.scenarios[k].years.map(y=>y.gmv),
+        backgroundColor: scColors[i]+'33',
+        borderColor: scColors[i],
+        borderWidth: 2,
+        borderRadius: 6,
+        barPercentage: .75
+      }))
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins, legend:{display:true,position:'top',labels:{font:{family:'Geist',size:11},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11},callback:v=>'₹'+v+' cr'}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 2. ACCESSIBILITY
+// ───────────────────────────────────────────────────────────
+function renderAccess(el) {
+  const totalOrgs = Object.values(D.cities).reduce((s,c)=>s+c.orgs.total[1],0);
+  const listedOrgs = Object.values(D.cities).reduce((s,c)=>s+c.orgs.listed[1],0);
+  const accessOrgs = Object.values(D.cities).reduce((s,c)=>s+c.orgs.accessible[1],0);
+  const indepOrgs = Object.values(D.cities).reduce((s,c)=>s+c.orgs.independent[1],0);
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 2 of 9 — Accessibility</div>
+    <h1>Can COFEE Reach These Organisers?</h1>
+    <p class="lead">The SAM narrows the TAM through three filters: category compatibility, platform lock-in, and organiser willingness.</p>
+
+    <div class="grid g4 mt2">
+      <div class="kpi"><div class="eyebrow">Total Organisers</div><div class="n num">${totalOrgs.toLocaleString()}</div><div class="l">Estimated across 5 cities</div></div>
+      <div class="kpi"><div class="eyebrow">Platform-Listed</div><div class="n num">${listedOrgs.toLocaleString()}</div><div class="l">${pct(listedOrgs,totalOrgs)} on BMS/District etc.</div></div>
+      <div class="kpi"><div class="eyebrow">Independent</div><div class="n num">${indepOrgs.toLocaleString()}</div><div class="l">${pct(indepOrgs,totalOrgs)} off-platform</div></div>
+      <div class="kpi go"><div class="eyebrow">Accessible to COFEE</div><div class="n num">${accessOrgs.toLocaleString()}</div><div class="l">${pct(accessOrgs,totalOrgs)} of total</div></div>
+    </div>
+
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>SAM Filters by Category</h3>
+        <div class="sub mb">Combined pass-through rate = category × not-locked × willing</div>
+        <div class="ch" style="height:280px"><canvas id="ch-sam-filters"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Organiser Funnel by City</h3>
+        <div class="sub mb">Base estimates: total → listed → accessible</div>
+        <div class="ch" style="height:280px"><canvas id="ch-org-funnel"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>SAM Filter Detail</h3>
+      <table class="tbl mt">
+        <tr><th>Category</th><th class="num">Cat. Compat.</th><th class="num">Not Locked</th><th class="num">Org Willing</th><th class="num">Combined</th><th class="num">TAM → SAM</th></tr>
+        ${Object.keys(D.categories).map(k => {
+          const cc = D.samFilters.catCompat[k], nl = D.samFilters.notLocked[k], ow = D.samFilters.orgWilling[k];
+          const combined = cc*nl*ow;
+          return `<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${D.categories[k].color};margin-right:6px"></span>${D.categories[k].name}</td>
+            <td class="num">${fmtPct(cc*100)}</td><td class="num">${fmtPct(nl*100)}</td><td class="num">${fmtPct(ow*100)}</td>
+            <td class="num bold">${fmtPct(combined*100)}</td><td class="num">₹${fmt(D.categories[k].tam.base)} → ₹${fmt(D.categories[k].sam.base)} cr</td></tr>`;
+        }).join('')}
+      </table>
+    </div>
+
+    <div class="card mt2">
+      <h3>Why the SAM Is Only 32% of TAM <span class="tag am">Key Insight</span></h3>
+      <div class="grid g3 mt">
+        <div class="kpi rd"><h3 style="font-size:13px">Platform lock-in (Cat A)</h3><div class="sub">Cafe venues list on District for F&B foot traffic. Only 60% pass the not-locked filter.</div></div>
+        <div class="kpi am"><h3 style="font-size:13px">Course-platform lock (Cat C)</h3><div class="sub">Technical training uses Graphy/Classplus. 70% category compatibility, 55% willingness.</div></div>
+        <div class="kpi"><h3 style="font-size:13px">DIY inertia (Cat D)</h3><div class="sub">Yoga/dance teachers happy with WhatsApp + UPI. No perceived ticketing problem. 50% willing.</div></div>
+      </div>
+    </div>
+  `;
+
+  // SAM filters grouped bar
+  const catKeys = Object.keys(D.categories);
+  makeChart('ch-sam-filters', {
+    type:'bar',
+    data:{
+      labels: catKeys.map(k=>D.categories[k].name.split(' ')[0]),
+      datasets:[
+        {label:'Category Compat.',data:catKeys.map(k=>D.samFilters.catCompat[k]*100),backgroundColor:'#3B82F644',borderColor:'#3B82F6',borderWidth:1.5,borderRadius:4},
+        {label:'Not Locked',data:catKeys.map(k=>D.samFilters.notLocked[k]*100),backgroundColor:'#8B5CF644',borderColor:'#8B5CF6',borderWidth:1.5,borderRadius:4},
+        {label:'Org Willing',data:catKeys.map(k=>D.samFilters.orgWilling[k]*100),backgroundColor:'#F59E0B44',borderColor:'#F59E0B',borderWidth:1.5,borderRadius:4},
+        {label:'Combined',data:catKeys.map(k=>D.samFilters.catCompat[k]*D.samFilters.notLocked[k]*D.samFilters.orgWilling[k]*100),backgroundColor:'#10B98166',borderColor:'#10B981',borderWidth:2,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},max:100,ticks:{font:{family:'Geist Mono',size:11},callback:v=>v+'%'}}}}
+  });
+
+  // Org funnel
+  const cityKeys = Object.keys(D.cities);
+  makeChart('ch-org-funnel', {
+    type:'bar',
+    data:{
+      labels: cityKeys.map(k=>D.cities[k].name),
+      datasets:[
+        {label:'Total',data:cityKeys.map(k=>D.cities[k].orgs.total[1]),backgroundColor:'#3B82F633',borderColor:'#3B82F6',borderWidth:1.5,borderRadius:4},
+        {label:'Platform-Listed',data:cityKeys.map(k=>D.cities[k].orgs.listed[1]),backgroundColor:'#8B5CF633',borderColor:'#8B5CF6',borderWidth:1.5,borderRadius:4},
+        {label:'Accessible',data:cityKeys.map(k=>D.cities[k].orgs.accessible[1]),backgroundColor:'#10B98155',borderColor:'#10B981',borderWidth:2,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11}}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 3. CITY ANALYSIS
+// ───────────────────────────────────────────────────────────
+function renderCities(el) {
+  const cityKeys = ['kochi','bengaluru','hyderabad','delhi_ncr','mumbai'];
+  const priorities = {kochi:'Pilot (Y1)',bengaluru:'Priority (Y2)',hyderabad:'Expansion (Y2-3)',delhi_ncr:'Later (Y3)',mumbai:'Later (Y3)'};
+  const priColors = {kochi:'go',bengaluru:'go',hyderabad:'am',delhi_ncr:'',mumbai:''};
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 3 of 9 — City Analysis</div>
+    <h1>City-by-City Breakdown</h1>
+    <p class="lead">TAM and SAM across the 5 target cities, with expansion priority and organiser landscape.</p>
+
+    <div class="grid g5 mt2">
+      ${cityKeys.map(k => {
+        const c = D.cities[k];
+        return `<div class="kpi ${priColors[k]}">
+          <div class="eyebrow">${c.name}</div>
+          <div class="n num">₹${fmt(c.tam.base)} cr</div>
+          <div class="l">SAM: ₹${fmt(c.sam.base)} cr</div>
+          <div class="r"><span class="tag ${priColors[k]}">${priorities[k]}</span> Pop: ${c.pop}M</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>TAM by City (Base, ₹ cr)</h3>
+        <div class="ch" style="height:280px"><canvas id="ch-city-tam"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>SAM by City (Base, ₹ cr)</h3>
+        <div class="ch" style="height:280px"><canvas id="ch-city-sam"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>City Comparison</h3>
+      <table class="tbl mt">
+        <tr><th>City</th><th class="num">Pop (M)</th><th class="num">TAM (Skill)</th><th class="num">SAM</th><th class="num">SAM/TAM</th><th class="num">Organisers</th><th class="num">Accessible</th><th class="num">Broader GMV</th><th>Priority</th></tr>
+        ${cityKeys.map(k => {
+          const c = D.cities[k];
+          return `<tr><td class="bold">${c.name}</td><td class="num">${c.pop}</td><td class="num">₹${fmt(c.tam.base)} cr</td><td class="num">₹${fmt(c.sam.base)} cr</td>
+            <td class="num">${pct(c.sam.base,c.tam.base)}</td><td class="num">${c.orgs.total[1].toLocaleString()}</td><td class="num">${c.orgs.accessible[1].toLocaleString()}</td>
+            <td class="num sub">₹${c.broader[1]} cr</td>
+            <td><span class="tag ${priColors[k]}">${priorities[k]}</span></td></tr>`;
+        }).join('')}
+      </table>
+    </div>
+
+    <div class="card mt2" style="border:1.5px dashed var(--line);background:#fafbfc">
+      <h3>Broader Events Market <span class="tag bl">Secondary — Context Only</span></h3>
+      <div class="sub mb">Concerts, comedy shows, DJ nights, food festivals, college fests, NYE parties — NOT part of COFEE's primary skill-events strategy. Shown to illustrate total market scale.</div>
+      <div class="grid g2 mt">
+        <div>
+          <div class="ch" style="height:260px"><canvas id="ch-broader"></canvas></div>
+        </div>
+        <div>
+          <table class="tbl">
+            <tr><th>City</th><th class="num">Skill TAM</th><th class="num">Broader GMV</th><th class="num">Broader ÷ Skill</th></tr>
+            ${cityKeys.map(k => {
+              const c = D.cities[k];
+              return '<tr><td class="bold">'+c.name+'</td><td class="num">₹'+fmt(c.tam.base)+' cr</td><td class="num">₹'+c.broader[1]+' cr</td><td class="num">'+fmt(c.broader[1]/c.tam.base,1)+'×</td></tr>';
+            }).join('')}
+            <tr style="border-top:2px solid var(--ink)"><td class="bold">Total</td><td class="num bold">₹919 cr</td><td class="num bold">₹1,247 cr</td><td class="num bold">1.4×</td></tr>
+          </table>
+          <div class="sub mt">
+            <b>Why COFEE should not pursue broader events:</b> Entertainment events are BMS/District's core business with deep marketplace lock-in. COFEE has no demand-side leverage (no audience, no discovery). The 6% fee cannot compete when organisers get distribution value from incumbents.
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const colors = ['#10B981','#3B82F6','#F59E0B','#8B5CF6','#EF4444'];
+  makeChart('ch-city-tam', {
+    type:'bar',
+    data:{labels:cityKeys.map(k=>D.cities[k].name),
+      datasets:[{data:cityKeys.map(k=>D.cities[k].tam.base),backgroundColor:colors.map(c=>c+'66'),borderColor:colors,borderWidth:2,borderRadius:6,barPercentage:.6}]},
+    options:{...chartDefaults,scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v,font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  makeChart('ch-city-sam', {
+    type:'bar',
+    data:{labels:cityKeys.map(k=>D.cities[k].name),
+      datasets:[{data:cityKeys.map(k=>D.cities[k].sam.base),backgroundColor:colors.map(c=>c+'66'),borderColor:colors,borderWidth:2,borderRadius:6,barPercentage:.6}]},
+    options:{...chartDefaults,scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v,font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  makeChart('ch-broader', {
+    type:'bar',
+    data:{
+      labels:cityKeys.map(k=>D.cities[k].name),
+      datasets:[
+        {label:'Skill Events TAM',data:cityKeys.map(k=>D.cities[k].tam.base),backgroundColor:'#3B82F666',borderColor:'#3B82F6',borderWidth:1.5,borderRadius:4},
+        {label:'Broader Events GMV',data:cityKeys.map(k=>D.cities[k].broader[1]),backgroundColor:'#9CA3AF44',borderColor:'#9CA3AF',borderWidth:1.5,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:11},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v+' cr',font:{family:'Geist Mono',size:11}}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 4. CATEGORY ANALYSIS
+// ───────────────────────────────────────────────────────────
+function renderCategories(el) {
+  const catKeys = Object.keys(D.categories);
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 4 of 9 — Category Analysis</div>
+    <h1>Categories: Where the Revenue Lives</h1>
+    <p class="lead">Five category groups across skill-based events. Professional masterclasses dominate TAM; creative workshops are most visible.</p>
+
+    <div class="grid g5 mt2">
+      ${catKeys.map(k => {
+        const c = D.categories[k];
+        return `<div class="kpi" style="border-left:3px solid ${c.color}">
+          <div class="eyebrow">${k}. ${c.name.split(' ')[0]}</div>
+          <div class="n num">₹${fmt(c.tam.base)} cr</div>
+          <div class="l">SAM: ₹${fmt(c.sam.base)} cr</div>
+          <div class="r">Median ticket: ${fmtRs(c.ticket)} · ${c.share}% of TAM</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>TAM vs SAM by Category</h3>
+        <div class="ch" style="height:280px"><canvas id="ch-cat-tamsam"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Median Ticket Price</h3>
+        <div class="sub mb">Higher tickets → better unit economics but fewer events</div>
+        <div class="ch" style="height:280px"><canvas id="ch-cat-ticket"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Category Fit Assessment</h3>
+      <table class="tbl mt">
+        <tr><th>Category</th><th class="num">TAM Share</th><th class="num">SAM Rate</th><th class="num">Median Ticket</th><th>COFEE Fit</th><th>Key Challenge</th></tr>
+        <tr><td style="color:${D.categories.A.color}"><b>A.</b> Arts, Crafts & Creative</td><td class="num">22%</td><td class="num">28.5%</td><td class="num">₹850</td><td><span class="tag go">High visibility</span></td><td>Cafe venues prefer District for F&B traffic</td></tr>
+        <tr><td style="color:${D.categories.B.color}"><b>B.</b> Professional Masterclasses</td><td class="num">31%</td><td class="num">38.4%</td><td class="num">₹2,750</td><td><span class="tag am">Best unit econ</span></td><td>Hardest to find — mostly off-platform</td></tr>
+        <tr><td style="color:${D.categories.C.color}"><b>C.</b> Software & Technical</td><td class="num">13%</td><td class="num">32.7%</td><td class="num">₹8,500</td><td><span class="tag pu">Highest ticket</span></td><td>Course platforms (Graphy) already serve this</td></tr>
+        <tr><td style="color:${D.categories.D.color}"><b>D.</b> Lifestyle & Personal Dev</td><td class="num">28%</td><td class="num">27.6%</td><td class="num">₹1,350</td><td><span class="tag go">Recurring events</span></td><td>Happy with WhatsApp + UPI, no perceived need</td></tr>
+        <tr><td style="color:${D.categories.E.color}"><b>E.</b> Niche Skill-Based</td><td class="num">6%</td><td class="num">37.4%</td><td class="num">₹1,750</td><td><span class="tag">Small but growing</span></td><td>Too fragmented to target systematically</td></tr>
+      </table>
+    </div>
+  `;
+
+  makeChart('ch-cat-tamsam', {
+    type:'bar',
+    data:{
+      labels:catKeys.map(k=>k+'. '+D.categories[k].name.split(' ')[0]),
+      datasets:[
+        {label:'TAM',data:catKeys.map(k=>D.categories[k].tam.base),backgroundColor:catKeys.map(k=>D.categories[k].color+'44'),borderColor:catKeys.map(k=>D.categories[k].color),borderWidth:1.5,borderRadius:4},
+        {label:'SAM',data:catKeys.map(k=>D.categories[k].sam.base),backgroundColor:catKeys.map(k=>D.categories[k].color+'99'),borderColor:catKeys.map(k=>D.categories[k].color),borderWidth:2,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:11},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v+' cr',font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  makeChart('ch-cat-ticket', {
+    type:'bar',
+    data:{
+      labels:catKeys.map(k=>k+'. '+D.categories[k].name.split(' ')[0]),
+      datasets:[{data:catKeys.map(k=>D.categories[k].ticket),backgroundColor:catKeys.map(k=>D.categories[k].color+'77'),borderColor:catKeys.map(k=>D.categories[k].color),borderWidth:2,borderRadius:6,barPercentage:.55}]
+    },
+    options:{...chartDefaults,indexAxis:'y',
+      scales:{x:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v.toLocaleString('en-IN'),font:{family:'Geist Mono',size:11}}},y:{grid:{display:false},ticks:{font:{family:'Geist',size:11,weight:'600'}}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 5. COMPETITIVE LANDSCAPE
+// ───────────────────────────────────────────────────────────
+function renderCompete(el) {
+  const tiers = ['Buyers','Admin','Payment','DIY'];
+  const tierLabels = {Buyers:'🎪 Marketplaces (bring buyers)',Admin:'🛠 Admin & Storefront Tools',Payment:'💳 Payment Links Only',DIY:'📱 Free / DIY'};
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 5 of 9 — Competitive Landscape</div>
+    <h1>How COFEE Stacks Up</h1>
+    <p class="lead">On a ₹1,000 ticket, COFEE charges ₹60 total (6%). Below marketplaces (BMS/District) but 2.5× above payment-link alternatives. Research2 found 14 relevant competitors across 4 tiers.</p>
+
+    <div class="grid g3 mt2">
+      <div class="kpi go"><div class="eyebrow">COFEE Total Take</div><div class="n num">₹60</div><div class="l">3% organiser + 3% buyer on ₹1,000</div></div>
+      <div class="kpi"><div class="eyebrow">vs Marketplaces</div><div class="n num" style="color:var(--go)">Cheaper (10–20%)</div><div class="l">But they provide buyer traffic — COFEE doesn't</div></div>
+      <div class="kpi rd"><div class="eyebrow">vs Payment Links</div><div class="n num">2.5–3× more</div><div class="l">Razorpay 2%+GST, Cashfree 0% (promo)</div></div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Pricing Comparison (₹1,000 Ticket)</h3>
+      <div class="ch" style="height:300px"><canvas id="ch-compete"></canvas></div>
+    </div>
+
+    ${tiers.map(tier => {
+      const comps = D.competitors.filter(c => c.tier === tier);
+      if (!comps.length) return '';
+      return '<div class="card mt2"><h3>'+tierLabels[tier]+'</h3><table class="tbl mt"><tr><th>Platform</th><th>Take / Fee</th><th>Buyer Fee</th><th>Fee Label</th><th>Positioning</th></tr>'+
+        (tier === tiers[0] ? '<tr style="background:var(--go3)"><td class="bold" style="color:var(--goT)">☕ COFEE Events</td><td class="bold">6.0% (3%+3%)</td><td>₹35.40 (3%+GST)</td><td><span class="tag">proposed</span></td><td>Ticketing tool — no marketplace, no buyer traffic</td></tr>' : '') +
+        comps.map(c => '<tr><td class="bold">'+c.name+'</td><td>'+c.take+'</td><td>'+c.buyerFee+'</td><td><span class="tag '+(c.label==='published'?'go':c.label==='reported'?'am':'')+'">'+c.label+'</span></td><td class="sub">'+c.pos+'</td></tr>').join('')+
+        '</table></div>';
+    }).join('')}
+
+    <div class="card mt2" style="border:2px solid var(--amber);background:var(--amberS)">
+      <h3 style="color:var(--amber)">⚠ The Real Competition</h3>
+      <div class="sub mt">The biggest competitor isn't another ticketing platform — it's <b>WhatsApp + UPI (free)</b> and <b>Razorpay Pages (2%+GST)</b>. Most Kerala workshop organisers have never paid a ticketing fee.</div>
+      <div class="sub mt">COFEE's 6% total must be justified by features these free alternatives lack: auto-registration, QR check-in, analytics, repeat-buyer CRM, waitlisting. <b>Unless those features save the organiser real time/money, the fee has no anchor.</b></div>
+      <div class="sub mt">Townscript shutting down in India creates a one-time switching window (orphaned organisers). This is actionable but not repeatable.</div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Competitive Positioning Map</h3>
+      <div class="sub mb">Fee level vs. distribution power — COFEE sits in the "cheap tool, no audience" quadrant</div>
+      <div class="ch" style="height:300px"><canvas id="ch-position"></canvas></div>
+    </div>
+  `;
+
+  const compNames = ['COFEE','BMS','District','ClassBento','Topmate','Superprofile','KonfHub','Townscript','TicketCookie','Cashfree','Razorpay','Instamojo','DIY UPI'];
+  const compTakes = [60,120,100,200,120,50,30,50,30,0,23.6,23,0];
+  const compColors = compNames.map(n => n==='COFEE'?'#10B981':['Cashfree','Razorpay','Instamojo','DIY UPI'].includes(n)?'#EF4444':['BMS','District','ClassBento'].includes(n)?'#8B5CF6':'#3B82F6');
+
+  makeChart('ch-compete', {
+    type:'bar',
+    data:{
+      labels:compNames,
+      datasets:[{data:compTakes,backgroundColor:compColors.map(c=>c+'55'),borderColor:compColors,borderWidth:2,borderRadius:6,barPercentage:.65}]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>'₹'+c.raw+' on ₹1,000 ticket'}},
+        annotation: undefined
+      },
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:10},maxRotation:45}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v,font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Positioning scatter — x: fee %, y: distribution power (0–10)
+  const posData = [
+    {x:6,y:1,label:'COFEE'},
+    {x:12,y:9,label:'BookMyShow'},
+    {x:10,y:8,label:'District (Zomato)'},
+    {x:20,y:7,label:'ClassBento'},
+    {x:12,y:4,label:'Topmate'},
+    {x:5,y:3,label:'Superprofile'},
+    {x:3,y:2.5,label:'KonfHub'},
+    {x:5,y:1.5,label:'Townscript (dead)'},
+    {x:3,y:1,label:'TicketCookie'},
+    {x:0,y:0.5,label:'Cashfree Pages'},
+    {x:2.4,y:0.5,label:'Razorpay Pages'},
+    {x:2,y:0.5,label:'Instamojo'},
+    {x:0,y:0,label:'DIY UPI'}
+  ];
+  makeChart('ch-position', {
+    type:'scatter',
+    data:{
+      datasets:[{
+        data:posData.map(p=>({x:p.x,y:p.y})),
+        backgroundColor:posData.map(p=>p.label==='COFEE'?'#10B981':'#3B82F6'),
+        pointRadius:posData.map(p=>p.label==='COFEE'?10:7),
+        pointHoverRadius:12
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{
+          label:c=>{const p=posData[c.dataIndex]; return p.label+': '+p.x+'% fee, '+p.y+'/10 distribution'}
+        }}
+      },
+      scales:{
+        x:{title:{display:true,text:'Total Fee %',font:{family:'Geist',size:12}},min:-1,max:16,grid:{color:'#E3E6EA'},ticks:{callback:v=>v+'%',font:{family:'Geist Mono',size:11}}},
+        y:{title:{display:true,text:'Distribution Power (0–10)',font:{family:'Geist',size:12}},min:-0.5,max:10,grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11}}}
+      }
+    }
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 6. REVENUE MODEL
+// ───────────────────────────────────────────────────────────
+function renderRevenue(el) {
+  const sc = D.scenarios[activeScenario];
+  const ue = D.unitEcon.waterfalls[1000];
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 6 of 9 — Revenue Model</div>
+    <h1>Revenue Projections &amp; Unit Economics</h1>
+    <p class="lead">3-year P&L across scenarios. The model is organiser-adoption-driven, not TAM-percentage.</p>
+
+    <div class="sc-strip">
+      ${['conservative','base','optimistic'].map(k => {
+        const s = D.scenarios[k]; const y3=s.years[2];
+        return `<div class="sc-card ${k===activeScenario?'on':''}" onclick="activeScenario='${k}';render()">
+          <div class="sc-name">${s.label}</div>
+          <div class="sc-val num">${fmtL(y3.profit)}</div>
+          <div class="sc-sub">Y3 Profit · ${y3.orgs} orgs · ${y3.active} cities</div>
+          <div class="sc-sub" style="margin-top:4px">GMV: ₹${fmt(y3.gmv,1)} cr · Rev: ${fmtL(y3.rev)}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h3>3-Year P&L (${sc.label})</h3>
+        <div class="ch" style="height:280px"><canvas id="ch-pnl"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>GMV Growth (${sc.label})</h3>
+        <div class="ch" style="height:280px"><canvas id="ch-gmv"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Year-by-Year Detail (${sc.label})</h3>
+      <table class="tbl mt">
+        <tr><th>Metric</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr>
+        <tr><td>Active cities</td>${sc.years.map(y=>`<td class="num">${y.active}</td>`).join('')}</tr>
+        <tr><td>Active organisers</td>${sc.years.map(y=>`<td class="num">${y.orgs.toLocaleString()}</td>`).join('')}</tr>
+        <tr><td>Total tickets</td>${sc.years.map(y=>`<td class="num">${y.tickets.toLocaleString()}</td>`).join('')}</tr>
+        <tr><td class="bold">GMV (₹ cr)</td>${sc.years.map(y=>`<td class="num bold">₹${fmt(y.gmv,2)}</td>`).join('')}</tr>
+        <tr><td>Gross revenue (₹ L)</td>${sc.years.map(y=>`<td class="num">${fmtL(y.rev)}</td>`).join('')}</tr>
+        <tr><td>Contribution (₹ L)</td>${sc.years.map(y=>`<td class="num">${fmtL(y.contrib)}</td>`).join('')}</tr>
+        <tr><td>Fixed costs (₹ L)</td>${sc.years.map(y=>`<td class="num" style="color:var(--red)">-${fmtL(y.fixed)}</td>`).join('')}</tr>
+        <tr><td>Marketing (₹ L)</td>${sc.years.map(y=>`<td class="num" style="color:var(--red)">-${fmtL(y.mkt)}</td>`).join('')}</tr>
+        <tr><td class="bold">Operating profit (₹ L)</td>${sc.years.map(y=>`<td class="num bold" style="color:${y.profit>=0?'var(--goT)':'var(--red)'}">₹${fmt(y.profit,1)} L</td>`).join('')}</tr>
+      </table>
+      <div class="sub mt">Cumulative 3-year profit: <b style="color:${sc.cumProfit>=0?'var(--goT)':'var(--red)'}">₹${fmt(sc.cumProfit,1)} L</b></div>
+    </div>
+
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>Unit Economics: ₹1,000 Ticket</h3>
+        <div class="grid g2 mt">
+          <div class="kpi go"><div class="eyebrow">Gross Revenue</div><div class="n num">₹${ue.gross}</div><div class="l">3% org + 3% buyer</div></div>
+          <div class="kpi go"><div class="eyebrow">Contribution</div><div class="n num">₹${ue.contribution}</div><div class="l">5.3% net take rate</div></div>
+          <div class="kpi"><div class="eyebrow">Buyer Pays Total</div><div class="n num">₹${ue.buyerPays}</div><div class="l">Ticket + fee + GST</div></div>
+          <div class="kpi"><div class="eyebrow">Org Cost (incl GST)</div><div class="n num">₹${ue.orgCostGST}</div><div class="l">3% + 18% GST on fee</div></div>
+        </div>
+        <div class="ch mt2" style="height:200px"><canvas id="ch-waterfall"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Contribution at Different Price Points</h3>
+        <div class="sub mb">Higher tickets → marginally better contribution %</div>
+        <div class="ch" style="height:280px"><canvas id="ch-ue-prices"></canvas></div>
+        <div class="sub mt">Fixed costs (PA, support) become negligible at higher ticket values.</div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Sensitivity: Break-Even GMV <span class="tag am">Tornado Chart</span></h3>
+      <div class="sub mb">Base break-even GMV: ₹3.42 cr. How it changes with each assumption.</div>
+      <div class="ch" style="height:260px"><canvas id="ch-tornado"></canvas></div>
+    </div>
+
+    <div class="card mt2">
+      <h3>LTV / CAC Analysis <span class="tag ${KERALA_SCENARIOS.base.ltvCac.ratio >= 3 ? 'go' : 'rd'}">From model_v2.py</span></h3>
+      <div class="sub mb">Lifetime value vs customer acquisition cost per organiser under 3%+3% pricing. Source: research2/funnel_benchmarks.md, verified against model_v2.py output.</div>
+      <table class="tbl mt">
+        <tr><th>Metric</th><th class="num">Low</th><th class="num bold">Mid</th><th class="num">High</th></tr>
+        ${['pessimistic','base','optimistic'].map(k => {
+          const l = KERALA_SCENARIOS[k].ltvCac;
+          return '';
+        }).join('')}
+        <tr><td>Monthly rev/org</td>${['pessimistic','base','optimistic'].map(k => '<td class="num'+(k==='base'?' bold':'')+'">₹'+KERALA_SCENARIOS[k].ltvCac.monthlyRev.toLocaleString()+'</td>').join('')}</tr>
+        <tr><td>Expected lifetime</td>${['pessimistic','base','optimistic'].map(k => '<td class="num'+(k==='base'?' bold':'')+'">'+KERALA_SCENARIOS[k].ltvCac.lifetime+' mo</td>').join('')}</tr>
+        <tr><td class="bold">LTV</td>${['pessimistic','base','optimistic'].map(k => '<td class="num bold">₹'+KERALA_SCENARIOS[k].ltvCac.ltv.toLocaleString()+'</td>').join('')}</tr>
+        <tr><td class="bold">CAC</td>${['pessimistic','base','optimistic'].map(k => '<td class="num bold">₹'+KERALA_SCENARIOS[k].ltvCac.cac.toLocaleString()+'</td>').join('')}</tr>
+        <tr><td>LTV:CAC</td>${['pessimistic','base','optimistic'].map(k => {
+          const r = KERALA_SCENARIOS[k].ltvCac.ratio;
+          return '<td class="num bold" style="color:'+(r>=3?'var(--goT)':'var(--red)')+'">'+r+'×</td>';
+        }).join('')}</tr>
+        <tr><td>Payback</td>${['pessimistic','base','optimistic'].map(k => {
+          const p = KERALA_SCENARIOS[k].ltvCac.payback;
+          return '<td class="num'+(k==='base'?' bold':'')+'" style="color:'+(p<=12?'var(--goT)':'var(--red)')+'">'+p+' mo</td>';
+        }).join('')}</tr>
+        <tr><td>Annual ad spend</td>${['pessimistic','base','optimistic'].map(k => '<td class="num'+(k==='base'?' bold':'')+'">₹'+KERALA_SCENARIOS[k].ltvCac.adSpendYr.toLocaleString()+'</td>').join('')}</tr>
+      </table>
+      <div class="sub mt" style="color:var(--amber)">⚠ Mid-case LTV:CAC is 12.6× (healthy by SaaS standards), but annual ad spend is only ₹9,900 — too small to even run a ₹50k ad test. The market pool (~300 organisers in 2 cities) is the bottleneck, not funnel efficiency.</div>
+    </div>
+
+    <div class="card mt2">
+      <h3>Funnel Assumptions <span class="tag am">Basis: Viability Benchmarks</span></h3>
+      <div class="sub mb">Each row sourced from research2/funnel_benchmarks.md. VB = viability benchmark (generic SaaS/B2B, not India-specific). PS = published study.</div>
+      <table class="tbl mt">
+        <tr><th>Step</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th><th>Basis</th><th>Note</th></tr>
+        ${FUNNEL.steps.map(s => '<tr><td class="bold">'+s.name+'</td><td class="num">'+s.low+'</td><td class="num">'+s.mid+'</td><td class="num">'+s.high+'</td><td><span class="tag '+(s.basis.includes('weak')?'am':'')+'">'+s.basis+'</span></td><td class="sub">'+s.note+'</td></tr>').join('')}
+      </table>
+    </div>
+
+    <div class="card mt2">
+      <h3>Scenario Parameters</h3>
+      <table class="tbl mt">
+        <tr><th>Parameter</th><th class="num">Conservative</th><th class="num">Base</th><th class="num">Optimistic</th></tr>
+        <tr><td>Adoption rate</td><td class="num">10%</td><td class="num bold">25%</td><td class="num">40%</td></tr>
+        <tr><td>Events per org per year</td><td class="num">2</td><td class="num bold">4</td><td class="num">6</td></tr>
+        <tr><td>COFEE transaction share</td><td class="num">60%</td><td class="num bold">75%</td><td class="num">85%</td></tr>
+        <tr><td>Retention Y2</td><td class="num">50%</td><td class="num bold">65%</td><td class="num">75%</td></tr>
+        <tr><td>Retention Y3</td><td class="num">40%</td><td class="num bold">55%</td><td class="num">65%</td></tr>
+        <tr><td>New cities in Y2</td><td class="num">0</td><td class="num bold">1</td><td class="num">2</td></tr>
+        <tr><td>New cities in Y3</td><td class="num">1</td><td class="num bold">2</td><td class="num">3</td></tr>
+      </table>
+    </div>
+  `;
+
+  // P&L chart
+  makeChart('ch-pnl', {
+    type:'bar',
+    data:{
+      labels:['Year 1','Year 2','Year 3'],
+      datasets:[
+        {label:'Revenue',data:sc.years.map(y=>y.rev),backgroundColor:'#3B82F666',borderColor:'#3B82F6',borderWidth:1.5,borderRadius:4},
+        {label:'Fixed Costs',data:sc.years.map(y=>-y.fixed),backgroundColor:'#EF444444',borderColor:'#EF4444',borderWidth:1.5,borderRadius:4},
+        {label:'Marketing',data:sc.years.map(y=>-y.mkt),backgroundColor:'#F59E0B44',borderColor:'#F59E0B',borderWidth:1.5,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false},stacked:false},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v+' L',font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // GMV chart
+  makeChart('ch-gmv', {
+    type:'line',
+    data:{
+      labels:['Year 1','Year 2','Year 3'],
+      datasets:[
+        {label:'GMV (₹ cr)',data:sc.years.map(y=>y.gmv),borderColor:'#10B981',backgroundColor:'#10B98122',fill:true,tension:.3,pointRadius:6,pointHoverRadius:8,borderWidth:2.5},
+        {label:'Organisers (÷10)',data:sc.years.map(y=>y.orgs/10),borderColor:'#8B5CF6',backgroundColor:'transparent',borderDash:[5,3],tension:.3,pointRadius:4,borderWidth:1.5}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Waterfall
+  const wfItems = ['Processing','PA Cost','Refund','Chargeback','Support'];
+  const wfVals = [ue.processing,ue.pa,ue.refund,ue.chargeback,ue.support];
+  makeChart('ch-waterfall', {
+    type:'bar',
+    data:{
+      labels:['Gross Rev',...wfItems,'Contribution'],
+      datasets:[{
+        data:[ue.gross,...wfVals.map(v=>-v),ue.contribution],
+        backgroundColor:['#10B981','#EF444488','#EF444488','#EF444488','#EF444488','#EF444488','#10B981'],
+        borderRadius:4,barPercentage:.6
+      }]
+    },
+    options:{...chartDefaults,
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:10}}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v,font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Unit econ at different price points
+  const prices = [500,1000,2000,5000,10000];
+  makeChart('ch-ue-prices', {
+    type:'bar',
+    data:{
+      labels:prices.map(p=>'₹'+p.toLocaleString('en-IN')),
+      datasets:[
+        {label:'Gross Revenue',data:prices.map(p=>D.unitEcon.waterfalls[p].gross),backgroundColor:'#3B82F655',borderColor:'#3B82F6',borderWidth:1.5,borderRadius:4},
+        {label:'Contribution',data:prices.map(p=>D.unitEcon.waterfalls[p].contribution),backgroundColor:'#10B98166',borderColor:'#10B981',borderWidth:2,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v,font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Tornado
+  const baseBE = 3.42;
+  makeChart('ch-tornado', {
+    type:'bar',
+    data:{
+      labels: D.sensitivity.map(s=>s.name),
+      datasets:[
+        {label:'Worse case BE GMV',data:D.sensitivity.map(s=>s.worse-baseBE),backgroundColor:'#EF444466',borderColor:'#EF4444',borderWidth:1.5,borderRadius:4},
+        {label:'Better case BE GMV',data:D.sensitivity.map(s=>s.better-baseBE),backgroundColor:'#10B98166',borderColor:'#10B981',borderWidth:1.5,borderRadius:4}
+      ]
+    },
+    options:{...chartDefaults,indexAxis:'y',
+      plugins:{...chartDefaults.plugins,
+        legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>'₹'+(c.raw+baseBE).toFixed(2)+' cr break-even GMV'}}
+      },
+      scales:{x:{grid:{color:'#E3E6EA'},ticks:{callback:v=>(v>0?'+':'')+v.toFixed(1)+' cr',font:{family:'Geist Mono',size:11}}},y:{grid:{display:false},ticks:{font:{family:'Geist',size:10.5}}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 7. KERALA MONTH-ON-MONTH PROJECTION
+// ───────────────────────────────────────────────────────────
+
+// Seasonality indices: average of 6 segments from seasonality.csv (research2). Index averages 1.0 over year.
+// Confidence: LOW — built from calendar drivers only, no listing archives or Trends data obtained.
+const SEASON_IDX = [1.18,1.14,0.94,0.95,1.03,0.91,0.85,0.87,0.94,1.01,1.10,1.10]; // Kochi avg
+const SEASON_SUM = SEASON_IDX.reduce((a,b)=>a+b,0);
+const SEASON_W = SEASON_IDX.map(v => +(v/SEASON_SUM).toFixed(3)); // normalised to sum=1.0 for monthly share
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const SEASON_WHY = {
+  Jan:'New Year resolutions (fitness peak); professional upskilling before fiscal year end',
+  Feb:'Pre-FY budget spend; Biennale running; Valentine events; before Ramadan (8 Feb 2027)',
+  Mar:'Board exams (CBSE, Kerala SSLC/+2); fiscal year close freezes L&D budgets',
+  Apr:'Kerala school vacation starts; Vishu; kids\' workshops up; adult workshops mixed',
+  May:'Peak vacation (family/kids workshops); arts & hobby peak; heat limits outdoor',
+  Jun:'SW monsoon onset (~1 Jun); lowest outdoor activity; some indoor classes continue',
+  Jul:'Heavy monsoon; Kochi ×0.88 for arts/hobby/fitness, ×0.8 for niche experiences',
+  Aug:'Late monsoon; moderate pickup; niche still suppressed; college semester starts',
+  Sep:'Onam (Thiruvonam 12 Sep 2027); household spend diverts to festival; mixed signal',
+  Oct:'Post-monsoon recovery; Dussehra/Diwali buildup (28-29 Oct 2027); niche peaks',
+  Nov:'Event season opens — festivals, concerts, holiday workshops; wedding season dampens weekends',
+  Dec:'Peak month — NYE parties, Christmas baking, Biennale opens, tourist season for Fort Kochi niche'
+};
+// Bengaluru seasonality (from seasonality.csv)
+const SEASON_BLR = [1.15,1.12,0.92,0.91,0.97,0.97,0.92,0.94,0.97,0.99,1.07,1.05];
+
+// Kerala scenarios aligned to model_v2.py (research2) — Kochi + Bengaluru combined
+// Key insight: mid case ad spend is only ~₹825/mo — the binding constraint is market SIZE, not cost
+const KERALA_SCENARIOS = {
+  pessimistic: {
+    label:'Low (Conservative)', orgRate:1.5, churn:0.08, gmvPerOrg:18000,
+    platformTake:0.06, pgMargin:0.005,
+    fixedCost:100000, mktgCost:20000, mktgRampEarly:0.5, y2CostMult:1.10,
+    // model_v2.py outputs for reference:
+    // m24: 0.3 active orgs, GMV ₹0.5L total, cum P&L -₹2.44L
+    ltvCac: {monthlyRev:559, lifetime:12.5, ltv:6985, cac:10000, ratio:0.7, payback:17.9, adSpendYr:2790}
+  },
+  base: {
+    label:'Mid (Base)', orgRate:3, churn:0.05, gmvPerOrg:28000,
+    platformTake:0.06, pgMargin:0.01,
+    fixedCost:108000, mktgCost:25000, mktgRampEarly:0.6, y2CostMult:1.15,
+    // model_v2.py: m24: 5.8 active orgs, GMV ₹25.9L total, cum P&L -₹1.57L
+    ltvCac: {monthlyRev:1257, lifetime:20, ltv:25146, cac:2000, ratio:12.6, payback:1.6, adSpendYr:9900}
+  },
+  optimistic: {
+    label:'High (Optimistic)', orgRate:5, churn:0.03, gmvPerOrg:38000,
+    platformTake:0.06, pgMargin:0.015,
+    fixedCost:120000, mktgCost:30000, mktgRampEarly:0.7, y2CostMult:1.20,
+    // model_v2.py: m24: 63.4 active orgs, GMV ₹500.8L total, cum P&L +₹17.1L
+    ltvCac: {monthlyRev:2235, lifetime:33.3, ltv:74508, cac:556, ratio:134, payback:0.2, adSpendYr:24439}
+  }
+};
+
+// Funnel benchmarks (from research2/funnel_benchmarks.md)
+const FUNNEL = {
+  steps: [
+    {name:'Meta CPC, India', low:'₹40', mid:'₹20', high:'₹8', basis:'VB', note:'B2B/creator audience is narrower than D2C'},
+    {name:'Cost per lead (signup)', low:'₹1,500', mid:'₹600', high:'₹250', basis:'VB, weak', note:'No B2B-SMB-specific India CPL found'},
+    {name:'Landing → signup', low:'1%', mid:'3%', high:'6%', basis:'VB', note:'Unbounce SaaS median 3.8%; First Page Sage B2B 0.7%'},
+    {name:'Signup → first paid event', low:'15%', mid:'30%', high:'45%', basis:'VB', note:'SaaS activation 37-42%, adjusted down: paid event needs real buyers'},
+    {name:'Monthly churn', low:'8%', mid:'5%', high:'3%', basis:'VB', note:'⚠ SaaS churn applied to episodic organisers overstates attrition 1.5-3×'},
+    {name:'Buyer drop-off (3% fee)', low:'14%', mid:'7%', high:'0%', basis:'PS', note:'StubHub study: hidden vs transparent fees, NOT fee vs no-fee'}
+  ],
+  hypotheses: [
+    {id:'H1',name:'Enough organisers', status:'Partly validated', color:'am', detail:'~150-300 active in Kochi+BLR (mid). But 300 is a small pool → only ~6 active at m24'},
+    {id:'H2',name:'Real problem exists', status:'Not yet tested', color:'', detail:'Needs 20 organiser interviews'},
+    {id:'H3',name:'Would adopt COFEE', status:'Not yet tested', color:'', detail:'Needs pilot — 25% of problem-havers must run a real event'},
+    {id:'H4',name:'3% + 3% pricing', status:'At risk', color:'rd', detail:'2.5-3× payment-page prices; buyer fee adds friction vs free UPI/Razorpay'},
+    {id:'H5',name:'Digital acquisition', status:'Not yet tested', color:'am', detail:'Mid LTV:CAC 12.6× (healthy), but ad spend is only ₹825/mo — market is too small to spend on'},
+    {id:'H6',name:'2.5% all-in pricing', status:'Disproved', color:'rd', detail:'At 2.5% with 1.95% PG cost, COFEE keeps ~0.55% of GMV. Never breaks even.'}
+  ],
+  keyInsight: 'The binding constraint is market size (~300 organisers in 2 cities), not acquisition cost. Even free leads produce only ~6 active organisers at month 24 in the mid case. The ₹50k ad test validates digital acquisition works, but cannot fix a market that is too small.'
+};
+
+let keralaScenario = 'base';
+
+function computeKeralaProjection(scenarioKey) {
+  const p = KERALA_SCENARIOS[scenarioKey];
+  const rows = [];
+  let activeOrgs = 0, cumOrgs = 0, cumPL = 0, cumGmv = 0;
+
+  for (let i = 0; i < 24; i++) {
+    const calM = i % 12;
+    const year = i < 12 ? 1 : 2;
+    const projM = i + 1;
+
+    let ramp = 1.0;
+    if (projM <= 3) ramp = 0.5;
+    else if (projM <= 6) ramp = 0.75;
+
+    const newOrgs = Math.round(p.orgRate * ramp);
+    const churned = Math.round(activeOrgs * p.churn);
+    activeOrgs = Math.max(0, activeOrgs + newOrgs - churned);
+    cumOrgs += newOrgs;
+
+    const sw = SEASON_W[calM];
+    const gmv = activeOrgs * p.gmvPerOrg * sw * 12;
+    cumGmv += gmv;
+
+    const platRev = gmv * p.platformTake;
+    const pgRev = gmv * p.pgMargin;
+    const totalRev = platRev + pgRev;
+
+    const costMult = year === 2 ? p.y2CostMult : 1.0;
+    const fixedCost = Math.round(p.fixedCost * costMult);
+    let mktgMult = 1.0;
+    if (projM <= 3) mktgMult = p.mktgRampEarly;
+    else if (projM <= 6) mktgMult = 0.9;
+    const mktgCost = Math.round(p.mktgCost * costMult * mktgMult);
+    const totalCost = fixedCost + mktgCost;
+
+    const pl = totalRev - totalCost;
+    cumPL += pl;
+
+    rows.push({
+      label: MONTH_NAMES[calM]+' Y'+year, calM, year, projM, sw,
+      newOrgs, churned, activeOrgs, cumOrgs,
+      gmv, platRev, pgRev, totalRev,
+      fixedCost, mktgCost, totalCost, pl, cumPL, cumGmv
+    });
+  }
+  return rows;
+}
+
+function fmtK(v) {
+  if (Math.abs(v) >= 10000000) return '₹'+(v/10000000).toFixed(2)+' Cr';
+  if (Math.abs(v) >= 100000) return '₹'+(v/100000).toFixed(1)+'L';
+  if (Math.abs(v) >= 1000) return '₹'+(v/1000).toFixed(1)+'k';
+  return '₹'+Math.round(v);
+}
+
+function renderKeralaMoM(el) {
+  const p = KERALA_SCENARIOS[keralaScenario];
+  const rows = computeKeralaProjection(keralaScenario);
+
+  const y1 = rows.filter(r => r.year === 1);
+  const y2 = rows.filter(r => r.year === 2);
+
+  const y1Gmv = y1.reduce((s,r) => s+r.gmv, 0);
+  const y1Rev = y1.reduce((s,r) => s+r.totalRev, 0);
+  const y1Cost = y1.reduce((s,r) => s+r.totalCost, 0);
+  const y1PL = y1Rev - y1Cost;
+
+  const y2Gmv = y2.reduce((s,r) => s+r.gmv, 0);
+  const y2Rev = y2.reduce((s,r) => s+r.totalRev, 0);
+  const y2Cost = y2.reduce((s,r) => s+r.totalCost, 0);
+  const y2PL = y2Rev - y2Cost;
+
+  const y1EndOrgs = y1[y1.length-1].activeOrgs;
+  const y2EndOrgs = y2[y2.length-1].activeOrgs;
+  const beMonth = rows.find(r => r.pl >= 0);
+  const totalPL = y1PL + y2PL;
+  const totalGmv = y1Gmv + y2Gmv;
+
+  // Peak & trough
+  const withOrgs = rows.filter(r => r.activeOrgs > 0);
+  const peak = withOrgs.reduce((b,r) => r.gmv > b.gmv ? r : b, withOrgs[0]);
+  const trough = withOrgs.reduce((w,r) => r.gmv < w.gmv ? r : w, withOrgs[0]);
+
+  const takeRate = ((p.platformTake + p.pgMargin) * 100).toFixed(0);
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 7 of 9 — Kerala Month-on-Month Projection</div>
+    <h1>Kerala Events: Bottom-Up Monthly Build</h1>
+    <p class="lead">24-month projection built from: organiser signing ramp × seasonal GMV per organiser × take rate. Launch: January 2027. Seasonality indices from research2 (calendar-based, low confidence). Churn uses SaaS proxy rates — see warning below.</p>
+
+    <div class="controls mt2">
+      ${['pessimistic','base','optimistic'].map(k => `<button class="pill ${k===keralaScenario?'on':''}" onclick="keralaScenario='${k}';render()">${KERALA_SCENARIOS[k].label}</button>`).join('')}
+    </div>
+
+    <!-- Summary KPIs -->
+    <div class="grid g4 mt">
+      <div class="kpi"><div class="eyebrow">24-Mo GMV</div><div class="n num">${fmtK(totalGmv)}</div><div class="l">Cumulative ticket sales through platform</div></div>
+      <div class="kpi"><div class="eyebrow">Organisers (Y1→Y2)</div><div class="n num">${y1EndOrgs} → ${y2EndOrgs}</div><div class="l">Active at year end</div></div>
+      <div class="kpi ${beMonth?'go':'rd'}"><div class="eyebrow">First Break-Even Month</div><div class="n">${beMonth?beMonth.label:'Never'}</div><div class="l">${beMonth?'Month '+beMonth.projM:'Revenue never exceeds cost'}</div></div>
+      <div class="kpi ${totalPL>=0?'go':'rd'}"><div class="eyebrow">24-Mo Cumulative P&L</div><div class="n num">${fmtK(totalPL)}</div><div class="l">Total profit / (loss)</div></div>
+    </div>
+
+    <!-- Year 1 vs Year 2 -->
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>Year 1 <span class="tag ${y1PL>=0?'go':'rd'}">${fmtK(y1PL)} P&L</span></h3>
+        <div class="grid g3 mt">
+          <div class="kpi"><div class="eyebrow">GMV</div><div class="n num">${fmtK(y1Gmv)}</div></div>
+          <div class="kpi"><div class="eyebrow">Revenue</div><div class="n num">${fmtK(y1Rev)}</div></div>
+          <div class="kpi"><div class="eyebrow">Cost</div><div class="n num">${fmtK(y1Cost)}</div></div>
+        </div>
+        <div class="sub mt">${y1EndOrgs} active organisers · ${fmtK(y1Cost/12)}/mo avg cost</div>
+      </div>
+      <div class="card">
+        <h3>Year 2 <span class="tag ${y2PL>=0?'go':'rd'}">${fmtK(y2PL)} P&L</span></h3>
+        <div class="grid g3 mt">
+          <div class="kpi"><div class="eyebrow">GMV</div><div class="n num">${fmtK(y2Gmv)}</div></div>
+          <div class="kpi"><div class="eyebrow">Revenue</div><div class="n num">${fmtK(y2Rev)}</div></div>
+          <div class="kpi"><div class="eyebrow">Cost</div><div class="n num">${fmtK(y2Cost)}</div></div>
+        </div>
+        <div class="sub mt">${y2EndOrgs} active organisers · ${fmtK(y2Cost/12)}/mo avg cost</div>
+      </div>
+    </div>
+
+    <!-- Seasonality bar -->
+    <div class="card mt2">
+      <h3>Kerala Event Seasonality <span class="tag am">Key Driver</span></h3>
+      <div class="sub mb">Indices averaged across 6 segments in Kochi (research2/seasonality.csv), normalized to weights. Confidence: low (calendar/inference only — no Google Trends or listing archives). Error ±0.15–0.25 per month.</div>
+      <div class="ch" style="height:220px"><canvas id="ch-k-season"></canvas></div>
+      <table class="tbl mt">
+        <tr><th>Month</th><th class="num">Weight</th><th>What Drives It</th></tr>
+        ${MONTH_NAMES.map((m,i) => `<tr><td class="bold">${m}</td><td class="num">${(SEASON_W[i]*100).toFixed(0)}%</td><td class="sub">${SEASON_WHY[m]}</td></tr>`).join('')}
+      </table>
+    </div>
+
+    <!-- GMV chart -->
+    <div class="card mt2">
+      <h3>Monthly GMV Build-Up</h3>
+      <div class="sub mb">Shows how GMV rises from two forces: more organisers joining + Kerala's sharp seasonality. Notice June–July dips even as the organiser base grows.</div>
+      <div class="ch" style="height:280px"><canvas id="ch-k-gmv"></canvas></div>
+    </div>
+
+    <!-- Revenue vs Cost chart -->
+    <div class="card mt2">
+      <h3>Monthly Revenue vs Cost</h3>
+      <div class="sub mb">Revenue follows GMV seasonality; costs are mostly fixed. ${beMonth ? 'First month revenue ≥ cost: <b>'+beMonth.label+'</b> (Month '+beMonth.projM+').' : '<b>Revenue never exceeds cost in this scenario.</b>'}</div>
+      <div class="ch" style="height:280px"><canvas id="ch-k-revcost"></canvas></div>
+    </div>
+
+    <!-- Organiser ramp -->
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>Organiser Signing &amp; Churn</h3>
+        <div class="sub mb">New organisers signed per month vs churned. Sales ramp: 50% rate in months 1–3, 75% in 4–6, full from month 7.</div>
+        <div class="ch" style="height:220px"><canvas id="ch-k-signchurn"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Active Organisers Over Time</h3>
+        <div class="sub mb">Net active organisers after churn (${(p.churn*100).toFixed(0)}%/month). Signing rate: ${p.orgRate}/month at steady state.</div>
+        <div class="ch" style="height:220px"><canvas id="ch-k-active"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Seasonality impact callout -->
+    <div class="card mt2" style="border:2px solid var(--amber);background:var(--amberS)">
+      <h3 style="color:var(--amber)">⚠ Seasonality Impact on Cash Flow</h3>
+      <div class="grid g2 mt">
+        <div>
+          <div class="sub">Peak Month: <b>${peak.label}</b></div>
+          <div class="sub">GMV: ${fmtK(peak.gmv)} · Revenue: ${fmtK(peak.totalRev)} · P&L: ${fmtK(peak.pl)}</div>
+        </div>
+        <div>
+          <div class="sub">Trough Month: <b>${trough.label}</b></div>
+          <div class="sub">GMV: ${fmtK(trough.gmv)} · Revenue: ${fmtK(trough.totalRev)} · P&L: ${fmtK(trough.pl)}</div>
+        </div>
+      </div>
+      <div class="sub mt">The <b>${(peak.gmv / Math.max(trough.gmv, 1)).toFixed(1)}×</b> swing means June–July will always lose money even when the annual picture is healthy. Plan cash reserves to survive 2 consecutive monsoon troughs before the Onam/NYE peak refills the tank.</div>
+    </div>
+
+    <!-- Churn model warning (from research2) -->
+    <div class="card mt2" style="border:2px solid var(--red);background:var(--redS)">
+      <h3 style="color:var(--red)">⚠ Churn Model Bias</h3>
+      <div class="sub mt">The ${(p.churn*100).toFixed(0)}%/month churn rate uses a SaaS proxy (B2B SMB churn 3–8%/mo). This is <b>the wrong concept</b> for episodic workshop organisers:</div>
+      <div class="sub mt">• A yoga studio pausing for monsoon is <b>dormant</b>, not churned — they'll return in September</div>
+      <div class="sub mt">• SaaS churn combines permanent attrition with seasonal dormancy in one number</div>
+      <div class="sub mt">• For episodic organisers, the model <b>overstates real attrition by 1.5–3×</b></div>
+      <div class="sub mt">• This interacts with seasonality: monsoon "churn" is partly already captured in the seasonal index</div>
+      <div class="sub mt" style="font-weight:600">Impact: active organiser counts in this projection are likely 1.5–2× too pessimistic from month 6 onward. The low-case "0.3 active orgs at M24" probably means 0.5–0.9 — still bad, but meaningfully different. The mid-case "5.8" probably means 8–12.</div>
+    </div>
+
+    <!-- Assumptions card -->
+    <div class="card mt2">
+      <h3>Bottom-Up Assumptions (${p.label})</h3>
+      <div class="grid g3 mt">
+        <div>
+          <div class="sub" style="font-weight:600">Organiser Supply</div>
+          <div class="sub">Sign ${p.orgRate} organisers/month at steady state</div>
+          <div class="sub">50% ramp months 1–3, 75% months 4–6</div>
+          <div class="sub">Monthly churn: ${(p.churn*100).toFixed(0)}% of active</div>
+          <div class="sub">Avg GMV per org: ${fmtK(p.gmvPerOrg)}/mo neutral</div>
+        </div>
+        <div>
+          <div class="sub" style="font-weight:600">Revenue Model</div>
+          <div class="sub">Platform take: ${(p.platformTake*100).toFixed(0)}% (2% org + 3% buyer)</div>
+          <div class="sub">PG margin: ${(p.pgMargin*100).toFixed(1)}% of GMV</div>
+          <div class="sub">Blended: ${takeRate}% of GMV</div>
+        </div>
+        <div>
+          <div class="sub" style="font-weight:600">Cost Structure</div>
+          <div class="sub">Fixed: ${fmtK(p.fixedCost)}/mo (2 sales + 1 support + infra)</div>
+          <div class="sub">Marketing: ${fmtK(p.mktgCost)}/mo</div>
+          <div class="sub">Y2 escalation: +${Math.round((p.y2CostMult-1)*100)}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Derivation -->
+    <div class="card mt2">
+      <h3>How Each Number Is Built</h3>
+      <div class="sub mt"><b>Monthly GMV</b> = Active Organisers × Avg GMV/Org × Season Weight × 12</div>
+      <div class="sub mt"><b>Organiser pipeline:</b> 60 named organisers documented. 11 High fit, 3 Medium-High. Sales ramp assumes ${p.orgRate}/month at steady state, with 50% ramp in months 1–3 (Townscript orphans, Spotlight Socials first).</div>
+      <div class="sub mt"><b>GMV per organiser:</b> ${fmtK(p.gmvPerOrg)}/month at neutral seasonality. Derived from: Loa Cafe (~₹2L/mo), Spotlight Socials (~₹2.5L/mo), workshop hosts (~₹32k/mo), annual marathons (~₹5L one-off).</div>
+      <div class="sub mt"><b>Seasonal adjustment:</b> December org generates 2.16× neutral GMV (0.18 × 12). July org generates 0.48× (0.04 × 12). Same organisers, wildly different output.</div>
+      <div class="sub mt"><b>Revenue:</b> ${takeRate}% of GMV → on a ₹1,000 ticket that is ₹${((p.platformTake+p.pgMargin)*1000).toFixed(0)}.</div>
+    </div>
+
+    <!-- Full 24-month table -->
+    <div class="card mt2">
+      <h3>Full 24-Month Projection</h3>
+      <div class="sub mb">Every row: Active Orgs × ${fmtK(p.gmvPerOrg)} × Season × 12 = GMV. Revenue = GMV × ${takeRate}%. Green rows = monthly profit ≥ 0.</div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <tr><th>Month</th><th class="num">Season</th><th class="num">New</th><th class="num">Churn</th><th class="num">Active</th><th class="num">GMV</th><th class="num">Revenue</th><th class="num">Cost</th><th class="num">P&L</th><th class="num">Cum. P&L</th></tr>
+          ${rows.map(r => `<tr style="${r.pl>=0?'background:var(--go3)':r.pl>-50000?'background:#FFFDF0':''}">
+            <td class="bold">${r.label}</td>
+            <td class="num">${(r.sw*100).toFixed(0)}%</td>
+            <td class="num" style="color:var(--go)">+${r.newOrgs}</td>
+            <td class="num" style="color:${r.churned>0?'var(--red)':'var(--mute)'}">${r.churned>0?'-'+r.churned:'—'}</td>
+            <td class="num bold">${r.activeOrgs}</td>
+            <td class="num">${fmtK(r.gmv)}</td>
+            <td class="num">${fmtK(r.totalRev)}</td>
+            <td class="num">${fmtK(r.totalCost)}</td>
+            <td class="num bold" style="color:${r.pl>=0?'var(--goT)':'var(--red)'}">${fmtK(r.pl)}</td>
+            <td class="num" style="color:${r.cumPL>=0?'var(--goT)':'var(--red)'}">${fmtK(r.cumPL)}</td>
+          </tr>`).join('')}
+          <tr style="border-top:2px solid var(--ink)">
+            <td class="bold" colspan="5">Year 1 Total</td>
+            <td class="num bold">${fmtK(y1Gmv)}</td>
+            <td class="num bold">${fmtK(y1Rev)}</td>
+            <td class="num bold">${fmtK(y1Cost)}</td>
+            <td class="num bold" style="color:${y1PL>=0?'var(--goT)':'var(--red)'}">${fmtK(y1PL)}</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="bold" colspan="5">Year 2 Total</td>
+            <td class="num bold">${fmtK(y2Gmv)}</td>
+            <td class="num bold">${fmtK(y2Rev)}</td>
+            <td class="num bold">${fmtK(y2Cost)}</td>
+            <td class="num bold" style="color:${y2PL>=0?'var(--goT)':'var(--red)'}">${fmtK(y2PL)}</td>
+            <td class="num bold" style="color:${totalPL>=0?'var(--goT)':'var(--red)'}">${fmtK(totalPL)}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Key sensitivities -->
+    <div class="card mt2" style="border:2px solid var(--blue);background:var(--blueS)">
+      <h3 style="color:var(--blue)">Key Sensitivities</h3>
+      <div class="sub mt"><b>PG margin:</b> If CoFee Connect's real margin is 0.5% instead of 1%, annual revenue drops ~30%. Get this number from finance.</div>
+      <div class="sub mt"><b>Organiser sign rate:</b> 2/month instead of 3 delays break-even by ~6 months.</div>
+      <div class="sub mt"><b>Anchor organisers:</b> Landing Mentalist Aathi (₹1.1Cr/yr) alone would equal 30+ small workshop hosts.</div>
+      <div class="sub mt"><b>Toggle Pessimistic/Base/Optimistic above to see the range.</b></div>
+    </div>
+  `;
+
+  // === CHARTS ===
+
+  // Seasonality bar
+  makeChart('ch-k-season', {
+    type:'bar',
+    data:{
+      labels:MONTH_NAMES,
+      datasets:[{
+        data:SEASON_W.map(w => Math.round(w*100)),
+        backgroundColor:SEASON_W.map(w => w <= 0.05 ? '#EF444466' : w >= 0.15 ? '#10B98166' : '#3B82F644'),
+        borderColor:SEASON_W.map(w => w <= 0.05 ? '#EF4444' : w >= 0.15 ? '#10B981' : '#3B82F6'),
+        borderWidth:2, borderRadius:6, barPercentage:0.65
+      }]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.raw+'% of annual events'}}},
+      scales:{x:{grid:{display:false}},y:{max:20,grid:{color:'#E3E6EA'},ticks:{callback:v=>v+'%',font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Monthly GMV line
+  makeChart('ch-k-gmv', {
+    type:'line',
+    data:{
+      labels:rows.map(r=>r.label),
+      datasets:[{
+        label:'Monthly GMV',
+        data:rows.map(r=>Math.round(r.gmv)),
+        borderColor:'#3B82F6', backgroundColor:'#3B82F622', fill:true,
+        tension:0.3, pointRadius:3, pointHoverRadius:6, borderWidth:2.5
+      }]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>fmtK(c.raw)}}},
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:9.5},maxRotation:60}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>fmtK(v),font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Revenue vs Cost
+  makeChart('ch-k-revcost', {
+    type:'line',
+    data:{
+      labels:rows.map(r=>r.label),
+      datasets:[
+        {label:'Revenue', data:rows.map(r=>Math.round(r.totalRev)), borderColor:'#10B981', backgroundColor:'#10B98122', fill:true, tension:0.3, pointRadius:2, borderWidth:2},
+        {label:'Cost', data:rows.map(r=>Math.round(r.totalCost)), borderColor:'#EF4444', backgroundColor:'transparent', borderDash:[6,3], tension:0, pointRadius:0, borderWidth:2}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,
+        legend:{display:true,position:'top',labels:{font:{family:'Geist',size:11},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.dataset.label+': '+fmtK(c.raw)}}},
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:9.5},maxRotation:60}},y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>fmtK(v),font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Sign & Churn stacked bar
+  makeChart('ch-k-signchurn', {
+    type:'bar',
+    data:{
+      labels:rows.map(r=>r.label),
+      datasets:[
+        {label:'New signed', data:rows.map(r=>r.newOrgs), backgroundColor:'#10B98177', borderColor:'#10B981', borderWidth:1, borderRadius:3},
+        {label:'Churned', data:rows.map(r=>-r.churned), backgroundColor:'#EF444477', borderColor:'#EF4444', borderWidth:1, borderRadius:3}
+      ]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10},usePointStyle:true,pointStyleWidth:8}}},
+      scales:{x:{grid:{display:false},stacked:true,ticks:{font:{family:'Geist',size:8},maxRotation:60}},y:{stacked:true,grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Active organisers line
+  makeChart('ch-k-active', {
+    type:'line',
+    data:{
+      labels:rows.map(r=>r.label),
+      datasets:[{
+        label:'Active Organisers',
+        data:rows.map(r=>r.activeOrgs),
+        borderColor:'#8B5CF6', backgroundColor:'#8B5CF622', fill:true,
+        tension:0.3, pointRadius:3, pointHoverRadius:6, borderWidth:2.5
+      }]
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.raw+' active organisers'}}},
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:9.5},maxRotation:60}},y:{grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11}}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 8. INTEGRATED BREAK-EVEN MODEL
+// ───────────────────────────────────────────────────────────
+const IM = [
+  {key:'pdf',  label:'PDF Base Case',         sub:'Kerala events, all 11 types, 60 organisers',       color:'#6B7280', be:12, mb:null,mCap:14.9,
+   years:{y1:{orgs:43,tix:8463,gmvL:63,keepsL:3.4,costsL:11.4,plL:-8.0},y2:{orgs:40,tix:19418,gmvL:144.7,keepsL:7.8,costsL:9.0,plL:-1.1},y3:{orgs:37,tix:18524,gmvL:138,keepsL:7.5,costsL:8.9,plL:-1.4},y4:{orgs:34,tix:17104,gmvL:127.4,keepsL:6.9,costsL:8.8,plL:-1.9},y5:{orgs:32,tix:15793,gmvL:117.7,keepsL:6.4,costsL:8.8,plL:-2.4}},
+   monthly:[{m:1,orgs:0,cum:-109500},{m:2,orgs:4,cum:-203270},{m:3,orgs:9,cum:-305045},{m:4,orgs:16,cum:-404003},{m:5,orgs:22,cum:-478996},{m:6,orgs:25,cum:-562368},{m:7,orgs:30,cum:-651605},{m:8,orgs:36,cum:-700604},{m:9,orgs:37,cum:-724431},{m:10,orgs:37,cum:-767597},{m:11,orgs:39,cum:-809650},{m:12,orgs:43,cum:-798707},{m:13,orgs:44,cum:-795354},{m:14,orgs:43,cum:-800048},{m:15,orgs:43,cum:-821912},{m:16,orgs:43,cum:-837132},{m:17,orgs:42,cum:-845310},{m:18,orgs:42,cum:-879425},{m:19,orgs:42,cum:-913584},{m:20,orgs:42,cum:-921221},{m:21,orgs:41,cum:-915966},{m:22,orgs:41,cum:-931010},{m:23,orgs:41,cum:-939844},{m:24,orgs:40,cum:-909960},{m:25,orgs:40,cum:-900150},{m:26,orgs:40,cum:-903720},{m:27,orgs:40,cum:-926885},{m:28,orgs:39,cum:-943999},{m:29,orgs:39,cum:-955146},{m:30,orgs:39,cum:-991723},{m:31,orgs:39,cum:-1028508},{m:32,orgs:38,cum:-1040777},{m:33,orgs:38,cum:-1041137},{m:34,orgs:38,cum:-1060241},{m:35,orgs:38,cum:-1073611},{m:36,orgs:37,cum:-1051232}]},
+
+  {key:'ws',   label:'Workshop-Weighted',      sub:'Workshop/skill-event focus, 80 Kerala organisers, lower churn', color:'#3B82F6', be:12, mb:48, mCap:7.8,
+   years:{y1:{orgs:61,tix:11088,gmvL:90.9,keepsL:4.9,costsL:12.3,plL:-7.4},y2:{orgs:61,tix:26343,gmvL:216,keepsL:11.7,costsL:9.0,plL:2.7},y3:{orgs:59,tix:26070,gmvL:213.8,keepsL:11.6,costsL:9.0,plL:2.6},y4:{orgs:56,tix:24967,gmvL:204.7,keepsL:11.1,costsL:8.9,plL:2.2},y5:{orgs:54,tix:23911,gmvL:196.1,keepsL:10.6,costsL:8.9,plL:1.7}},
+   monthly:[{m:1,orgs:0,cum:-112250},{m:2,orgs:5,cum:-209603},{m:3,orgs:11,cum:-315625},{m:4,orgs:20,cum:-416664},{m:5,orgs:28,cum:-487771},{m:6,orgs:32,cum:-570256},{m:7,orgs:38,cum:-659124},{m:8,orgs:46,cum:-718812},{m:9,orgs:53,cum:-723988},{m:10,orgs:52,cum:-751641},{m:11,orgs:55,cum:-776853},{m:12,orgs:61,cum:-736159},{m:13,orgs:64,cum:-698114},{m:14,orgs:64,cum:-670856},{m:15,orgs:63,cum:-668259},{m:16,orgs:63,cum:-654790},{m:17,orgs:63,cum:-630911},{m:18,orgs:63,cum:-645894},{m:19,orgs:62,cum:-660457},{m:20,orgs:62,cum:-635052},{m:21,orgs:62,cum:-589982},{m:22,orgs:62,cum:-575241},{m:23,orgs:62,cum:-550858},{m:24,orgs:61,cum:-467391},{m:25,orgs:61,cum:-414071},{m:26,orgs:61,cum:-380850},{m:27,orgs:61,cum:-377381},{m:28,orgs:60,cum:-364408},{m:29,orgs:60,cum:-342001},{m:30,orgs:60,cum:-358683},{m:31,orgs:60,cum:-375549},{m:32,orgs:60,cum:-354113},{m:33,orgs:59,cum:-313826},{m:34,orgs:59,cum:-302585},{m:35,orgs:59,cum:-282112},{m:36,orgs:59,cum:-205054}]},
+
+  {key:'comb', label:'Events + Workshops',     sub:'PDF events pipeline + 35 additional workshop creators', color:'#8B5CF6', be:12, mb:48, mCap:8.4,
+   years:{y1:{orgs:60,tix:10147,gmvL:79.1,keepsL:4.3,costsL:12.5,plL:-8.2},y2:{orgs:68,tix:29697,gmvL:231.6,keepsL:12.5,costsL:9.7,plL:2.8},y3:{orgs:64,tix:29907,gmvL:233.3,keepsL:12.6,costsL:9.2,plL:3.4},y4:{orgs:60,tix:28112,gmvL:219.3,keepsL:11.9,costsL:9.2,plL:2.7},y5:{orgs:57,tix:26425,gmvL:206.1,keepsL:11.2,costsL:9.1,plL:2.0}},
+   monthly:[{m:1,orgs:0,cum:-110600},{m:2,orgs:4,cum:-205801},{m:3,orgs:10,cum:-309273},{m:4,orgs:17,cum:-409068},{m:5,orgs:25,cum:-482558},{m:6,orgs:28,cum:-565638},{m:7,orgs:33,cum:-654825},{m:8,orgs:40,cum:-722523},{m:9,orgs:47,cum:-771521},{m:10,orgs:53,cum:-809639},{m:11,orgs:55,cum:-838773},{m:12,orgs:60,cum:-824877},{m:13,orgs:66,cum:-827828},{m:14,orgs:73,cum:-807010},{m:15,orgs:72,cum:-804861},{m:16,orgs:71,cum:-789343},{m:17,orgs:71,cum:-759409},{m:18,orgs:71,cum:-772041},{m:19,orgs:70,cum:-783823},{m:20,orgs:70,cum:-750055},{m:21,orgs:69,cum:-694795},{m:22,orgs:69,cum:-673222},{m:23,orgs:69,cum:-641166},{m:24,orgs:68,cum:-544315},{m:25,orgs:68,cum:-480799},{m:26,orgs:68,cum:-439505},{m:27,orgs:67,cum:-430927},{m:28,orgs:67,cum:-412080},{m:29,orgs:67,cum:-383072},{m:30,orgs:66,cum:-396775},{m:31,orgs:66,cum:-410758},{m:32,orgs:66,cum:-383239},{m:33,orgs:65,cum:-335431},{m:34,orgs:65,cum:-319230},{m:35,orgs:65,cum:-293179},{m:36,orgs:64,cum:-206223}]},
+
+  {key:'hyd',  label:'Kerala → Hyderabad',    sub:'Workshop Kerala pilot, +1 SP in Hyderabad from month 13', color:'#10B981', be:9, mb:32, mCap:10.9,
+   years:{y1:{orgs:61,tix:11672,gmvL:101.5,keepsL:5.5,costsL:12.7,plL:-7.2},y2:{orgs:125,tix:42787,gmvL:372.2,keepsL:20.1,costsL:18.2,plL:1.9},y3:{orgs:120,tix:55876,gmvL:486.1,keepsL:26.3,costsL:15.0,plL:11.3},y4:{orgs:115,tix:53547,gmvL:465.9,keepsL:25.2,costsL:14.9,plL:10.3},y5:{orgs:110,tix:51281,gmvL:446.1,keepsL:24.1,costsL:14.8,plL:9.3}},
+   monthly:[{m:1,orgs:0,cum:-115250},{m:2,orgs:5,cum:-215158},{m:3,orgs:11,cum:-323378},{m:4,orgs:20,cum:-425809},{m:5,orgs:28,cum:-497114},{m:6,orgs:32,cum:-580493},{m:7,orgs:38,cum:-669641},{m:8,orgs:46,cum:-726456},{m:9,orgs:53,cum:-726309},{m:10,orgs:52,cum:-750210},{m:11,orgs:55,cum:-769914},{m:12,orgs:61,cum:-717009},{m:13,orgs:64,cum:-733259},{m:14,orgs:69,cum:-776073},{m:15,orgs:78,cum:-859102},{m:16,orgs:89,cum:-922464},{m:17,orgs:101,cum:-958327},{m:18,orgs:112,cum:-1043289},{m:19,orgs:123,cum:-1091945},{m:20,orgs:127,cum:-1027533},{m:21,orgs:126,cum:-910417},{m:22,orgs:126,cum:-846016},{m:23,orgs:125,cum:-754768},{m:24,orgs:125,cum:-529173},{m:25,orgs:124,cum:-365692},{m:26,orgs:124,cum:-245675},{m:27,orgs:124,cum:-193191},{m:28,orgs:123,cum:-119209},{m:29,orgs:123,cum:-23859},{m:30,orgs:122,cum:-17058},{m:31,orgs:122,cum:-10680},{m:32,orgs:121,cum:82452},{m:33,orgs:121,cum:218281},{m:34,orgs:121,cum:288310},{m:35,orgs:120,cum:379248},{m:36,orgs:120,cum:598353}]}
+];
+
+let activeIM = 'ws';
+
+const IM_SENSITIVITY = [
+  {change:'Base (as modelled)',         be:'Mo 12', mb:'Mo 48', cap:'₹7.8L'},
+  {change:'Churn 3.5%/mo (same as PDF)',be:'Mo 12', mb:'Never', cap:'₹7.9L'},
+  {change:'Churn 2.0%/mo (very sticky)',be:'Mo 12', mb:'Mo 39', cap:'₹7.7L'},
+  {change:'Tickets/org 30/mo (−20%)',   be:'Mo 12', mb:'Never', cap:'₹9.0L'},
+  {change:'Tickets/org 50/mo (+30%)',   be:'Mo 9',  mb:'Mo 24', cap:'₹6.7L'},
+  {change:'Avg ticket ₹650 (−20%)',     be:'Mo 12', mb:'Never', cap:'₹9.1L'},
+  {change:'Avg ticket ₹1000 (+22%)',    be:'Mo 9',  mb:'Mo 26', cap:'₹7.0L'},
+  {change:'2 salespeople (₹40K salary)',be:'Mo 12', mb:'Mo 29', cap:'₹5.8L'},
+  {change:'+PG margin 1.0%',            be:'Mo 9',  mb:'Mo 28', cap:'₹7.1L'},
+  {change:'+PG margin 0.5%',            be:'Mo 9',  mb:'Mo 36', cap:'₹7.4L'},
+  {change:'Fee 2%+3%=5%',               be:'Mo 12', mb:'Never', cap:'₹8.6L'},
+  {change:'Fee 3%+4%=7%',               be:'Mo 9',  mb:'Mo 28', cap:'₹7.1L'},
+];
+
+function renderBreakEven(el) {
+  const sc = IM.find(s => s.key === activeIM);
+  const yrs = ['y1','y2','y3','y4','y5'];
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 8 of 9 — Integrated Break-Even Model</div>
+    <h1>Workshop Direction: Break-Even Analysis</h1>
+    <p class="lead">Four scenarios compared: how weighting toward workshops/skill-events shifts break-even timing, capital needs, and 5-year profitability. Same 3 salespeople at ₹20K/month, same lean cost structure.</p>
+
+    <!-- Scenario cards -->
+    <div class="grid g4 mt2">
+      ${IM.map(s => `
+        <div class="sc-card ${s.key===activeIM?'on':''}" onclick="activeIM='${s.key}';render()" style="cursor:pointer">
+          <div class="sc-name" style="color:${s.color}">${s.label}</div>
+          <div style="font-size:11px;color:var(--mute);margin-bottom:8px">${s.sub}</div>
+          <div class="grid g2" style="gap:6px">
+            <div class="kpi ${s.be?'go':'rd'}" style="padding:8px 10px"><div class="eyebrow" style="font-size:9px">Break-even</div><div class="n" style="font-size:17px">${s.be?'Mo '+s.be:'Never'}</div></div>
+            <div class="kpi ${s.mb?'go':'rd'}" style="padding:8px 10px"><div class="eyebrow" style="font-size:9px">Money back</div><div class="n" style="font-size:17px">${s.mb?'Mo '+s.mb:'Never'}</div></div>
+          </div>
+          <div class="sub" style="margin-top:6px">Max capital: ₹${s.mCap}L</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Comparison table -->
+    <div class="card mt2">
+      <h3>Head-to-Head Comparison</h3>
+      <table class="tbl mt">
+        <tr><th>Metric</th>${IM.map(s => `<th class="num" style="color:${s.color}">${s.label.split('(')[0].trim()}</th>`).join('')}</tr>
+        <tr><td class="bold">Monthly break-even</td>${IM.map(s => `<td class="num bold" style="color:${s.be?'var(--goT)':'var(--red)'}">${s.be?'Month '+s.be:'Never'}</td>`).join('')}</tr>
+        <tr><td class="bold">Money back</td>${IM.map(s => `<td class="num bold" style="color:${s.mb?'var(--goT)':'var(--red)'}">${s.mb?'Month '+s.mb:'Never'}</td>`).join('')}</tr>
+        <tr><td>Max capital needed</td>${IM.map(s => `<td class="num">₹${s.mCap}L</td>`).join('')}</tr>
+        ${yrs.map(yk => {
+          const yr = parseInt(yk.slice(1));
+          return `<tr style="${yr===1?'border-top:2px solid var(--line)':''}"><td>Year ${yr} P&L</td>${IM.map(s => {
+            const v = s.years[yk].plL;
+            return `<td class="num bold" style="color:${v>=0?'var(--goT)':'var(--red)'}">₹${v>0?'+':''}${v.toFixed(1)}L</td>`;
+          }).join('')}</tr>`;
+        }).join('')}
+        <tr style="border-top:2px solid var(--ink)"><td class="bold">5-Year Total</td>${IM.map(s => {
+          const t = yrs.reduce((a,yk) => a + s.years[yk].plL, 0);
+          return `<td class="num bold" style="color:${t>=0?'var(--goT)':'var(--red)'}">₹${t>0?'+':''}${t.toFixed(1)}L</td>`;
+        }).join('')}</tr>
+        <tr><td>Y3 Organisers</td>${IM.map(s => `<td class="num">${s.years.y3.orgs}</td>`).join('')}</tr>
+        <tr><td>Y3 Tickets</td>${IM.map(s => `<td class="num">${s.years.y3.tix.toLocaleString('en-IN')}</td>`).join('')}</tr>
+        <tr><td>Y3 GMV</td>${IM.map(s => `<td class="num">₹${s.years.y3.gmvL.toFixed(0)}L</td>`).join('')}</tr>
+      </table>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>Cumulative Profit/(Loss) — All 4 Scenarios</h3>
+        <div class="sub mb">The workshop direction (blue, purple) recovers capital; the PDF base (grey) never does.</div>
+        <div class="ch" style="height:320px"><canvas id="ch-im-cum"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Active Organisers Over Time</h3>
+        <div class="sub mb">Retention is the key driver. Lower churn = more organisers = more revenue at zero acquisition cost.</div>
+        <div class="ch" style="height:320px"><canvas id="ch-im-orgs"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card mt2">
+      <h3>5-Year Profit by Scenario</h3>
+      <div class="ch" style="height:280px"><canvas id="ch-im-5yr"></canvas></div>
+    </div>
+
+    <!-- Year-by-year detail for selected -->
+    <div class="card mt2">
+      <h3>Year-by-Year Detail: ${sc.label} <span class="tag ${sc.mb?'go':'am'}">${sc.sub}</span></h3>
+      <table class="tbl mt">
+        <tr><th>Metric</th>${yrs.map(yk => `<th class="num">Year ${yk.slice(1)}</th>`).join('')}</tr>
+        <tr><td>Active organisers (year end)</td>${yrs.map(yk => `<td class="num">${sc.years[yk].orgs}</td>`).join('')}</tr>
+        <tr><td>Tickets processed</td>${yrs.map(yk => `<td class="num">${sc.years[yk].tix.toLocaleString('en-IN')}</td>`).join('')}</tr>
+        <tr><td>Ticket sales (GMV)</td>${yrs.map(yk => `<td class="num">₹${sc.years[yk].gmvL.toFixed(0)}L</td>`).join('')}</tr>
+        <tr><td>COFEE keeps</td>${yrs.map(yk => `<td class="num">₹${sc.years[yk].keepsL.toFixed(1)}L</td>`).join('')}</tr>
+        <tr><td>COFEE spends</td>${yrs.map(yk => `<td class="num" style="color:var(--red)">₹${sc.years[yk].costsL.toFixed(1)}L</td>`).join('')}</tr>
+        <tr><td class="bold">Profit/(loss)</td>${yrs.map(yk => {
+          const v = sc.years[yk].plL;
+          return `<td class="num bold" style="color:${v>=0?'var(--goT)':'var(--red)'}">₹${v>0?'+':''}${v.toFixed(1)}L</td>`;
+        }).join('')}</tr>
+      </table>
+    </div>
+
+    <!-- Retention effect -->
+    <div class="card mt2" style="border:2px solid var(--go);background:var(--go3)">
+      <h3 style="color:var(--goT)">Why Workshops Shift Break-Even: The Retention Effect</h3>
+      <div class="grid g3 mt">
+        <div>
+          <div class="sub" style="font-weight:600">Month 12 — Active Organisers</div>
+          <div style="font-size:28px;font-weight:700;color:var(--ink)">43 <span style="font-size:14px;color:var(--mute)">PDF base</span></div>
+          <div style="font-size:28px;font-weight:700;color:var(--go)">61 <span style="font-size:14px;color:var(--mute)">Workshop (+42%)</span></div>
+        </div>
+        <div>
+          <div class="sub" style="font-weight:600">Month 24 — Active Organisers</div>
+          <div style="font-size:28px;font-weight:700;color:var(--ink)">40 <span style="font-size:14px;color:var(--mute)">PDF base</span></div>
+          <div style="font-size:28px;font-weight:700;color:var(--go)">61 <span style="font-size:14px;color:var(--mute)">Workshop (+53%)</span></div>
+        </div>
+        <div>
+          <div class="sub" style="font-weight:600">Month 36 — Active Organisers</div>
+          <div style="font-size:28px;font-weight:700;color:var(--ink)">37 <span style="font-size:14px;color:var(--mute)">PDF base</span></div>
+          <div style="font-size:28px;font-weight:700;color:var(--go)">59 <span style="font-size:14px;color:var(--mute)">Workshop (+59%)</span></div>
+        </div>
+      </div>
+      <div class="sub mt">The 1 percentage point difference in monthly churn (3.5% → 2.5%) compounds to <b>59% more active organisers by month 36</b>. Each retained organiser is revenue that costs nothing to re-acquire.</div>
+    </div>
+
+    <!-- Sensitivity -->
+    <div class="card mt2">
+      <h3>Sensitivity: Workshop-Weighted Kerala <span class="tag am">One parameter at a time</span></h3>
+      <div class="sub mb">Base: 80 organisers, 2.5% churn, 38 tickets/org/month, ₹820 avg ticket, 3 SP at ₹20K, 6% fee (3+3), no PG margin included.</div>
+      <table class="tbl mt">
+        <tr><th>Change</th><th class="num">Break-even</th><th class="num">Money back</th><th class="num">Max capital</th></tr>
+        ${IM_SENSITIVITY.map((r,i) => `<tr style="${i===0?'background:var(--blueS);font-weight:600':''}">
+          <td>${r.change}</td>
+          <td class="num" style="color:${r.be.includes('9')?'var(--goT)':'var(--ink)'}">${r.be}</td>
+          <td class="num" style="color:${r.mb==='Never'?'var(--red)':'var(--goT)'}">${r.mb}</td>
+          <td class="num">${r.cap}</td>
+        </tr>`).join('')}
+      </table>
+    </div>
+
+    <!-- What has to be true -->
+    <div class="card mt2" style="border:2px solid var(--blue);background:var(--blueS)">
+      <h3 style="color:var(--blue)">What Has to Be True</h3>
+      <div class="grid g2 mt">
+        <div>
+          <div style="font-weight:600;font-size:13px">80 workshop creators accessible in Kerala</div>
+          <div class="sub mt">PDF found 60 across all types. The +20 assumes off-platform workshop creators. <b>Test:</b> survey Kochi workshop cafes and Instagram in month 1.</div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:13px">Workshop churn at 2.5%/month</div>
+          <div class="sub mt">No public data. Our judgement based on recurring classes being stickier. <b>Test:</b> track cohort retention from month 3.</div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:13px">38 tickets/organiser/month</div>
+          <div class="sub mt">About 2 sessions/week × 10 tickets + seasonal peaks. <b>Test:</b> first 5 organisers' actual ticket counts.</div>
+        </div>
+        <div>
+          <div style="font-weight:600;font-size:13px">PG margin is pure upside</div>
+          <div class="sub mt">At +1%, break-even pulls to month 9 and money-back to month 28. <b>Action:</b> get this number from finance before launch.</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Cumulative P&L chart
+  const labels = Array.from({length:36},(_,i)=>'M'+(i+1));
+  makeChart('ch-im-cum', {
+    type:'line',
+    data:{
+      labels,
+      datasets: IM.map(s => ({
+        label: s.label,
+        data: s.monthly.map(m => Math.round(m.cum / 100000 * 10) / 10),
+        borderColor: s.color,
+        backgroundColor: s.key === activeIM ? s.color+'22' : 'transparent',
+        fill: s.key === activeIM,
+        tension: .3,
+        pointRadius: s.key === activeIM ? 3 : 0,
+        borderWidth: s.key === activeIM ? 3 : 1.5,
+        borderDash: s.key === 'pdf' ? [5,3] : []
+      }))
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,
+        legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.dataset.label+': ₹'+c.raw.toFixed(1)+'L'}}},
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:9},maxRotation:60}},
+        y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v+'L',font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // Active orgs chart
+  makeChart('ch-im-orgs', {
+    type:'line',
+    data:{
+      labels,
+      datasets: IM.map(s => ({
+        label: s.label,
+        data: s.monthly.map(m => m.orgs),
+        borderColor: s.color,
+        backgroundColor: 'transparent',
+        tension: .3,
+        pointRadius: s.key === activeIM ? 3 : 0,
+        borderWidth: s.key === activeIM ? 3 : 1.5,
+        borderDash: s.key === 'pdf' ? [5,3] : []
+      }))
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,
+        legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.dataset.label+': '+c.raw+' organisers'}}},
+      scales:{x:{grid:{display:false},ticks:{font:{family:'Geist',size:9},maxRotation:60}},
+        y:{grid:{color:'#E3E6EA'},ticks:{font:{family:'Geist Mono',size:11}}}}}
+  });
+
+  // 5-year profit bar
+  makeChart('ch-im-5yr', {
+    type:'bar',
+    data:{
+      labels:['Year 1','Year 2','Year 3','Year 4','Year 5'],
+      datasets: IM.map(s => ({
+        label: s.label,
+        data: yrs.map(yk => s.years[yk].plL),
+        backgroundColor: s.color + '55',
+        borderColor: s.color,
+        borderWidth: 2,
+        borderRadius: 6,
+        barPercentage: 0.8
+      }))
+    },
+    options:{...chartDefaults,
+      plugins:{...chartDefaults.plugins,
+        legend:{display:true,position:'top',labels:{font:{family:'Geist',size:10.5},usePointStyle:true,pointStyleWidth:8}},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.dataset.label+': ₹'+c.raw.toFixed(1)+'L'}}},
+      scales:{x:{grid:{display:false}},
+        y:{grid:{color:'#E3E6EA'},ticks:{callback:v=>'₹'+v+'L',font:{family:'Geist Mono',size:11}}}}}
+  });
+}
+
+// ───────────────────────────────────────────────────────────
+// 9. RISKS
+// ───────────────────────────────────────────────────────────
+function renderRisks(el) {
+  const likColors = {Certain:'rd',High:'rd',Medium:'am',Low:'go'};
+  const impColors = {Critical:'rd',High:'rd',Medium:'am',Low:'go'};
+
+  const certCount = D.risks.filter(r=>r.likelihood==='Certain').length;
+  const highCount = D.risks.filter(r=>r.likelihood==='High').length;
+  const critCount = D.risks.filter(r=>r.impact==='Critical').length;
+
+  el.innerHTML = `
+    <div class="eyebrow mb">Section 9 of 9 — Risk Assessment</div>
+    <h1>What Could Go Wrong</h1>
+    <p class="lead">${D.risks.length} identified risks from research2 analysis. ${critCount} are Critical impact. The binding constraint is market size, not cost.</p>
+
+    <div class="grid g4 mt2">
+      <div class="kpi rd"><div class="n num">${critCount}</div><div class="l">Critical-impact risks</div></div>
+      <div class="kpi rd"><div class="n num">${certCount}</div><div class="l">Certain-likelihood risks</div></div>
+      <div class="kpi am"><div class="n num">${highCount}</div><div class="l">High-likelihood risks</div></div>
+      <div class="kpi"><div class="n num">${D.risks.length - certCount - highCount}</div><div class="l">Medium/Low risks</div></div>
+    </div>
+
+    <div class="card mt2">
+      <div class="risk-row head">
+        <div>ID</div><div>Risk</div><div>Likelihood</div><div>Impact</div><div>Key Question</div>
+      </div>
+      ${D.risks.map(r => `
+        <div class="risk-row">
+          <div class="mono" style="font-weight:600;font-size:12px">${r.id}</div>
+          <div><b style="font-size:13.5px">${r.risk}</b><br><span class="sub">${r.cat}</span></div>
+          <div><span class="tag ${likColors[r.likelihood]}">${r.likelihood}</span></div>
+          <div><span class="tag ${impColors[r.impact]}">${r.impact}</span></div>
+          <div class="sub">${getRiskQuestion(r.id)}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="grid g2 mt2">
+      <div class="card">
+        <h3>Risk Heat Map</h3>
+        <div class="ch" style="height:280px"><canvas id="ch-risk-map"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Top 3 Risks to Address Before Launch</h3>
+        <div style="margin-top:12px">
+          <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+            <div style="font-weight:650;font-size:14px;color:var(--red)">1. Market too small to matter (R1)</div>
+            <div class="sub" style="margin-top:4px">Only ~300 organisers in Kochi+BLR. Even with zero CAC, mid-case produces only 6 active at month 24. The ₹10k/mo ops cost dwarfs the ₹825/mo ad spend. <b>What settles it:</b> Enumerate all paid-workshop organisers in Kochi — if &lt; 100, the mid case is the ceiling.</div>
+          </div>
+          <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+            <div style="font-weight:650;font-size:14px;color:var(--red)">2. No distribution (R2)</div>
+            <div class="sub" style="margin-top:4px">COFEE provides zero buyer traffic. Organisers must bring their own audience. This is permanent unless COFEE builds a consumer app. <b>What settles it:</b> Run 10 Kochi organisers on COFEE; if they sell the same volume as via Instagram DM, COFEE adds no marginal value.</div>
+          </div>
+          <div style="padding:10px 0">
+            <div style="font-weight:650;font-size:14px;color:var(--red)">3. PG margin is unknown (R10)</div>
+            <div class="sub" style="margin-top:4px">CoFee Connect's actual Cashfree UPI rate is still a placeholder (1%). If the real rate is 1.95%, thin pricing (2–2.5% all-in) is dead. If UPI is truly ≈ 0 to CoFee, the entire margin picture changes. <b>What settles it:</b> One email to the Cashfree account manager.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Risk heat map (scatter)
+  const likMap = {Certain:4,High:3,Medium:2,Low:1};
+  const impMap = {Critical:4,High:3,Medium:2,Low:1};
+  makeChart('ch-risk-map', {
+    type:'scatter',
+    data:{
+      datasets:[{
+        data:D.risks.map(r=>({x:likMap[r.likelihood]+(Math.random()*.3-.15),y:impMap[r.impact]+(Math.random()*.3-.15)})),
+        backgroundColor:D.risks.map(r=>{const s=likMap[r.likelihood]+impMap[r.impact]; return s>=6?'#EF4444':s>=4?'#F59E0B':'#3B82F6'}),
+        pointRadius:10,
+        pointHoverRadius:13
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>D.risks[c.dataIndex].id+': '+D.risks[c.dataIndex].risk.substring(0,60)+'…'}}},
+      scales:{
+        x:{title:{display:true,text:'Likelihood →',font:{family:'Geist',size:12}},min:0.5,max:4.5,ticks:{callback:v=>({1:'Low',2:'Medium',3:'High',4:'Certain'}[Math.round(v)]||''),font:{family:'Geist',size:11}},grid:{color:'#E3E6EA'}},
+        y:{title:{display:true,text:'Impact →',font:{family:'Geist',size:12}},min:0.5,max:4.5,ticks:{callback:v=>({1:'Low',2:'Medium',3:'High',4:'Critical'}[Math.round(v)]||''),font:{family:'Geist',size:11}},grid:{color:'#E3E6EA'}}}
+    }
+  });
+}
+
+function getRiskQuestion(id) {
+  const qs = {
+    R1:'If the SAM is only 300, how do you build a business at ₹1,257/org/mo?',
+    R2:'What feature is worth 6% when WhatsApp+UPI is free?',
+    R3:'Can features justify 6% vs 0% (UPI) or 2% (Razorpay)?',
+    R4:'What happens when Cashfree promo ends and they charge 1.95%?',
+    R5:'Should we use real retention/dormancy data instead of SaaS churn?',
+    R6:'What is CoFee Connect\'s actual UPI cost? One email settles this.',
+    R7:'What was Blake et al. actually measuring? Have we misread it?',
+    R8:'Can we get Google Trends data to validate these indices?',
+    R9:'Can we enumerate off-platform organisers in one city?',
+    R10:'One email to Cashfree account manager — when?'
+  };
+  return qs[id]||'';
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COFEE Events: Kerala viability study</title>
+<meta name="claude:search" content="A strategy report on launching an event-ticketing product in Kerala, India, with market sizing, competitor fees, unit economics and a pilot plan. Readers can change pricing, payment mix and volume in a live calculator and see revenue and break-even update. It reads like a consultancy decision memo with a settlement-statement style ticket breakdown and a searchable evidence ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a consultancy decision memo for a leadership team: finding first, numbers sourced, calm.
+   IDEA: an organiser's settlement statement: every rupee of a Rs1,000 ticket accounted for.
+   PICTURE: the hero is the verdict beside a live Rs1,000-ticket statement; below it, break-even versus the Kerala market.
+   COLOUR and TYPE: white, ink #101418, slate rules, one warm-yellow slab behind the key figure only; Manrope throughout.
+   LAYOUT: figure-first bands, sticky section row above 900px, tables that stack on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56606b,#a3adb8);--rule:light-dark(#dfe3e8,#2a323b);--soft:light-dark(#f4f6f8,#171d24);--slab:#ffd84a;--slabink:#101418;--bar:light-dark(#2f4f6f,#8fb3d6);--bar2:light-dark(#9aa7b4,#5b6875);--neg:light-dark(#b3261e,#ff8a80);--pos:light-dark(#1f6f43,#7fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;font-weight:800;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;margin:26px 0 8px;font-weight:700}
+p,li{max-width:70ch}
+.lede{font-size:19px;color:var(--ink);max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:13.5px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.sec{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.sec .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+nav.sec a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.sec a:hover,nav.sec a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
+@media(min-width:900px){nav.sec{position:sticky;top:0}}
+section{border-top:1px solid var(--rule)}
+.kicker{color:var(--mute);font-size:14px;font-weight:600;margin:0 0 6px}
+.point{font-size:18px;margin:4px 0 22px;max-width:72ch;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:inline-block;background:var(--slab);color:var(--slabink);padding:6px 12px;border-radius:6px;font-weight:800;font-size:15px;margin-bottom:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule);margin-top:22px}
+.fig1{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule)}
+.fig1 b{display:block;font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-weight:800}
+.fig1 span{font-size:13.5px;color:var(--mute)}
+.stmt{border:1px solid var(--rule);border-radius:12px;padding:18px 18px 12px;background:var(--soft)}
+.stmt h3{margin:0 0 2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.seg button,.btn{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+.line:last-child{border-bottom:0}
+.line.tot{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;margin-top:4px;padding-top:9px}
+.line .num.neg{color:var(--neg)}
+.key{background:var(--slab);color:var(--slabink);padding:0 6px;border-radius:4px}
+.bars{display:grid;gap:8px;margin:12px 0}
+.brow{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14.5px}
+.track{background:var(--soft);border-radius:4px;height:20px;position:relative;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.fill.alt{background:var(--bar2)}
+.fill.neg{background:var(--neg)}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) 80px}.brow .track{grid-column:1/-1;order:3}}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 6px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mute)}
+td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px)}
+.card{border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+.g{display:inline-block;font-size:11.5px;font-weight:800;border-radius:4px;padding:0 5px;margin-left:3px;vertical-align:1px;text-decoration:none;border:1px solid var(--rule);color:var(--mute)}
+.g.V{color:var(--pos)}.g.A{color:var(--neg)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px}
+label{display:grid;gap:4px;font-size:13.5px;color:var(--mute)}
+input,select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule)}
+.out div{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule)}
+.out b{display:block;font-size:22px;font-weight:800}
+.out span{font-size:13px;color:var(--mute)}
+.big{font-size:clamp(30px,4vw,44px)!important}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid var(--rule)}
+.tag.s{color:var(--neg)}.tag.e{color:var(--pos)}
+details{border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+footer{color:var(--mute);font-size:13.5px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+ <div>
+  <p class="kicker">KeyValue leadership · COFEE Events · Kerala market study · 13 December 2026</p>
+  <h1>COFEE Events can work in Kerala, but only as organiser-first infrastructure priced at about 5% in total</h1>
+  <span class="verdict">Verdict: conditional go, repositioned</span>
+  <p class="lede">A 2% consumer marketplace against BookMyShow and District loses money at any realistic volume. The same assets work differently: a ticketing layer for organisers who already have an audience, run by a lean team shared with CoFee. Organisers pay 2% and fans pay a visible 3% buyer fee. That still costs half of what incumbents take. This version breaks even at about <span class="num key">₹5 cr</span> of annual ticket sales. Kerala supports roughly ₹6.6 cr for a new entrant by Year 3. A six-month Kochi pilot costing about ₹14 lakh tests the assumptions before any larger commitment.</p>
+  <div class="figs">
+   <div class="fig1"><b class="num">₹60–70 cr</b><span>Kerala paid-ticket sales a year (three methods agree; outer range ₹31–221 cr)</span></div>
+   <div class="fig1"><b class="num">₹19 cr</b><span>Of that, what COFEE can serve (all Kerala); ₹15 cr in the three launch districts</span></div>
+   <div class="fig1"><b class="num">9–15%</b><span>What incumbents actually take, not the 5–7% assumed in the brief</span></div>
+   <div class="fig1"><b class="num">₹16 cr → ₹5 cr</b><span>Break-even ticket sales: lean team at 2%, then repriced to 2% + 3% buyer fee</span></div>
+  </div>
+ </div>
+ <div class="stmt" id="statement">
+  <h3>Settlement statement: one ₹1,000 ticket</h3>
+  <p class="small mute" style="margin:0">What COFEE keeps after every cost a ticket carries. Pick a price model and a payment method.</p>
+  <div class="seg" role="group" aria-label="Price model" id="stModel">
+   <button aria-pressed="true" data-v="a">2% (brief)</button><button aria-pressed="false" data-v="f">2% + 3% buyer fee</button><button aria-pressed="false" data-v="c">0% + 2.5% buyer</button>
+  </div>
+  <div class="seg" role="group" aria-label="Payment method" id="stMix">
+   <button aria-pressed="true" data-v="blended">Typical mix</button><button aria-pressed="false" data-v="upi">UPI</button><button aria-pressed="false" data-v="credit">Credit card</button>
+  </div>
+  <div id="stLines"></div>
+  <p class="small mute" style="margin:8px 0 0">Typical mix: 75% UPI, 13% credit, 4% debit, 4% netbanking, 4% other <a class="g E" href="#ev-PAY-66">PAY-66</a>. UPI costs nothing to accept <a class="g V" href="#ev-PAY-01">PAY-01</a>; credit cards cost about 1.9% <a class="g E" href="#ev-PAY-18">PAY-18</a>. The 18% GST on the fee is collected on top and passed to the government.</p>
+ </div>
+</div>
+</header>
+
+<nav class="sec" aria-label="Sections"><div class="scroll">
+<a href="#s1">1 Summary</a><a href="#s2">2 Context</a><a href="#s3">3 Market</a><a href="#s4">4 Districts</a><a href="#s5">5 Competitors</a><a href="#s6">6 Demand</a><a href="#s7">7 The 2% model</a><a href="#s8">8 Financials</a><a href="#calc">Calculator</a><a href="#s9">9 Go-to-market</a><a href="#s10">10 Positioning</a><a href="#s11">11 Risks</a><a href="#s12">12 Pilot</a><a href="#s13">13 Recommendation</a><a href="#s14">14 Sources</a>
+</div></nav>
+
+<section id="s1" class="band"><div class="wrap">
+<h2>1. Executive summary</h2>
+<p class="point">Competing head-on with BookMyShow and District doesn't pay. The way in is to be cheaper infrastructure for organisers who bring their own audiences.</p>
+<div class="grid2">
+ <div class="card"><h3>Market viability: yes, but small and concentrated</h3>
+ <p>Kerala sells about ₹60–70 cr of paid event tickets a year. Three independent methods agree: live listings ₹60 cr, venue capacity ₹66 cr, and a category build ₹70 cr. A top-down check from national figures gives ₹66 cr. Kochi holds about half of it. Large anchor properties add ₹20–27 cr but are mostly locked or self-run. After removing what COFEE can't reach, about ₹19 cr is serviceable.</p></div>
+ <div class="card"><h3>Business viability: not at 2% alone; yes with a 5% total price</h3>
+ <p>At 2%, COFEE keeps about ₹13.8 per ₹1,000 ticket after costs. A credit-card sale loses money. A dedicated team needs ₹55 cr of annual sales to break even, nearly the whole Kerala market, and even a lean shared team needs ₹16 cr. Adding a transparent 3% buyer fee raises the net take to about 4.3% and brings break-even down to about ₹5 cr. That is reachable by Year 3 and still half the incumbents' take.</p></div>
+ <div class="card"><h3>Execution viability: yes, if COFEE doesn't buy demand</h3>
+ <p>Paid ads cost about ₹500 per ticket buyer, against ₹13–41 of contribution per ticket. Consumer acquisition can never pay back. Organiser acquisition can: a field-sold organiser costs about ₹6,100 and earns COFEE ₹16,000–50,000 a year. Growth must come through organisers' own fans, white-label deals and contestable anchors, not through advertising.</p></div>
+ <div class="card"><h3>What to do</h3>
+ <ul style="margin:0;padding-left:20px">
+  <li>Reposition as option B, organiser-first ticketing. Don't build the consumer discovery app.</li>
+  <li>Run it as an add-on with shared CoFee support, at about ₹21 lakh a year fixed cost.</li>
+  <li>Price at 2% organiser fee plus a 3% buyer fee shown upfront. A/B test against organiser-paid pricing in the pilot.</li>
+  <li>Add white-label ticketing for self-run institutions and bid for one contestable anchor at renewal.</li>
+  <li>Run a six-month Kochi pilot (about ₹14 lakh) with numeric gates before expanding anywhere.</li>
+ </ul></div>
+</div>
+</div></section>
+
+<section id="s2" class="band"><div class="wrap">
+<h2>2. Business context</h2>
+<p class="point">COFEE already owns the hard parts of ticketing: payments, settlement and a registration module. What it doesn't own is an audience.</p>
+<div class="grid2">
+<div>
+<p>CoFee Fintech Pvt Ltd, a KeyValue subsidiary, sells fee collection to schools and academies: UPI and card collection, reminders, instalments and T+1 settlement. Its site already lists a <b>CoFee Events</b> module with registration, ticket scanning and analytics. The diversification is therefore not a new build. It is a decision about how far to take an existing module toward a consumer marketplace.</p>
+<p>The brief treats payment-gateway approvals and PCI work as in place and sunk. The public site shows SOC 2, GDPR and HIPAA badges but makes no claim of RBI payment-aggregator authorisation or PCI DSS. Leadership should confirm both against the RBI authorised list before launch, because the whole cost advantage on UPI depends on processing in-house. The domain cofee.events does not resolve today and needs registering.</p>
+</div>
+<div class="card">
+<h3>Existing scale vs new demand (guardrail)</h3>
+<table class="stack"><thead><tr><th>Lens</th><th>What it is</th><th>Used in sizing?</th></tr></thead><tbody>
+<tr><td>Existing scale</td><td>Company claims 2,000+ institutes, 6 lakh+ students, ₹500 cr+ fees collected (unverified)</td><td>No</td></tr>
+<tr><td>Distribution advantage</td><td>Academies that stage recitals, annual days and tournaments; an existing sales and support team in Kochi; a trusted payments brand</td><td>Only as a cheaper way to sign organisers, tested in the pilot</td></tr>
+<tr><td>New demand</td><td>Kerala events, organisers and ticket buyers, sized from listings, venues and anchors</td><td>Yes, the only basis</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section id="s3" class="band"><div class="wrap">
+<h2>3. Market overview: Kerala's ticketed-event market</h2>
+<p class="point">About ₹65 cr a year, driven by large concerts, New Year events and football. Most of it is either tiny events or big ones locked to incumbents.</p>
+<h3>Three methods, one answer</h3>
+<div class="bars" id="triBars"></div>
+<p class="small mute">Bars show base cases; the range is listed beside each. Live listings: 169 unique paid Kerala events on BookMyShow and District on 11 Dec 2026 <a class="g V" href="#ev-OBS-snapshot">OBS</a>, annualised for a December peak <a class="g A" href="#ev-SUP-62">SUP-62</a> and for events sold off-platform <a class="g A" href="#ev-MOD-24">MOD-24</a>. The top-down check takes FICCI-EY's ₹12,000 cr national live-events figure (excluding Kumbh) <a class="g V" href="#ev-DEM-17">DEM-17</a>, a 20–30% ticketing share and a 1.5–3% Kerala share <a class="g A" href="#ev-MOD-13">MOD-13</a>.</p>
+<h3>By category (base case, annual ticket sales)</h3>
+<div class="bars" id="catBars"></div>
+<div class="scroll"><table id="catTable"><thead><tr><th>Category</th><th class="r">Events/yr</th><th class="r">Paid per event</th><th class="r">Avg price</th><th class="r">Base ₹ cr</th><th class="r">Range ₹ cr</th><th>Serviceable filters (online × switchable)</th></tr></thead><tbody></tbody></table></div>
+<h3>Anchor events: big, but mostly not open</h3>
+<table class="stack"><thead><tr><th>Who controls ticketing</th><th>Examples</th><th class="r">₹ cr a year</th><th>Open to COFEE?</th></tr></thead><tbody>
+<tr><td>Incumbent</td><td>Kerala Blasters home games on District <a class="g V" href="#ev-LRG-14">LRG-14</a></td><td class="r num">3–6</td><td>At renewal; crowds fell from 27,518 to 15,894 <a class="g V" href="#ev-LRG-01">LRG-01</a></td></tr>
+<tr><td>Challenger exclusive</td><td>Super League Kerala on SkillBox <a class="g V" href="#ev-LRG-24">LRG-24</a>; India matches on TicketGenie <a class="g V" href="#ev-LRG-27">LRG-27</a></td><td class="r num">9–12</td><td>At renewal; proves Kerala anchors do switch</td></tr>
+<tr><td>Self-run institutions</td><td>Nehru Trophy, IFFK (~12,000 delegates), Biennale, Huddle Global</td><td class="r num">5–6</td><td>Yes, as white-label infrastructure</td></tr>
+<tr><td>Open, multi-platform</td><td>Marathons (UST Trivandrum 14,000+, Kochi 8,000+)</td><td class="r num">2.5–3</td><td>Yes, today</td></tr>
+</tbody></table>
+<h3>Serviceable and obtainable</h3>
+<div class="figs" style="margin-top:8px">
+ <div class="fig1"><b class="num">₹65 cr</b><span>TAM (three-method base)</span></div>
+ <div class="fig1"><b class="num">₹18.9 cr</b><span>SAM, all Kerala (range ₹6.6–70.8 cr)</span></div>
+ <div class="fig1"><b class="num">₹14.9 cr</b><span>SAM, Kochi + TVM + Kozhikode</span></div>
+ <div class="fig1"><b class="num">₹1.9 → 6.6 cr</b><span>SOM, Year 1 → Year 3 (10% → 35% of SAM)</span></div>
+</div>
+<p class="small mute">SAM keeps the online share of each category, the share of organisers who have their own audience or are switchable, and open anchors only. SOM is capped by market share, not by sales capacity: three reps could sign more organisers than Kerala has. That is itself a finding. Kerala supports about 57 active COFEE organisers by Year 3 <a class="g A" href="#ev-MOD-21">MOD-21</a>.</p>
+</div></section>
+
+<section id="s4" class="band"><div class="wrap">
+<h2>4. District-level opportunity</h2>
+<p class="point">Launch in Kochi alone. Kochi has half the market and the only dense weekly event circuit. Add TVM and Kozhikode only after Kochi passes its gates.</p>
+<div class="grid2">
+<div><div class="bars" id="distBars"></div>
+<p class="small mute">Non-anchor ticket sales, base case. Split from Allevents listing counts (Kochi 92, TVM 43, Kozhikode 24) <a class="g E" href="#ev-SUP-60">SUP-60</a> and the live BookMyShow/District scan (Ernakulam 136 and 96 rows) <a class="g V" href="#ev-OBS-snapshot">OBS</a>, rescaled for the rest of Kerala <a class="g A" href="#ev-MOD-12">MOD-12</a>.</p></div>
+<div><table class="stack"><thead><tr><th>District</th><th>Why it matters</th><th>Sequence</th></tr></thead><tbody>
+<tr><td>Ernakulam (Kochi)</td><td>34+ DJ venues <a class="g V" href="#ev-SUP-04">SUP-04</a>, a comedy circuit, LuLu Bolgatty (3,000) and Adlux halls, 12,000+ festivals, most BMS/District listings</td><td>Pilot, months 0–6</td></tr>
+<tr><td>Thiruvananthapuram</td><td>Workshops dominate listings; Tagore (905) and Nishagandhi; IFFK, Huddle Global and Greenfield cricket as white-label targets</td><td>Months 7–12 if Kochi passes</td></tr>
+<tr><td>Kozhikode</td><td>District lists 24 Kerala events here; Super League Kerala crowds are strongest in the north</td><td>Months 9–15</td></tr>
+<tr><td>Thrissur, Kottayam, Kollam, Kannur</td><td>Occasional mall and hotel shows; Lulu Thrissur (5,000)</td><td>Serve inbound only</td></tr>
+<tr><td>Kasaragod, Palakkad</td><td>Rare but huge rap crowds with overselling incidents <a class="g V" href="#ev-SUP-14">SUP-14</a>: a capacity-capped ticketing use case</td><td>Opportunistic</td></tr>
+<tr><td>Alappuzha, Wayanad, others</td><td>Boat race (self-run), retreats, New Year one-offs</td><td>White-label only</td></tr>
+</tbody></table></div>
+</div>
+<p class="small mute">Minimum density for buyers to find a discovery layer useful: roughly 30–40 live events at any time in a city. Kochi has it today across platforms. No other district does. That is another reason the consumer app should wait.</p>
+</div></section>
+
+<section id="s5" class="band"><div class="wrap">
+<h2>5. Competitive landscape</h2>
+<p class="point">Incumbents take 9–15% because they sell demand, not payments. Against payment links, 2% is just parity.</p>
+<h3>What an organiser pays on a ₹1,000 ticket</h3>
+<div class="bars" id="compBars"></div>
+<p class="small mute">Organiser-side cost, GST included. BookMyShow and District don't publish organiser commission. The 8–12% range comes from anecdotal reports (~10–12%) <a class="g E" href="#ev-CMP-40">CMP-40</a> and District's implied take of 9.2–12.3% a quarter <a class="g E" href="#ev-CMP-11">CMP-11</a>, and needs organiser interviews to confirm. Paytm's ticketing business took ~14.9% <a class="g E" href="#ev-CMP-24">CMP-24</a>. Buyers on those platforms also pay unpublished convenience fees.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Dimension</th><th>BookMyShow</th><th>District (Zomato)</th><th>Organiser tools &amp; links</th><th>COFEE today</th></tr></thead><tbody>
+<tr><td>Business model</td><td>Marketplace + own promoter (live revenue ₹756 cr FY25, mostly gross)</td><td>Marketplace in Eternal's "going-out" segment; loss-making</td><td>Software fee or payment fee</td><td>Fee-collection SaaS + gateway</td></tr>
+<tr><td>Organiser cost</td><td>Unpublished; ~10–12% reported</td><td>% of gross + GST, set per contract</td><td>2–5% (KonfHub 2.5%, Razorpay 2%, Yano ₹6–10/ticket)</td><td>Proposed 2%</td></tr>
+<tr><td>Buyer fees</td><td>Variable convenience fee</td><td>Variable; refund protection is a paid add-on</td><td>Usually none</td><td>Option: 3% shown upfront</td></tr>
+<tr><td>Settlement</td><td>Not public</td><td>Per contract; Insider paid the week after the event</td><td>T+1 to weekly</td><td>T+1 (existing)</td></tr>
+<tr><td>Data</td><td>Platform-owned</td><td>Terms bar organisers from adding buyers to their own lists</td><td>Organiser-owned</td><td>Organiser-owned (a selling point)</td></tr>
+<tr><td>Reach</td><td>700+ cities; 34,000+ events in 2025</td><td>~2 mn monthly transacting users</td><td>None</td><td>None for events</td></tr>
+<tr><td>Kerala presence</td><td>136 Ernakulam rows in our scan</td><td>96 Ernakulam, 24 Kozhikode</td><td>Ticketcookie, Quickerala, IndiaEve (small)</td><td>Academies across 6 districts</td></tr>
+</tbody></table></div>
+<h3>The critical question: will 2% make organisers switch?</h3>
+<p>Not on its own. No challenger in the case studies won on low fees:</p>
+<ul>
+<li>TicketNew won theatres BookMyShow neglected.</li>
+<li>Insider ticketed its parent's own festivals.</li>
+<li>MeraEvents charged 2% but grew through anchor deals.</li>
+<li>Townscript, the closest low-fee model, sold to BookMyShow's parent and has since shut down <a class="g V" href="#ev-SEC-01">SEC-01</a>.</li>
+<li>DICE dropped its "no booking fees" promise to win top shows <a class="g V" href="#ev-GTM-60">GTM-60</a>.</li>
+</ul>
+<p>Organisers who need ticket sales will keep paying 10%+ to platforms that bring buyers. Organisers who already have an audience compare COFEE with a Razorpay link (₹23.60) or a personal UPI QR (₹0), not with BookMyShow. For them the pitch has to be features at link prices: QR check-in, WhatsApp tickets, refunds, T+1 settlement, buyer data and an "official link" that beats Instagram ticket scams <a class="g V" href="#ev-DEM-21">DEM-21</a>.</p>
+</div></section>
+
+<section id="s6" class="band"><div class="wrap">
+<h2>6. Organiser and consumer analysis</h2>
+<p class="point">The first adopters are organisers with their own fans. Buyers will follow the organiser's link, so COFEE doesn't need to be a destination.</p>
+<div class="grid2">
+<div><h3>Organiser segments</h3>
+<table class="stack"><thead><tr><th>Segment</th><th>Own audience?</th><th>What they value</th><th>Fit</th></tr></thead><tbody>
+<tr><td>Workshops, classes, retreats</td><td>Yes</td><td>Low fees, simple registration, WhatsApp tickets</td><td><span class="tag e">High</span></td></tr>
+<tr><td>Academies (recitals, annual days)</td><td>Yes</td><td>One tool for fees and tickets</td><td><span class="tag e">High, test</span></td></tr>
+<tr><td>Comedy collectives, indie bands</td><td>Yes</td><td>Settlement speed, buyer data, scam-proof link</td><td><span class="tag e">High</span></td></tr>
+<tr><td>Running clubs, community sports</td><td>Yes</td><td>Registration fields, bibs, check-in</td><td><span class="tag e">High</span></td></tr>
+<tr><td>Professional meet-ups, conferences</td><td>Partly</td><td>GST invoices, group passes</td><td><span class="tag">Medium</span></td></tr>
+<tr><td>Self-run institutions</td><td>Yes</td><td>Own brand, fraud-proof gates (ITFoK had check-in fraud) <a class="g V" href="#ev-DEM-03">DEM-03</a></td><td><span class="tag e">High via white-label</span></td></tr>
+<tr><td>New promoters, touring acts</td><td>No</td><td>Discovery and marketing</td><td><span class="tag s">Low</span></td></tr>
+<tr><td>Large festivals, league football</td><td>Partly</td><td>Gate operations at scale, exclusivity terms</td><td><span class="tag">At renewal</span></td></tr>
+</tbody></table></div>
+<div><h3>Consumers</h3>
+<ul>
+<li><b>Artist-led demand:</b> 51% attend because they have followed the artist for years; only 4% cite FOMO (BookMyShow Live survey, ~1,700 respondents). Trust flows from the artist to the link they share.</li>
+<li><b>Discovery is fragmented:</b> Instagram, WhatsApp groups, BMS/District, regional sellers like Ticketcookie, and aggregator pages. No Kerala survey splits the channels; this needs primary research.</li>
+<li><b>Trust is the barrier:</b> Kerala police warn against Instagram → WhatsApp → UPI ticket scams and tell buyers to use "official platforms". A COFEE link issued by the organiser, with a verified badge and refunds, answers that.</li>
+<li><b>Spending power, ageing audience:</b> Kerala's monthly spending per head is the highest of the major states (₹6,611 rural, ₹7,834 urban). But 20.7% of people are 60+ and student emigration nearly doubled. That favours family, film-music, cultural and workshop events over youth-only formats.</li>
+</ul>
+<p><b>Implication:</b> start as organiser-led ticketing (option B). Consumer discovery can come later, as a light layer once Kochi has density, not as a funded destination.</p></div>
+</div>
+</div></section>
+
+<section id="s7" class="band"><div class="wrap">
+<h2>7. Business model assessment: the 2% hypothesis</h2>
+<p class="point">2% is sustainable per ticket but too small in total. The fix is price architecture, not volume.</p>
+<div class="grid2">
+<div><h3>Where 2% holds and where it breaks</h3>
+<ul>
+<li><b>Holds on UPI:</b> zero MDR by statute <a class="g V" href="#ev-PAY-01">PAY-01</a>, so COFEE keeps about ₹17.5 per ₹1,000 ticket.</li>
+<li><b>Breaks on credit cards:</b> about 1.9% processing cost turns a card sale into a ₹2 loss.</li>
+<li><b>GST:</b> 2% must be charged plus GST. If GST sits inside the 2%, contribution falls to ₹10.8.</li>
+<li><b>Coming risk:</b> a 0.4% UPI MDR on orders over ₹2,000 is notified but postponed <a class="g V" href="#ev-PAY-06">PAY-06</a>. It would lift break-even by about 8%.</li>
+<li><b>Pass-throughs, not costs:</b> TCS 0.5% and TDS 0.1% are credited to the organiser. Ticket GST (exempt to ₹500, 18% above) is the organiser's <a class="g V" href="#ev-PAY-44">PAY-44</a>.</li>
+<li><b>Not a race to the bottom:</b> "0% fee" offers already exist (Yano, HighApe, Cashfree's first ₹20 lakh) <a class="g V" href="#ev-SEC-34">SEC-34</a>. Price can't be the moat, so the floor should be set by features, not by matching 0%.</li>
+</ul></div>
+<div><h3>Six price architectures on a ₹1,000 ticket (typical payment mix)</h3>
+<div class="scroll"><table id="archTable"><thead><tr><th>Model</th><th class="r">Organiser pays</th><th class="r">Buyer pays extra</th><th class="r">COFEE keeps</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute">"COFEE keeps" is contribution after processing, gateway infrastructure, refunds, chargebacks and support. Organiser 2% plus a 3% buyer fee gives a total of ₹59 on a ₹1,000 ticket, against roughly ₹94–142 organiser commission plus buyer convenience fees on incumbents. A buyer fee must be shown upfront under CCPA drip-pricing rules <a class="g V" href="#ev-PAY-61">PAY-61</a>.</p></div>
+</div>
+</div></section>
+
+<section id="s8" class="band"><div class="wrap">
+<h2>8. Revenue and financial model</h2>
+<p class="point">At 2%, every version loses money through Year 3. Repriced and run lean, COFEE Events turns profitable in Year 3 with about ₹16 lakh cumulative investment.</p>
+<h3>Break-even ticket sales vs what Kerala can give a new entrant</h3>
+<div class="bars" id="beBars"></div>
+<p class="small mute">Black marker: all-Kerala serviceable market (₹18.9 cr). Option A never breaks even: paid buyer acquisition (40% of buyers at ₹500 each) costs more per ticket than the fee earns.</p>
+<h3>Three-year P&amp;L by option (base case, ₹ lakh)</h3>
+<div class="scroll"><table id="pnlTable"><thead><tr><th>Option</th><th class="r">Fixed / yr</th><th class="r">Y3 ticket sales (₹ cr)</th><th class="r">Y3 revenue</th><th class="r">Y3 contribution</th><th class="r">Y3 operating profit</th><th class="r">3-yr cumulative</th></tr></thead><tbody></tbody></table></div>
+<div class="grid2">
+<div><h3>Revenue benchmarks at 2%</h3>
+<table id="benchTable"><thead><tr><th>Unit</th><th class="r">Ticket sales</th><th class="r">Revenue</th><th class="r">Contribution</th></tr></thead><tbody></tbody></table>
+<p class="small mute">Archetypes come from Kerala examples: workshops and comedy rooms (80 × ₹600), a Malayalam indie gig at Tagore or a mall stage (800 × ₹800), and a festival (6,000 × ₹1,800). Event volumes use the obtainable mix of 76% small, 23% medium and 1% large <a class="g A" href="#ev-MOD-14">MOD-14</a>.</p></div>
+<div><h3>Marketing economics</h3>
+<table><tbody>
+<tr><td>Organiser acquisition cost (field sales)</td><td class="r num">₹2,500–17,800 (base ₹6,100) <a class="g E" href="#ev-GTM-38">GTM-38</a></td></tr>
+<tr><td>Contribution per active organiser a year</td><td class="r num">₹16,000 at 2% · ₹50,000 repriced</td></tr>
+<tr><td>Organiser payback</td><td class="r num">4.6 months at 2% · 1.5 months repriced</td></tr>
+<tr><td>Organiser value over 3 years (65% retention)</td><td class="r num">₹33,000 at 2%</td></tr>
+<tr><td>Paid cost per ticket buyer</td><td class="r num">₹63–2,150 (base ₹500) <a class="g E" href="#ev-GTM-02">GTM-02</a></td></tr>
+<tr><td>Buyer lifetime contribution / acquisition cost</td><td class="r num">₹26 / ₹500 = 0.05×</td></tr>
+<tr><td>Incumbent marketing (BMS)</td><td class="r num">5.2% of revenue <a class="g V" href="#ev-GTM-46">GTM-46</a></td></tr>
+</tbody></table>
+<p>The central financial answer: at 2% all-in, COFEE needs about <b>₹16 cr</b> of annual ticket sales with a lean shared team, or <b>₹55 cr</b> with a dedicated one. That is 85% and 290% of the serviceable Kerala market. At a 5% total price, it needs about <b>₹5 cr</b>, or 27% of the serviceable market.</p></div>
+</div>
+<h3>What moves break-even most (lean team at 2%, base ₹16 cr)</h3>
+<div class="bars" id="tornado"></div>
+</div></section>
+
+<section id="calc" class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Calculator: test your own assumptions</h2>
+<p class="point">Same formulas as the model (parity-tested to the rupee). Presets are the model's Year-3 cases for the lean add-on.</p>
+<div class="seg" role="group" aria-label="Preset" id="presetSeg">
+ <button aria-pressed="false" data-v="conservative">Conservative</button><button aria-pressed="true" data-v="base">Base (2%)</button><button aria-pressed="false" data-v="optimistic">Optimistic</button><button aria-pressed="false" data-v="reprice">Recommended: 2% + 3% buyer fee</button><button class="btn" id="reset" type="button">Reset</button>
+</div>
+<div class="calc">
+ <form class="inputs" id="calcForm" onsubmit="return false">
+  <label>Organiser fee %<input id="fee_pct" type="number" step="0.1" min="0" max="20"></label>
+  <label>Buyer fee %<input id="buyer_fee_pct" type="number" step="0.1" min="0" max="20"></label>
+  <label>GST on the fee<select id="gst_inclusive"><option value="false">Charged on top</option><option value="true">Inside the fee</option></select></label>
+  <label>Processing cost paid by<select id="bearer"><option value="cofee">COFEE</option><option value="organiser">Organiser</option><option value="buyer">Buyer</option></select></label>
+  <label>UPI share %<input id="mix_upi" type="number" step="1" min="0" max="100"></label>
+  <label>Credit-card share %<input id="mix_credit" type="number" step="1" min="0" max="100"></label>
+  <label>UPI MDR on orders &gt; ₹2,000<select id="upi_mdr_over2000"><option value="0">Off (today)</option><option value="0.4">0.4% (2027 scenario)</option></select></label>
+  <label>Average ticket price ₹<input id="price" type="number" step="10" min="50"></label>
+  <label>Tickets per event<input id="tickets_per_event" type="number" step="10" min="1"></label>
+  <label>Events per year<input id="events" type="number" step="10" min="0"></label>
+  <label>Refund rate %<input id="refund_rate" type="number" step="0.5" min="0"></label>
+  <label>Support cost ₹ per ticket<input id="support_per_ticket" type="number" step="0.25" min="0"></label>
+  <label>Active organisers<input id="organisers_active" type="number" step="1" min="1"></label>
+  <label>Buyers acquired by paid ads %<input id="paid_buyer_share" type="number" step="5" min="0" max="100"></label>
+  <label>Paid cost per buyer ₹<input id="consumer_cac" type="number" step="50" min="0"></label>
+  <label>Fixed cost ₹ lakh a year<input id="fixed_l" type="number" step="1" min="0"></label>
+ </form>
+ <div>
+  <div class="out" id="calcOut"></div>
+  <h3>This ₹1,000 ticket under your settings</h3>
+  <div id="calcWf"></div>
+ </div>
+</div>
+</div></section>
+
+<section id="s9" class="band"><div class="wrap">
+<h2>9. Marketing and go-to-market strategy</h2>
+<p class="point">Organisers first, through people, partnerships and switching offers. Buyers arrive through organisers' own channels at near-zero cost.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Channel</th><th>Cost evidence</th><th>Role</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Field sales to organisers (Kochi)</td><td>Sales exec ₹2.3–4L base; ~₹6,100 per signed organiser</td><td>Core supply engine</td><td><span class="tag e">Use</span></td></tr>
+<tr><td>CoFee academy customers</td><td>Existing relationships; in-app prompt costs little</td><td>Cheaper organiser acquisition (test only)</td><td><span class="tag e">Test in pilot</span></td></tr>
+<tr><td>Townscript migration offer</td><td>First 3 events at 1%; list import</td><td>Win stranded organisers</td><td><span class="tag e">Use</span></td></tr>
+<tr><td>Venues (LuLu stages, Tagore, hotel ballrooms)</td><td>Revenue share or preferred-partner deals</td><td>Default ticketing for venue-hosted shows</td><td><span class="tag e">Use</span></td></tr>
+<tr><td>Institutions and government (IFFK, KSUM, boat race, Akademi)</td><td>Tender or direct award; setup fee</td><td>White-label volume</td><td><span class="tag e">Use</span></td></tr>
+<tr><td>Colleges</td><td>Fest committees; constrained by 2024 campus rules</td><td>Registration and passes, not pro-shows</td><td><span class="tag">Selective</span></td></tr>
+<tr><td>Kerala creators and aggregator pages</td><td>₹8k–80k per micro Reel; Humans of Kerala ₹11,220 a post</td><td>Organiser recruitment and launch buzz</td><td><span class="tag">Small budget</span></td></tr>
+<tr><td>SEO event pages</td><td>Content cost only</td><td>Every COFEE event page indexed for "events in Kochi"</td><td><span class="tag e">Use</span></td></tr>
+<tr><td>Performance ads for buyers</td><td>₹500 per buyer vs ₹13–41 contribution per ticket</td><td>None</td><td><span class="tag s">Avoid</span></td></tr>
+</tbody></table></div>
+<h3>Launch sequence</h3>
+<ol>
+<li><b>Months 0–6, Kochi only:</b> sign 45 organisers in workshops, comedy, indie music, runs and meet-ups. Run the price A/B test, launch the Townscript offer, and sign one venue partner.</li>
+<li><b>Months 7–12:</b> if the gates are met, add Thiruvananthapuram with one rep. Pitch IFFK, KSUM and Akademi events for white-label.</li>
+<li><b>Months 9–18:</b> add Kozhikode. Prepare a bid for Super League Kerala or Kerala Blasters at contract renewal, with gate-operations capacity proven on marathons first.</li>
+<li><b>Month 18+:</b> add a light discovery layer (city pages, an organiser-follow feature) once Kochi sustains 30–40 live COFEE events. Size Chennai and Coimbatore separately.</li>
+</ol>
+</div></section>
+
+<section id="s10" class="band"><div class="wrap">
+<h2>10. Strategic positioning</h2>
+<p class="point">Option B, organiser-first low-cost ticketing, run as an add-on. Option C later. Not option A.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>A. Discovery marketplace</th><th>B. Organiser ticketing infrastructure</th><th>C. Hybrid (B, then discovery)</th></tr></thead><tbody>
+<tr><td>Revenue potential</td><td>Highest in theory; needs incumbent-level take</td><td>Modest; ₹26 lakh contribution by Y3 repriced</td><td>B plus buyer-fee upside</td></tr>
+<tr><td>Marketing need</td><td>₹2.5 cr loss a year in Y3</td><td>Field sales only</td><td>Adds ₹20 lakh discovery spend</td></tr>
+<tr><td>Competitive intensity</td><td>Head-on with BMS, District, Ticketcookie</td><td>Against payment links and tools</td><td>Moderate</td></tr>
+<tr><td>Organiser adoption</td><td>Needs proof of sales</td><td>Strong for own-audience organisers</td><td>Strong</td></tr>
+<tr><td>Consumer adoption</td><td>Must build a brand</td><td>Inherited from organisers</td><td>Grows with density</td></tr>
+<tr><td>Operational complexity</td><td>High</td><td>Low; reuses CoFee</td><td>Medium</td></tr>
+<tr><td>Differentiation</td><td>Weak</td><td>T+1, buyer data, WhatsApp tickets, scam-proof links, in-house UPI</td><td>Plus local curation</td></tr>
+<tr><td>Scalability</td><td>Capital-heavy</td><td>City by city, lean</td><td>Good</td></tr>
+<tr><td><b>Verdict</b></td><td><span class="tag s">Do not build</span></td><td><span class="tag e">Start here</span></td><td><span class="tag e">Year 2+</span></td></tr>
+</tbody></table></div>
+<h3>Ways to make it work (each sized)</h3>
+<div class="scroll"><table id="pathTable" class="stack"><thead><tr><th>Lever</th><th class="r">Ticket sales Y3 (₹ cr)</th><th class="r">Contribution (₹ lakh)</th><th>What must be true</th></tr></thead><tbody></tbody></table></div>
+<p id="comboLine"></p>
+</div></section>
+
+<section id="s11" class="band"><div class="wrap">
+<h2>11. Risks and challenges</h2>
+<p class="point">Two risks are structural and shape the design: a small market and thin margins. The rest can be handled in execution.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>Type</th><th>Evidence</th><th>Mitigation</th></tr></thead><tbody>
+<tr><td>Small serviceable market (₹19 cr)</td><td><span class="tag s">Structural</span></td><td>Three sizing methods converge</td><td>Lean cost base; white-label; South India later</td></tr>
+<tr><td>Thin margin at 2%</td><td><span class="tag s">Structural</span></td><td>₹13.8 per ₹1,000; negative on cards</td><td>Buyer fee; pass card costs through; method pricing</td></tr>
+<tr><td>Incumbent dominance in discovery</td><td><span class="tag s">Structural</span></td><td>BMS 700+ cities; District exclusives</td><td>Don't compete on discovery</td></tr>
+<tr><td>Price race (0% offers)</td><td><span class="tag">Market</span></td><td>Yano, HighApe, Cashfree promo</td><td>Compete on features and trust, not on matching 0%</td></tr>
+<tr><td>Low organiser switching</td><td><span class="tag e">Execution</span></td><td>No Kerala switching evidence</td><td>Migration offers, list import, field sales</td></tr>
+<tr><td>Buyer pushback on a 3% fee</td><td><span class="tag e">Execution</span></td><td>Untested</td><td>Pilot A/B; cap fee at ₹30; show upfront</td></tr>
+<tr><td>Event density too low</td><td><span class="tag e">Execution</span></td><td>Only Kochi has 30–40 live events</td><td>Single-city focus</td></tr>
+<tr><td>Seasonality</td><td><span class="tag e">Execution</span></td><td>Dec 18%, Jun–Jul 4% each of annual events</td><td>Workshops and runs fill the monsoon</td></tr>
+<tr><td>Cancellations, refunds, chargebacks</td><td><span class="tag e">Execution</span></td><td>Refund 0.5–5%; card disputes ₹150–600 each</td><td>Settlement holdback for high-risk events</td></tr>
+<tr><td>Crowd safety and permissions</td><td><span class="tag">Regulatory</span></td><td>CUSAT 2023, Kasaragod overselling, 11 pm DJ caps in Kochi</td><td>Capacity-capped ticketing as a feature</td></tr>
+<tr><td>Kerala entertainment tax</td><td><span class="tag">Regulatory</span></td><td>Local bodies may levy 24–48%; unresolved after GST</td><td>Organiser-side; legal opinion before launch</td></tr>
+<tr><td>UPI MDR from 2027</td><td><span class="tag">Regulatory</span></td><td>0.4% on orders over ₹2,000, notified</td><td>Already in the sensitivity: +8% to break-even</td></tr>
+<tr><td>Payment licence status unclear</td><td><span class="tag">Regulatory</span></td><td>No public PA/PCI claim</td><td>Confirm before pilot</td></tr>
+<tr><td>Brand trust on a new link</td><td><span class="tag e">Execution</span></td><td>Police scam warnings</td><td>Verified-organiser badge, refunds, CoFee brand</td></tr>
+<tr><td>A public failure at a big gate</td><td><span class="tag e">Execution</span></td><td>Kyazoonga's 2011 crash <a class="g V" href="#ev-GTM-59">GTM-59</a></td><td>Prove scale on marathons before stadiums</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="s12" class="band"><div class="wrap">
+<h2>12. Pilot recommendation: six months, Kochi</h2>
+<p class="point">A ₹14 lakh test of three things: will organisers switch, will buyers accept a visible fee, and does the academy channel lower acquisition cost.</p>
+<div class="figs">
+ <div class="fig1"><b class="num">45 / 30</b><span>Organisers signed / active</span></div>
+ <div class="fig1"><b class="num">90</b><span>Events</span></div>
+ <div class="fig1"><b class="num">10,450</b><span>Tickets at ~₹957 average</span></div>
+ <div class="fig1"><b class="num">₹1.0 cr</b><span>Ticket sales target</span></div>
+ <div class="fig1"><b class="num">₹2.0–5.0 L</b><span>Revenue at 2% / at 2% + 3%</span></div>
+ <div class="fig1"><b class="num">₹13.6 L</b><span>Budget: half-year lean team + incentives</span></div>
+</div>
+<h3>Gates, computed from the model</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>Threshold at month 6</th><th>Why this number</th></tr></thead><tbody>
+<tr><td>Continue</td><td>Monthly ticket sales ≥ ₹15 lakh; ≥ 50% of organisers run a second event</td><td>₹15 lakh a month is 35% of the ₹5.1 cr repriced break-even, the ramp point for break-even by month 36. A 50% repeat rate is consistent with the 65% retention assumed.</td></tr>
+<tr><td>Increase spend</td><td>Organiser acquisition cost ≤ ₹16,000 and sales ≥ ₹22 lakh a month</td><td>₹16,000 is one year of contribution per organiser at 2%, so payback stays ≤ 12 months even before repricing</td></tr>
+<tr><td>Expand to TVM</td><td>Kochi passes "continue" for two consecutive months; one venue or institution signed</td><td>Second city adds about ₹10 lakh fixed cost; needs about ₹2.3 cr of sales a year repriced</td></tr>
+<tr><td>Revise pricing</td><td>Buyer-fee group converts ≥ 10% worse than organiser-paid group, or card share &gt; 25%</td><td>Above that, repricing no longer beats 2% on contribution; card share above 25% turns 2% all-in close to zero</td></tr>
+<tr><td>Reposition</td><td>More than half of organisers say they need COFEE to bring buyers</td><td>Signals platform-dependent demand, which option B can't serve at these margins</td></tr>
+<tr><td>Stop</td><td>Monthly sales &lt; ₹7.5 lakh, or acquisition cost &gt; ₹32,000</td><td>Half the continue threshold, or double the payback ceiling</td></tr>
+</tbody></table></div>
+<p>Also measure the academy channel (cost per academy organiser vs field sales; target under 50%), check-in reliability, settlement complaints, and the share of tickets bought through organisers' own links (target ≥ 80%).</p>
+<details><summary>Primary research to run during the pilot</summary>
+<ul>
+<li><b>Organiser interviews (15–20, Kochi):</b> what they pay today (platform terms, real commissions), settlement experience, who owns buyer data, how they sell (Instagram, WhatsApp, UPI), and their willingness to move for T+1, data access and lower fees.</li>
+<li><b>Consumer survey (n ≥ 300, Kerala 18–45):</b> discovery channels, platforms used, trust in new links, refund expectations, and tolerance for a visible 3% fee versus an unpublished convenience fee.</li>
+<li><b>Fee test:</b> randomise organisers between organiser-paid 2% and organiser 2% + buyer 3%. Compare conversion and repeat purchase.</li>
+</ul></details>
+</div></section>
+
+<section id="s13" class="band"><div class="wrap">
+<h2>13. Final strategic recommendation</h2>
+<p class="point"><span class="key">Conditional go, repositioned:</span> fund the Kochi pilot of organiser-first ticketing. Don't fund a consumer events app.</p>
+<div class="grid2">
+<div><h3>Proceed if all of these hold</h3>
+<ol>
+<li>RBI payment-aggregator authorisation and PCI DSS are confirmed for CoFee Fintech.</li>
+<li>The product ships organiser essentials before launch: QR check-in, WhatsApp tickets, refunds, T+1 settlement and buyer-data export.</li>
+<li>Pricing is organiser 2% (GST on top) plus a buyer fee of up to 3% shown upfront, or card costs passed through.</li>
+<li>The team is lean and shared: one dedicated sales rep plus part-time CoFee support and marketing, about ₹21 lakh a year.</li>
+<li>No paid consumer acquisition until the contribution per ticket exceeds the cost per buyer.</li>
+<li>Pilot gates are agreed in advance and enforced.</li>
+</ol></div>
+<div><h3>What success looks like by Year 3</h3>
+<p>About ₹10 cr of ticket sales across the repriced core, white-label institutions and Townscript-stranded organisers. That gives about ₹29 lakh contribution and a small operating profit, roughly ₹4 lakh, or ₹6 lakh with one anchor. The three-year cash need is about ₹16–20 lakh. The real upside is the option: proven Kerala infrastructure that can be replicated city by city in South India, where KeyValue already operates.</p>
+<p class="mute">What this is not: a path to BookMyShow scale, or a venture-style marketplace bet. On the evidence, that bet would lose about ₹6 cr over three years.</p></div>
+</div>
+</div></section>
+
+<section id="s14" class="band"><div class="wrap">
+<h2>14. Sources and assumptions</h2>
+<p class="point">471 evidence rows from eight research workstreams and the model. V = verified, E = estimated with method, A = assumption.</p>
+<div class="seg" style="align-items:center">
+ <label style="flex:1 1 260px">Search<input id="evq" type="search" placeholder="e.g. Razorpay, Kerala Blasters, MDR"></label>
+ <label style="flex:0 1 180px">Grade<select id="evg"><option value="">All</option><option value="V">Verified</option><option value="E">Estimated</option><option value="A">Assumption</option></select></label>
+ <label style="flex:0 1 220px">Workstream<select id="evw"><option value="">All</option></select></label>
+</div>
+<p class="small mute" id="evcount">Loading the ledger…</p>
+<div class="scroll"><table class="stack" id="evTable"><thead><tr><th>Id</th><th>Claim</th><th>Value</th><th>Period</th><th>Grade</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+<details><summary>Method and limits</summary>
+<ul>
+<li>Desk research and a live listing scan, 11–13 December 2026. December is peak season, so listing counts were deflated with assumed seasonal weights.</li>
+<li>BookMyShow and District organiser commissions are not public. Figures are implied take rates and testimony; organiser interviews must confirm them.</li>
+<li>Processing costs are public benchmarks, not COFEE's actual costs. Replace them first.</li>
+<li>No COFEE subscriber, institute or fee-volume figure is used in market sizing or volume forecasts.</li>
+<li>Low and high market figures are outer bounds (all inputs low or all high), not confidence intervals.</li>
+<li>Model files: model.py (source of truth), calculator.js (parity-tested), evidence.json.</li>
+</ul></details>
+</div></section>
+
+<footer class="band"><div class="wrap">Prepared for KeyValue leadership. Figures in INR; 1 crore = 100 lakh. Model run 13 Dec 2026.</div></footer>
+
+<script src="calculator.js"></script>
+<script>
+{
+const PRESETS={"conservative":{"fee_pct":2.0,"gst_inclusive":false,"bearer":"cofee","buyer_fee_pct":0.0,"flat_fee":0.0,"mix_upi":68,"mix_credit":20,"mix_debit":4,"mix_nb":4,"mix_other":4,"mdr_upi":0.0,"mdr_credit":1.9,"mdr_debit":0.9,"mdr_nb":1.0,"mdr_other":1.1,"upi_mdr_over2000":0.0,"share_orders_over2000":35,"pa_cost_per_order":1.0,"tickets_per_order":1.8,"price":750,"tickets_per_event":200,"events":136,"refund_rate":4,"cb_rate":0.3,"cb_cost":300,"promo_pct":0.0,"support_per_ticket":2.5,"organisers_acquired":72,"organiser_cac":2000,"organisers_active":40,"paid_buyer_share":0,"consumer_cac":500,"tickets_per_buyer":1.5,"fixed":2533800},"base":{"fee_pct":2.0,"gst_inclusive":false,"bearer":"cofee","buyer_fee_pct":0.0,"flat_fee":0.0,"mix_upi":75,"mix_credit":13,"mix_debit":4,"mix_nb":4,"mix_other":4,"mdr_upi":0.0,"mdr_credit":1.9,"mdr_debit":0.9,"mdr_nb":1.0,"mdr_other":1.1,"upi_mdr_over2000":0.0,"share_orders_over2000":35,"pa_cost_per_order":1.0,"tickets_per_order":1.8,"price":957,"tickets_per_event":305,"events":227,"refund_rate":2.0,"cb_rate":0.3,"cb_cost":300,"promo_pct":0.0,"support_per_ticket":1.5,"organisers_acquired":72,"organiser_cac":1000,"organisers_active":57,"paid_buyer_share":0,"consumer_cac":500,"tickets_per_buyer":1.5,"fixed":2111500},"optimistic":{"fee_pct":2.0,"gst_inclusive":false,"bearer":"cofee","buyer_fee_pct":0.0,"flat_fee":0.0,"mix_upi":82,"mix_credit":9,"mix_debit":4,"mix_nb":4,"mix_other":4,"mdr_upi":0.0,"mdr_credit":1.9,"mdr_debit":0.9,"mdr_nb":1.0,"mdr_other":1.1,"upi_mdr_over2000":0.0,"share_orders_over2000":35,"pa_cost_per_order":1.0,"tickets_per_order":1.8,"price":1100,"tickets_per_event":360,"events":318,"refund_rate":1,"cb_rate":0.3,"cb_cost":300,"promo_pct":0.0,"support_per_ticket":1.0,"organisers_acquired":72,"organiser_cac":500,"organisers_active":74,"paid_buyer_share":0,"consumer_cac":500,"tickets_per_buyer":1.5,"fixed":1900350}};
+PRESETS.reprice=Object.assign({},PRESETS.base,{buyer_fee_pct:3});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=(v,d=0)=>v==null||!isFinite(v)?'—':'₹'+Number(v).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const cr=v=>v==null?'never':'₹'+(v/1e7).toLocaleString('en-IN',{maximumFractionDigits:1})+' cr';
+const lk=v=>'₹'+(v/1e5).toLocaleString('en-IN',{maximumFractionDigits:1})+' L';
+const C=globalThis.CofeeCalc;
+const MIX={blended:{},upi:{mix_upi:100,mix_credit:0,mix_debit:0,mix_nb:0,mix_other:0},credit:{mix_upi:0,mix_credit:100,mix_debit:0,mix_nb:0,mix_other:0}};
+const MODEL={a:{},f:{buyer_fee_pct:3},c:{fee_pct:0,buyer_fee_pct:2.5}};
+function wfLines(w,el){
+  const rows=[['Fee revenue (excl. GST)',w.fee_rev,0],['Payment processing',-w.proc_cost,1],['Gateway infrastructure per order',-w.pa,1],['Fee refunded on refunds',-w.refund,1],['Chargebacks',-w.cb,1],['Support and WhatsApp tickets',-w.support,1]];
+  el.innerHTML=rows.map(r=>`<div class="line"><span>${r[0]}</span><span class="num${r[1]<0?' neg':''}">${r[1]<0?'−':''}${inr(Math.abs(r[1]),2)}</span></div>`).join('')+
+   `<div class="line tot"><span>COFEE keeps</span><span class="num${w.contrib<0?' neg':''}"><span class="key">${w.contrib<0?'−':''}${inr(Math.abs(w.contrib),2)}</span></span></div>`+
+   `<div class="line"><span class="mute">Organiser pays · buyer pays extra (incl. GST)</span><span class="num mute">${inr(w.organiser_cost,2)} · ${inr(w.buyer_extra,2)}</span></div>`;
+}
+let st={m:'a',x:'blended'};
+function drawSt(){const w=C.compute(Object.assign({},PRESETS.base,MODEL[st.m],MIX[st.x],{price:1000})).waterfall_1000;wfLines(w,document.getElementById('stLines'))}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
+seg('stModel',v=>{st.m=v;drawSt()});seg('stMix',v=>{st.x=v;drawSt()});drawSt();
+
+function bars(el,rows,max,fmt,mark){el.innerHTML=rows.map(r=>{const w=r.v==null?0:Math.max(1,Math.min(100,r.v/max*100));return `<div class="brow"><span>${esc(r.n)}</span><div class="track" title="${esc(r.n)}: ${esc(r.t??fmt(r.v))}"><div class="fill${r.c?' '+r.c:''}" style="width:${w}%"></div>${mark!=null?`<div class="mark" style="left:${Math.min(100,mark/max*100)}%"></div>`:''}</div><span class="num" style="text-align:right">${esc(r.t??fmt(r.v))}</span></div>`}).join('')}
+
+fetch('data/model.json').then(r=>r.json()).then(M=>{
+  const t=M.triangulation, f1=v=>'₹'+v.toFixed(0)+' cr';
+  bars(document.getElementById('triBars'),[
+   {n:'1. Live listings',v:t.method1_listings.scenarios.base.gtv_cr_total,t:`₹${t.method1_listings.scenarios.base.gtv_cr_total.toFixed(0)} cr (${t.method1_listings.scenarios.low.gtv_cr_total.toFixed(0)}–${t.method1_listings.scenarios.high.gtv_cr_total.toFixed(0)})`},
+   {n:'2. Venue capacity',v:t.method2_venues.scenarios.base.gtv_cr_total,t:`₹${t.method2_venues.scenarios.base.gtv_cr_total.toFixed(0)} cr (${t.method2_venues.scenarios.low.gtv_cr_total.toFixed(0)}–${t.method2_venues.scenarios.high.gtv_cr_total.toFixed(0)})`},
+   {n:'3. Category build',v:M.market.tam_cr.base,t:`₹${M.market.tam_cr.base.toFixed(0)} cr (${M.market.tam_cr.low.toFixed(0)}–${M.market.tam_cr.high.toFixed(0)})`},
+   {n:'Top-down check',v:M.market.top_down_cr.base,c:'alt',t:`₹${M.market.top_down_cr.base.toFixed(0)} cr (${M.market.top_down_cr.low.toFixed(0)}–${M.market.top_down_cr.high.toFixed(0)})`}],90,f1);
+  const cats=M.market.categories.slice().sort((a,b)=>b.base.gtv_cr-a.base.gtv_cr);
+  const all=cats.concat([{name:'Anchor events (sport, festivals, marathons)',base:{gtv_cr:M.market.anchors.total.base},anchor:1}]).sort((a,b)=>b.base.gtv_cr-a.base.gtv_cr);
+  bars(document.getElementById('catBars'),all.map(c=>({n:c.name,v:c.base.gtv_cr,c:c.anchor?'alt':''})),25,v=>'₹'+v.toFixed(1)+' cr');
+  document.querySelector('#catTable tbody').innerHTML=cats.map(c=>`<tr><td>${esc(c.name)}</td><td class="r num">${c.base.events.toLocaleString('en-IN')}</td><td class="r num">${c.base.pax.toLocaleString('en-IN')}</td><td class="r num">${inr(c.base.price)}</td><td class="r num">${c.base.gtv_cr.toFixed(1)}</td><td class="r num">${c.low.gtv_cr.toFixed(1)}–${c.high.gtv_cr.toFixed(1)}</td><td class="num">${Math.round(c.online*100)}% × ${Math.round(c.switch*100)}%</td></tr>`).join('');
+  bars(document.getElementById('distBars'),M.market.districts.map(d=>({n:d.name,v:d.gtv_cr_base})),25,v=>'₹'+v.toFixed(1)+' cr');
+  const comps=[{n:'BookMyShow / District (8–12% + GST)',v:141.6,t:'₹94–142',c:'alt'},{n:'KonfHub Silver',v:44.25},{n:'KonfHub Lite (UPI only)',v:29.5},{n:'Instamojo link',v:27.14},{n:'COFEE 2% (GST on top)',v:23.6,c:'neg',t:'₹23.60'},{n:'Razorpay / PayU link',v:23.6},{n:'Cashfree',v:23.01},{n:'Personal UPI QR',v:0,t:'₹0'}];
+  bars(document.getElementById('compBars'),comps,150,v=>inr(v,2));
+  const names={a:'2% all-in (brief)',b:'2% + processing at cost',c:'0% organiser + 2.5% buyer',d:'₹10/ticket + 1%',e:'Method-priced (~1% UPI, 2.5% card)',f:'2% organiser + 3% buyer (recommended)'};
+  document.querySelector('#archTable tbody').innerHTML=M.unit.architectures.filter(a=>a.mix==='blended').map(a=>`<tr><td>${esc(names[a.code])}</td><td class="r num">${inr(a.organiser_cost,2)}</td><td class="r num">${inr(a.buyer_extra,2)}</td><td class="r num">${inr(a.cofee_contribution,2)}</td></tr>`).join('');
+  const O=M.options, order=['A','B','C','B_lean','D'];
+  bars(document.getElementById('beBars'),order.map(k=>({n:O[k].label.split(':')[0].replace(/ at 2%| \(.*\)/g,'')+(k==='B_lean'?' (lean, 2%)':k==='D'?' (2% + 3% buyer)':''),v:O[k].breakeven_gtv_cr,t:O[k].breakeven_gtv_cr==null?'Never':'₹'+O[k].breakeven_gtv_cr.toFixed(1)+' cr',c:O[k].breakeven_gtv_cr==null?'neg':(O[k].breakeven_gtv_cr>18.94?'alt':'')})),60,v=>'₹'+v.toFixed(1)+' cr',18.94);
+  document.querySelector('#pnlTable tbody').innerHTML=order.map(k=>{const o=O[k],y=o.years[2];return `<tr><td>${esc(o.label)}</td><td class="r num">${o.fixed_lakh.toFixed(1)}</td><td class="r num">${y.gtv_cr.toFixed(1)}</td><td class="r num">${y.gross_rev_lakh.toFixed(1)}</td><td class="r num">${y.contribution_lakh.toFixed(1)}</td><td class="r num" style="color:var(${y.op_profit_lakh<0?'--neg':'--pos'})">${y.op_profit_lakh.toFixed(1)}</td><td class="r num">${o.years[2].cum_cash_lakh.toFixed(1)}</td></tr>`}).join('');
+  const B=M.unit.benchmarks;
+  const brows=[['One ₹1,000 ticket',1000,B.ticket_1000.gross,B.ticket_1000.contribution],['100 tickets at ₹1,000',B.tickets_100_at_1000.gtv,B.tickets_100_at_1000.gross,B.tickets_100_at_1000.contribution]]
+   .concat(B.archetypes.map(a=>[a.name.split(':')[0]+' event ('+a.tickets.toLocaleString('en-IN')+' × '+inr(a.price)+')',a.gtv,a.gross,a.contribution]))
+   .concat(B.volumes.map(v=>[v.events.toLocaleString('en-IN')+' events',v.gtv_cr*1e7,v.gross_lakh*1e5,v.contribution_lakh*1e5]));
+  document.querySelector('#benchTable tbody').innerHTML=brows.map(r=>`<tr><td>${esc(r[0])}</td><td class="r num">${r[1]>=1e7?cr(r[1]):r[1]>=1e5?lk(r[1]):inr(r[1])}</td><td class="r num">${r[2]>=1e5?lk(r[2]):inr(r[2])}</td><td class="r num">${r[3]>=1e5?lk(r[3]):inr(r[3])}</td></tr>`).join('');
+  const T=M.sensitivity.rows, tmax=Math.max(...T.map(r=>r.worse_cr||0))*1.05;
+  document.getElementById('tornado').innerHTML=T.map(r=>{const lo=Math.min(r.worse_cr,r.better_cr),hi=Math.max(r.worse_cr,r.better_cr);return `<div class="brow"><span>${esc(r.name)}</span><div class="track" title="${esc(r.name)}"><div class="fill" style="position:absolute;left:${lo/tmax*100}%;width:${(hi-lo)/tmax*100}%;border-radius:4px"></div><div class="mark" style="left:${M.sensitivity.base_breakeven_lean_cr/tmax*100}%"></div></div><span class="num" style="text-align:right">₹${r.better_cr.toFixed(1)}–${r.worse_cr.toFixed(1)} cr</span></div>`}).join('');
+  document.querySelector('#pathTable tbody').innerHTML=M.paths.rows.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="small mute">${esc(p.mechanism)}</span></td><td class="r num">${p.gtv_cr==null?'not sized':p.gtv_cr.toFixed(1)}</td><td class="r num">${p.contribution_lakh==null?'—':p.contribution_lakh.toFixed(1)}</td><td>${esc(p.must_be_true)}</td></tr>`).join('');
+  const cb=M.paths.combo;
+  document.getElementById('comboLine').innerHTML=`<b>Combined by Year 3</b> (repricing + white-label + Townscript capture, lean team): about ₹${cb.gtv_cr.toFixed(1)} cr of ticket sales, ₹${cb.contribution_lakh.toFixed(1)} lakh contribution and an operating profit of ₹${cb.op_profit_lakh.toFixed(1)} lakh; ₹${cb.with_anchor_op_profit_lakh.toFixed(1)} lakh if one anchor contract is won. The academy channel is excluded from demand by design.`;
+}).catch(()=>{document.getElementById('triBars').textContent='Model data could not be loaded.'});
+
+const FIELDS=['fee_pct','buyer_fee_pct','gst_inclusive','bearer','mix_upi','mix_credit','upi_mdr_over2000','price','tickets_per_event','events','refund_rate','support_per_ticket','organisers_active','paid_buyer_share','consumer_cac','fixed_l'];
+let cur=Object.assign({},PRESETS.base);
+const KEY='cofee-calc-v1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')cur=Object.assign({},PRESETS.base,s)}catch(e){}
+function fill(){FIELDS.forEach(f=>{const el=document.getElementById(f);if(f==='fixed_l')el.value=Math.round(cur.fixed/1e5*10)/10;else el.value=String(cur[f])})}
+function read(){FIELDS.forEach(f=>{const el=document.getElementById(f);let v=el.value;if(f==='gst_inclusive')cur.gst_inclusive=v==='true';else if(f==='bearer')cur.bearer=v;else if(f==='fixed_l')cur.fixed=(parseFloat(v)||0)*1e5;else cur[f]=parseFloat(v)||0});
+ const rest=Math.max(0,100-cur.mix_upi-cur.mix_credit);cur.mix_debit=rest/3;cur.mix_nb=rest/3;cur.mix_other=rest/3}
+function run(){read();try{localStorage.setItem(KEY,JSON.stringify(cur))}catch(e){}
+ const r=C.compute(cur);
+ const items=[['Annual ticket sales',cr(r.gtv),''],['Platform revenue',lk(r.gross_revenue),''],['Contribution',lk(r.contribution),r.contribution<0?'neg':''],['Marketing (paid buyers + onboarding)',lk(r.marketing),''],['Operating profit',lk(r.operating_profit),r.operating_profit<0?'neg':'pos'],['Net take per ticket',r.net_take_pct.toFixed(2)+'% of price',''],['Break-even ticket sales',cr(r.breakeven_gtv),''],['Break-even events',r.breakeven_events==null?'never':Math.round(r.breakeven_events).toLocaleString('en-IN'),'']];
+ document.getElementById('calcOut').innerHTML=items.map((x,i)=>`<div><b class="num${i===4?' big':''}" style="${x[2]==='neg'?'color:var(--neg)':x[2]==='pos'?'color:var(--pos)':''}">${esc(x[1])}</b><span>${esc(x[0])}</span></div>`).join('');
+ wfLines(r.waterfall_1000,document.getElementById('calcWf'));
+}
+fill();run();
+document.getElementById('calcForm').addEventListener('input',()=>{document.querySelectorAll('#presetSeg button[data-v]').forEach(b=>b.setAttribute('aria-pressed','false'));run()});
+seg('presetSeg',v=>{cur=Object.assign({},PRESETS[v]);fill();run()});
+document.getElementById('reset').addEventListener('click',()=>{cur=Object.assign({},PRESETS.base);document.querySelectorAll('#presetSeg button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='base'));fill();run()});
+
+let EV=[];
+const evq=document.getElementById('evq'),evg=document.getElementById('evg'),evw=document.getElementById('evw'),evb=document.querySelector('#evTable tbody'),evc=document.getElementById('evcount');
+function drawEv(){const q=evq.value.trim().toLowerCase(),g=evg.value,w=evw.value;
+ const rows=EV.filter(r=>(!g||r.grade===g)&&(!w||r.workstream===w)&&(!q||(r.id+' '+r.claim+' '+r.value+' '+r.source_title).toLowerCase().includes(q)));
+ evc.textContent=rows.length+' of '+EV.length+' rows'+(rows.length>300?' (showing first 300; refine the search)':'');
+ evb.innerHTML=rows.slice(0,300).map(r=>{const u=/^https?:\/\//.test(r.url)?r.url:'';return `<tr id="ev-${esc(r.id)}"><td class="num"><b>${esc(r.id)}</b></td><td>${esc(r.claim)}</td><td>${esc(r.value)} ${esc(r.unit)}</td><td>${esc(r.period)}</td><td><span class="g ${esc(r.grade)}">${esc(r.grade)}</span></td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.source_title||'link')}</a>`:esc(r.source_title)}<br><span class="small mute">${esc(r.method_or_limits)}</span></td></tr>`}).join('')}
+fetch('data/evidence.json').then(r=>r.json()).then(d=>{EV=d;[...new Set(d.map(r=>r.workstream))].sort().forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;evw.appendChild(o)});drawEv();jump()}).catch(()=>{evc.textContent='The evidence ledger could not be loaded.'});
+[evq,evg,evw].forEach(el=>el.addEventListener('input',drawEv));
+function jump(){const h=location.hash;if(h.startsWith('#ev-')){const id=h.slice(4);evq.value=id;evg.value='';evw.value='';drawEv();const el=document.getElementById('ev-'+id);if(el)el.scrollIntoView({block:'center'})}}
+window.addEventListener('hashchange',jump);
+document.addEventListener('click',e=>{const a=e.target.closest('a.g');if(a){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));jump()}});
+}
+</script>
+</body>
+</html>

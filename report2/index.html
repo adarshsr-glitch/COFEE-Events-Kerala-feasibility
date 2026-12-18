@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COFEE Events: Kerala small-events opportunity assessment</title>
+<meta name="claude:search" content="COFEE Kerala small events ticketing strategy report: problem, market sizing, competitors, right to win, risks, MVP, go-to-market, unit economics, validation plan, recommendation, evidence appendix">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --paper:light-dark(#f4f1ea,#141518);--paper2:light-dark(#e9e5da,#1d1f23);--card:light-dark(#fbfaf6,#1a1c20);
+ --ink:light-dark(#1d1e21,#ecebe6);--mute:light-dark(#5a5c63,#a2a3aa);--rule:light-dark(#d3cdbf,#33353b);
+ --or:#e4570f;--orT:light-dark(#b2410a,#ff8b4d);--orS:light-dark(#fbe1d0,#3b2417);
+ --ok:light-dark(#2f6b4f,#7cc4a0);--okS:light-dark(#dcebe2,#1c2e25);
+ --bad:light-dark(#9b2c2c,#f08a8a);--badS:light-dark(#f3dcd8,#3a1f1f);
+ --amb:light-dark(#8a5a00,#e8b75a);--ambS:light-dark(#f4e8cc,#3a2f17);
+ --hatch:repeating-linear-gradient(135deg,light-dark(rgba(20,21,24,.38),rgba(236,235,230,.35)) 0 1.5px,transparent 1.5px 7px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-stretch:82%;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.05}
+h1{font-size:clamp(38px,5.6vw,68px);max-width:18ch}
+h2{font-size:clamp(30px,4vw,46px);max-width:24ch}
+h3{font-size:24px;margin:56px 0 8px}
+h4{font-size:19px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.o{color:var(--orT)}
+b,strong{font-weight:700}
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-stretch:85%;font-size:16px;white-space:nowrap;text-decoration:none}
+.brand i{width:13px;height:13px;background:var(--or);display:block}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:17px 9px 14px;font-size:14px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+nav a span{font-variant-numeric:tabular-nums;margin-right:4px;color:var(--mute)}
+nav a:hover,nav a.on{color:var(--ink)}nav a.on{border-bottom-color:var(--or)}
+@media(max-width:900px){header .w{flex-wrap:wrap;gap:0}.brand{padding-top:11px;width:100%}nav{flex:1 1 100%}nav a{padding:11px 9px}}
+/* sections */
+section.s{padding:88px 0 24px;border-top:1px solid var(--rule)}
+section.s:first-of-type{border-top:0;padding-top:52px}
+.shead{display:grid;grid-template-columns:90px 1fr;gap:0 24px;align-items:start}
+.num{font-size:60px;font-weight:800;font-stretch:75%;line-height:.9;color:var(--orT)}
+.qline{font-size:16px;color:var(--mute);margin:0 0 10px}
+.ans{font-size:clamp(18px,1.6vw,21px);margin:18px 0 0;max-width:70ch}
+@media(max-width:700px){.shead{grid-template-columns:1fr}.num{font-size:44px;margin-bottom:8px}}
+/* evidence tags */
+.tg{display:inline-block;font:600 11px/1 Archivo,sans-serif;letter-spacing:.02em;padding:3px 5px 2px;border:1.3px solid currentColor;vertical-align:2px;margin:0 2px;white-space:nowrap}
+.tg.F{color:var(--ok)}.tg.E{color:var(--amb)}.tg.O{color:var(--ink)}.tg.A{color:var(--mute);border-style:dashed}.tg.H{color:var(--orT);border-style:dotted}
+.ev{font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);background:none;border:0;padding:2px 0 2px 2px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;vertical-align:1px}
+.ev:hover,.ev:focus-visible{color:var(--orT)}
+#pop{position:fixed;z-index:60;max-width:380px;background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;font-size:14.5px;line-height:1.45;box-shadow:5px 5px 0 var(--ink);display:none}
+#pop .g{font:600 12px ui-monospace,Menlo,monospace;color:var(--mute);margin-bottom:6px}
+#pop .v{font-weight:800;font-size:19px;margin:6px 0}
+#pop a{color:var(--orT);word-break:break-word}
+.legendtags{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--mute);margin-top:22px;align-items:center}
+/* figures */
+figure{margin:34px 0 0;padding:0}
+.ft{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;flex-wrap:wrap}
+.ft h4{font-size:19px}
+.ft .u{font-size:13.5px;color:var(--mute)}
+figcaption{display:grid;grid-template-columns:1.2fr 1fr;gap:6px 28px;margin-top:14px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px}
+figcaption .in{color:var(--ink)}
+figcaption .in::before{content:"So what: ";font-weight:700}
+figcaption .cv::before{content:"Caveat: ";font-weight:700;color:var(--ink)}
+figcaption .sr{grid-column:1/-1}
+figcaption .sr::before{content:"Source: ";font-weight:700;color:var(--ink)}
+@media(max-width:760px){figcaption{grid-template-columns:1fr}}
+.call{border-left:4px solid var(--or);padding:4px 0 4px 18px;margin:28px 0 0;max-width:80ch}
+.call b{display:block;font-size:15px;color:var(--orT);margin-bottom:2px}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:12px}
+.kpis>div{padding:16px 18px 14px 0}
+.kpis>div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.kpis .n{font-size:clamp(30px,3.3vw,42px);font-weight:800;font-stretch:78%;line-height:1}
+.kpis .l{font-size:14.5px;margin-top:6px}
+.kpis .m{font-size:12.5px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.kpis>div:nth-child(3){padding-left:0;border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.verdict{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border:2px solid var(--ink)}
+.verdict>div{padding:14px 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.verdict>div:first-child{border-left:0}
+.verdict>div b{display:block;font-size:22px;font-stretch:80%;color:var(--ink)}
+.verdict>div.on{background:var(--or);color:#fff}
+.verdict>div.on b{color:#fff}
+@media(max-width:760px){.verdict{grid-template-columns:1fr 1fr}.verdict>div:nth-child(3){border-left:0}}
+.cols{display:grid;grid-template-columns:repeat(var(--n,3),1fr);border-top:2px solid var(--ink);margin-top:12px}
+.cols>div{padding:14px 22px 10px 0}
+.cols>div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.cols h4{margin-bottom:6px}
+.cols p,.cols li{font-size:15px}
+.cols ul{margin:0;padding-left:18px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.cols>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+/* tables */
+.tw{overflow-x:auto;margin-top:12px}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+.t th{text-align:left;font-size:13px;font-weight:700;border-bottom:2px solid var(--ink);padding:9px 10px 9px 0;vertical-align:bottom}
+.t td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top;line-height:1.42}
+.t td.r,.t th.r{text-align:right}
+.t tr.grp td{font-weight:800;font-stretch:85%;font-size:15px;padding-top:20px;border-bottom:1px solid var(--ink)}
+.t tr.us td{background:color-mix(in srgb,var(--orS) 60%,transparent)}
+.t tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.t td input{width:74px;font:inherit;font-size:14px;padding:6px 6px;border:1.3px solid var(--rule);background:var(--card);color:var(--ink);text-align:right;border-radius:0;min-height:36px}
+.t td input:focus{outline:2px solid var(--or);border-color:var(--or)}
+@media(max-width:700px){table.stack thead{display:none}table.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}table.stack td{display:block;border:0;padding:3px 0}table.stack td[data-h]::before{content:attr(data-h) ": ";font-weight:700;font-size:12.5px;color:var(--mute)}}
+.lv{display:inline-flex;gap:2px;vertical-align:-1px}.lv i{width:9px;height:9px;border:1.3px solid var(--ink);display:block}.lv i.f{background:var(--ink)}
+.lv.or i{border-color:var(--or)}.lv.or i.f{background:var(--or)}
+.st{font-weight:700;font-size:13px;white-space:nowrap}
+.st.y{color:var(--ok)}.st.p{color:var(--amb)}.st.n{color:var(--bad)}.st.u{color:var(--mute)}
+/* segmented control */
+.seg{display:inline-flex;border:1.5px solid var(--ink);margin:4px 0}
+.seg button{font:inherit;font-size:14.5px;padding:9px 14px;background:transparent;color:var(--ink);border:0;border-left:1.5px solid var(--ink);cursor:pointer;min-height:42px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ctl{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
+.ctl label{font-size:14px;color:var(--mute)}
+/* stakeholder map */
+#smap svg{width:100%;height:auto;display:block}
+#smap text{font-family:Archivo,sans-serif}
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:16px}
+.flow>div{position:relative;padding:12px 14px 12px 0;border-top:3px solid var(--ink)}
+.flow>div::after{content:"";position:absolute;top:-9px;right:6px;width:0;height:0;border-left:9px solid var(--ink);border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+.flow>div:last-child::after{display:none}
+.flow .k{font-size:12px;color:var(--mute)}
+.flow h5{margin:2px 0 6px;font-size:16px;font-stretch:85%;font-weight:800;line-height:1.15}
+.flow .pn{font-size:13px;line-height:1.35;border-left:3px solid var(--or);padding-left:8px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow>div{border-top:0;border-left:3px solid var(--ink);padding-left:16px}.flow>div::after{display:none}}
+/* pain hierarchy */
+.ph{margin-top:16px;border-top:2px solid var(--ink)}
+.ph .tier{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ph .tier h5{margin:0;font-size:17px;font-stretch:85%;font-weight:800}
+.ph .tier .bx{display:flex;flex-wrap:wrap;gap:8px}
+.ph .tier .bx span{padding:8px 11px;font-size:14px;line-height:1.3;border:1.5px solid var(--ink)}
+.ph .t1 .bx span{background:var(--ink);color:var(--paper)}
+.ph .t2 .bx span{background:var(--orS)}
+.ph .t3 .bx span{border-style:dashed;color:var(--mute)}
+@media(max-width:700px){.ph .tier{grid-template-columns:1fr;gap:8px}}
+/* map */
+.mapwrap{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start;margin-top:14px}
+#map svg{width:100%;height:auto;display:block}
+#map text{font:600 12px Archivo,sans-serif;fill:var(--ink)}
+#map text.t2{font-weight:400;fill:var(--mute)}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}#map{max-width:280px;margin:0 auto}}
+.hb{display:grid;grid-template-columns:200px 1fr 80px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.hb .tr{height:12px;background:var(--paper2);position:relative}
+.hb .tr i{position:absolute;inset:0 auto 0 0;background:var(--or)}
+.hb .tr i.k{background:var(--ink)}
+.hb .v{text-align:right;font-weight:700}
+.hb .v{white-space:nowrap}
+@media(max-width:600px){.hb{grid-template-columns:1fr auto!important}.hb .tr{grid-column:1/-1;order:3}}
+/* waterfall */
+#wf svg,#scen svg,#price svg,#pos svg,#rmx svg,#ptw svg,#gmv svg{display:block;width:100%}
+svg text{font-family:Archivo,sans-serif}
+/* landscape */
+.land{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px;border-top:2px solid var(--ink)}
+.land>div{padding:14px 18px 10px 0}
+.land>div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.land h5{margin:0 0 4px;font-size:17px;font-stretch:85%;font-weight:800}
+.land .job{font-size:13.5px;color:var(--mute);margin-bottom:10px;min-height:38px}
+.land .p{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;padding:6px 0;border-top:1px solid var(--rule)}
+.land .p small{color:var(--mute)}
+@media(max-width:900px){.land{grid-template-columns:1fr 1fr}.land>div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:560px){.land{grid-template-columns:1fr}.land>div+div{padding-left:0;border-left:0}}
+/* risk matrix */
+.rmxwrap{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:40px;align-items:start}
+@media(max-width:900px){.rmxwrap{grid-template-columns:1fr}}
+/* problem flow */
+.pf{margin-top:14px;border-top:2px solid var(--ink)}
+.pf .row{padding:16px 0;border-bottom:1px solid var(--rule)}
+.pf .row h4{margin-bottom:10px}
+.pf .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.pf .steps>div{padding:0 12px 0 0;border-left:1px solid var(--rule);padding-left:12px;font-size:14px;line-height:1.4}
+.pf .steps>div:first-child{border-left:0;padding-left:0}
+.pf .steps .k{display:block;font-size:11.5px;font-weight:700;color:var(--mute);margin-bottom:3px}
+.pf .steps>div:nth-child(3){color:var(--ink);font-weight:600}
+.pf .steps>div:nth-child(3) .k{color:var(--orT)}
+@media(max-width:900px){.pf .steps{grid-template-columns:1fr 1fr;gap:10px 0}.pf .steps>div:nth-child(odd){border-left:0;padding-left:0}}
+/* rice */
+.ricebar{height:10px;background:var(--ink);display:block}
+.ricebar.mvp{background:var(--or)}
+/* journey */
+.jr{display:grid;grid-template-columns:repeat(var(--n,6),1fr);margin-top:12px;counter-reset:j}
+.jr>div{padding:10px 12px 10px 0;border-top:3px solid var(--or);font-size:14px;line-height:1.35}
+.jr>div b{display:block;font-size:15px;margin-bottom:3px}
+.jr.k>div{border-top-color:var(--ink)}
+@media(max-width:860px){.jr{grid-template-columns:1fr 1fr;gap:6px 14px}}
+/* roadmap */
+.rmwrap{overflow-x:auto;margin-top:14px;padding-bottom:6px}
+.rm{min-width:960px;display:grid;grid-template-columns:120px 1.4fr repeat(6,1fr)}
+.rm .th{font-size:13px;font-weight:700;padding:8px 6px;border-bottom:2px solid var(--ink);line-height:1.2}
+.rm .th small{display:block;font-weight:400;color:var(--mute)}
+.rm .lane{grid-column:1;font-weight:800;font-stretch:85%;font-size:15px;padding:10px 8px 10px 0;border-bottom:1px solid var(--rule)}
+.rm .cell{border-bottom:1px solid var(--rule);border-left:1px dashed var(--rule)}
+.rm .bar{margin:5px 3px;padding:6px 8px;font-size:12.5px;line-height:1.25;background:var(--ink);color:var(--paper);z-index:1;align-self:center}
+.rm .bar.o{background:var(--or);color:#fff}
+.rm .bar.l{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.rm .bar.g{background:var(--paper);color:var(--ink);border:2px solid var(--or);font-weight:700}
+/* decision tree */
+.dtree{display:grid;grid-template-columns:240px 1fr;gap:0 28px;margin-top:14px;align-items:center}
+.dtree .root{border:2px solid var(--ink);padding:14px;font-weight:700}
+.dtree .br{border-left:2px solid var(--ink)}
+.dtree .lf{display:grid;grid-template-columns:24px 1.3fr 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.dtree .lf::before{content:"";height:2px;background:var(--ink)}
+.dtree .lf b{font-stretch:85%;font-size:17px}
+.dtree .lf.stop b{color:var(--bad)}.dtree .lf.go b{color:var(--ok)}.dtree .lf.chg b{color:var(--amb)}
+@media(max-width:760px){.dtree{grid-template-columns:1fr}.dtree .lf{grid-template-columns:12px 1fr}.dtree .lf>span:last-child{grid-column:2}}
+/* calculator */
+.calc{display:grid;grid-template-columns:330px 1fr;gap:40px;margin-top:14px}
+.sl{padding:10px 0;border-bottom:1px solid var(--rule)}
+.sl .top{display:flex;justify-content:space-between;font-size:14.5px}
+.sl .top b{font-size:16px}
+.sl input[type=range]{width:100%;accent-color:var(--or);min-height:32px}
+.sl .h{font-size:12.5px;color:var(--mute)}
+.stm .li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.stm .li span:last-child{font-weight:700;text-align:right;white-space:nowrap}
+#gmv td.r{white-space:nowrap}
+.stm .li.sub{color:var(--mute);font-size:14px;padding-left:16px}
+.stm .li.t{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:19px;font-weight:800}
+.stm .li .neg{color:var(--bad)}
+.warn{margin-top:12px;padding:10px 12px;border:1.5px solid var(--bad);color:var(--bad);font-size:14px;display:none}
+.big{font-size:clamp(38px,4.6vw,58px);font-weight:800;font-stretch:76%;line-height:1}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+/* appendix */
+details.dd{border-top:1px solid var(--rule);padding:4px 0}
+details.dd>summary{cursor:pointer;padding:12px 0;font-weight:800;font-stretch:85%;font-size:19px;list-style:none;min-height:44px}
+details.dd>summary::before{content:"+ ";color:var(--orT)}
+details.dd[open]>summary::before{content:"− "}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.filters input,.filters select{font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);min-height:44px;border-radius:0}
+.filters input{flex:1;min-width:220px}
+.gr{display:inline-block;min-width:20px;height:20px;line-height:17px;text-align:center;font:700 11px ui-monospace,Menlo,monospace;border:1.5px solid var(--ink);padding:0 3px}
+.gr.V{background:var(--ink);color:var(--paper)}.gr.A{border-style:dashed}
+.mob{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.mob>div{padding:12px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.mob a{color:var(--orT)}
+@media(max-width:860px){.mob{grid-template-columns:1fr}}
+footer{padding:40px 0 70px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--rule);margin-top:60px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--card);border:1.5px solid var(--ink);padding:9px 11px;font-size:13.5px;line-height:1.35;max-width:300px;display:none;box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:600px){.w{padding:0 18px}body{font-size:16px}section.s{padding-top:64px}}
+@media print{header{position:static}details.dd{display:block}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="brand" href="#s01"><i></i>COFEE · Kerala small events</a>
+ <nav id="nav" aria-label="Report sections">
+  <a href="#s01"><span>01</span>Executive</a><a href="#s02"><span>02</span>Problem</a><a href="#s03"><span>03</span>Market</a><a href="#s04"><span>04</span>Competition</a><a href="#s05"><span>05</span>Right to win</a><a href="#s06"><span>06</span>Risks</a><a href="#s07"><span>07</span>Workarounds</a><a href="#s08"><span>08</span>Product &amp; MVP</a><a href="#s09"><span>09</span>Go-to-market</a><a href="#s10"><span>10</span>Unit economics</a><a href="#s11"><span>11</span>Validation</a><a href="#s12"><span>12</span>Recommendation</a><a href="#app"><span>A</span>Appendix</a>
+ </nav>
+</div></header>
+<main>
+
+<!-- ================= 01 ================= -->
+<section class="s" id="s01"><div class="w">
+ <div class="shead"><div class="num">01</div><div>
+  <p class="qline">Executive perspective · Should COFEE enter Kerala's event ticketing, and how?</p>
+  <h1>Pilot, don't launch: a small, priced-right ticketing tool for Kochi's recurring organisers.</h1>
+  <p class="ans"><b>Thesis:</b> COFEE's payment stack lowers the cost of <i>entering</i> ticketing, but not the cost of <i>winning</i> organisers. In a crowded market the economics work only if organisers keep coming back and buyers accept a small visible fee. Both are unproven, so a six-month Kochi pilot with stop rules is the right size of bet.</p>
+ </div></div>
+
+ <div class="verdict" role="group" aria-label="Recommendation"><div><b>Proceed</b>Full launch</div><div class="on"><b>Pilot</b>Kochi, 6 months, ~₹14 L</div><div><b>Reconsider</b>Reposition first</div><div><b>Stop</b>Don't enter</div></div>
+
+ <h3>What we are investigating</h3>
+ <p style="max-width:78ch">This is not a challenge to BookMyShow or District. The opportunity is the long tail of Kerala's <b>small and mid-sized, recurring</b> organisers: comedy rooms, indie gigs, workshops and academies, running clubs, cultural groups and colleges. They sell to audiences they already have, today mostly through Instagram, WhatsApp and UPI, or through a marketplace that takes 9–15%. Large events are treated separately. They are bigger, mostly locked into exclusive deals, and better served by incumbents for now.</p>
+
+ <figure><div class="ft"><h4>Market indicators</h4><span class="u">₹ crore a year of paid ticket sales (GMV), Kerala</span></div>
+  <div class="kpis" id="kpiM"></div>
+  <figcaption><span class="in">The small and mid-sized segment is real but small. About ₹12 cr of it is reachable by a newcomer, so this is an add-on business, not a venture-scale one.</span><span class="cv">Organiser counts are implied from event counts, not counted. See section 03.</span><span class="sr">Three-method market model; live listings scan 11 Dec 2026 <button class="ev" data-ev="OBS-snapshot">OBS</button>; FICCI-EY cross-check <button class="ev" data-ev="DEM-17">DEM-17</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Economic indicators</h4><span class="u">₹ per ticket at the ₹957 average; active organisers needed per year</span></div>
+  <div class="kpis" id="kpiE"></div>
+  <figcaption><span class="in">At the proposed 2%, COFEE needs about three times as many active organisers to break even as at 2% + a 3% buyer fee. Price design matters more than volume.</span><span class="cv">Processing costs are public benchmarks, not COFEE's acquiring rates. Replace them first.</span><span class="sr">Parity-tested unit model (section 10) <button class="ev" data-ev="PAY-69">PAY-69</button> <button class="ev" data-ev="CMP-12">CMP-12</button>.</span></figcaption></figure>
+
+ <div class="cols" style="--n:2;margin-top:44px">
+  <div><h4>Three strongest advantages</h4><ol style="margin:6px 0 0;padding-left:20px;font-size:15.5px" id="advList"></ol></div>
+  <div><h4>Three biggest risks</h4><ol style="margin:6px 0 0;padding-left:20px;font-size:15.5px">
+   <li><b>Red ocean with no audience of our own.</b> BookMyShow holds an estimated 85–90% of online entertainment ticketing <button class="ev" data-ev="DEM-10">DEM-10</button>. Payment links already cost 2% <button class="ev" data-ev="SEC-29">SEC-29</button>, and several tools charge 0% <button class="ev" data-ev="SEC-19">SEC-19</button>.</li>
+   <li><b>The small segment alone doesn't reach break-even.</b> At a 35% share, small and mid events give about ₹4.1 cr by Year 3, below the ₹5.1 cr break-even even with the buyer fee. Viability needs open marathons and white-label institutions too. <span class="tg A">Assumption-heavy</span></li>
+   <li><b>COFEE doesn't control its payment costs.</b> COFEE is not an RBI-authorised payment aggregator and isn't an applicant <button class="ev" data-ev="RBI-01">RBI-01</button>. It collects through Cashfree and Omniware <button class="ev" data-ev="RBI-03">RBI-03</button>. That is legal, but processing cost, settlement speed and refund handling are set by partner contracts. The model uses public benchmark rates, not COFEE's actual ones.</li>
+  </ol></div>
+ </div>
+
+ <div class="call"><b>Decision requested</b>Approve a six-month Kochi pilot of about ₹14 lakh. It targets 45 organisers, 90 events and about ₹1 cr of ticket sales, with stop/go gates agreed in advance (section 11). Don't fund a consumer events app or paid buyer acquisition. Before the first ticket is sold, get Cashfree and Omniware's actual rates for ticket sales and confirm they allow a separate buyer fee.</div>
+ <div class="legendtags" aria-label="Evidence key"><b style="color:var(--ink)">Evidence key used throughout:</b><span><span class="tg F">Fact</span> verified at source</span><span><span class="tg E">Estimate</span> third-party or derived</span><span><span class="tg O">Observation</span> our own scan</span><span><span class="tg A">Assumption</span> model input</span><span><span class="tg H">Hypothesis</span> needs testing</span><span>Codes like <button class="ev" data-ev="CMP-11">CMP-11</button> open the source.</span></div>
+</div></section>
+
+<!-- ================= 02 ================= -->
+<section class="s" id="s02"><div class="w">
+ <div class="shead"><div class="num">02</div><div>
+  <p class="qline">The problem · Whose problem is worth solving, and how badly does it hurt?</p>
+  <h2>Small organisers aren't short of ways to take money. They're short of a trustworthy, low-effort way to run the sale and the door.</h2>
+  <p class="ans">Payment links and UPI already make collecting money nearly free. The verified pain sits elsewhere: buyers distrust ticket links passed around on social media, marketplace payouts are slow, and marketplaces keep the buyer data. Reconciliation and door chaos are likely but <b>unverified</b> pains.</p>
+ </div></div>
+
+ <figure><div class="ft"><h4>Stakeholder map</h4><span class="u">Who moves money, demand and permission around a small event</span></div>
+  <div id="smap"></div>
+  <figcaption><span class="in">The organiser is the customer. Attendees follow the organiser's link. Venues and colleges are gatekeepers and channels, not buyers. Marketplaces compete for the same organiser.</span><span class="cv">Arrow labels are simplified; flows vary by event type.</span><span class="sr">Competitor terms <button class="ev" data-ev="DEM-12">DEM-12</button>, campus rules <button class="ev" data-ev="DEM-26">DEM-26</button>, scam advisory <button class="ev" data-ev="DEM-21">DEM-21</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Jobs to be done, by stakeholder</h4><span class="u">Significance rated from evidence strength</span></div>
+  <div class="tw"><table class="t stack" id="jtbd"><thead><tr><th style="width:12%">Stakeholder</th><th style="width:16%">Job to be done</th><th style="width:16%">How it's done today</th><th style="width:22%">Pain points</th><th style="width:16%">Workarounds, and why they fall short</th><th>Significance</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in">Build for the organiser's job: sell to my own audience and get paid fast. The attendee's job (a genuine ticket, refunds that work) is how COFEE earns trust.</span><span class="cv">There are no Kerala organiser interviews yet. Pains marked Hypothesis come from analogues and must be confirmed (section 11).</span><span class="sr">Evidence codes in each row.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>A small organiser's current workflow (DIY route)</h4><span class="u">Steps, with where it breaks</span></div>
+  <div class="flow" id="flow"></div>
+  <figcaption><span class="in">Most of the effort and risk sits after payment: proving who paid, managing the door, and handling refunds. That's where a ticketing tool earns its fee, not at checkout.</span><span class="cv">This is a reconstruction from advisories and platform terms, not observed organiser operations.</span><span class="sr"><button class="ev" data-ev="DEM-21">DEM-21</button> <button class="ev" data-ev="DEM-22">DEM-22</button> <button class="ev" data-ev="SUP-11">SUP-11</button> <button class="ev" data-ev="PAY-34">PAY-34</button></span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Pain-point hierarchy</h4><span class="u">Genuine problems vs nice-to-haves</span></div>
+  <div class="ph">
+   <div class="tier t1"><h5>Must solve<br><span class="mute small" style="font-weight:400">Genuine, evidenced, blocks the sale</span></h5><div class="bx"><span>Buyers trust the link (verified organiser page)</span><span>Paid fast: next-day settlement</span><span>Know who paid; clean attendee list</span><span>Get people in at the door quickly</span><span>Refunds when an event moves or is cancelled</span></div></div>
+   <div class="tier t2"><h5>Important<br><span class="mute small" style="font-weight:400">Real but secondary; partly hypothesis</span></h5><div class="bx"><span>Own the buyer list for the next event</span><span>Capacity caps to avoid overselling</span><span>Tiers, early-bird and promo codes</span><span>GST invoices and payout statements</span><span>Repeat-event setup in minutes</span></div></div>
+   <div class="tier t3"><h5>Nice to have<br><span class="mute small" style="font-weight:400">Don't build first</span></h5><div class="bx"><span>Consumer discovery app</span><span>Seat maps</span><span>Advanced analytics dashboards</span><span>Loyalty and memberships</span><span>Marketing automation</span></div></div>
+  </div>
+  <figcaption><span class="in">The MVP covers the first row and little else (section 08).</span><span class="cv">The ranking is a product judgement, not survey-ranked. Interviews must reorder it.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Not all small organisers need the same thing</h4><span class="u">Segment-specific needs</span></div>
+  <div class="tw"><table class="t stack" id="segneeds"><thead><tr><th>Segment</th><th>What's distinctive</th><th>Most important need</th><th>Fit for an early COFEE</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+</div></section>
+
+<!-- ================= 03 ================= -->
+<section class="s" id="s03"><div class="w">
+ <div class="shead"><div class="num">03</div><div>
+  <p class="qline">Market context · How big is the small and mid-sized segment, and how much can COFEE reach?</p>
+  <h2>About ₹29 cr a year of small and mid-sized events. Roughly ₹12 cr is reachable, and Kochi is half of it.</h2>
+  <p class="ans">Kerala sells about ₹65–70 cr of paid event tickets a year (three methods agree within ₹10 cr; the category build used below gives ₹70 cr). Large concerts, festivals and anchor events make up about ₹41 cr of that. The small and mid-sized long tail is about ₹29 cr across roughly 2,350 events. After removing tickets sold offline and organisers unlikely to switch, about <b>₹11.8 cr</b> is serviceable.</p>
+ </div></div>
+
+ <figure><div class="ft"><h4>Where events happen</h4><span class="u">₹ crore a year, non-anchor ticket sales by district (base case)</span></div>
+  <div class="mapwrap"><div id="map"></div><div id="dbars"></div></div>
+  <figcaption><span class="in">Start in Kochi. It's the only city with a dense weekly circuit: more than 34 DJ venues, comedy rooms and most marketplace listings.</span><span class="cv">The split comes from listing counts, not ticket ledgers.</span><span class="sr">Allevents listing counts <button class="ev" data-ev="SUP-60">SUP-60</button>, marketplace scan <button class="ev" data-ev="OBS-snapshot">OBS</button>, DJ venues <button class="ev" data-ev="SUP-04">SUP-04</button>, district split <button class="ev" data-ev="MOD-12">MOD-12</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Two different markets</h4><span class="u">Why large and small events don't share economics</span></div>
+  <div class="tw"><table class="t stack"><thead><tr><th></th><th>Large and anchor events</th><th>Small and mid-sized events (focus)</th></tr></thead><tbody>
+   <tr><td data-h="">Size</td><td data-h="Large">~₹41 cr a year: big concerts and festivals ₹15 cr, fairs ₹2.5 cr, anchors ₹23 cr <span class="tg A">Assumption</span></td><td data-h="Small/mid">~₹29 cr a year across ~2,350 events <span class="tg A">Assumption</span></td></tr>
+   <tr><td data-h="">Who decides</td><td data-h="Large">Promoters, leagues, government bodies, by contract or tender</td><td data-h="Small/mid">The organiser personally; self-serve</td></tr>
+   <tr><td data-h="">Competition</td><td data-h="Large">Exclusive deals: Blasters on District <button class="ev" data-ev="LRG-14">LRG-14</button>, Super League Kerala on SkillBox <button class="ev" data-ev="LRG-24">LRG-24</button>, cricket on TicketGenie <button class="ev" data-ev="LRG-27">LRG-27</button></td><td data-h="Small/mid">Payment links, UPI QR, KonfHub-type tools and marketplaces, all at once</td></tr>
+   <tr><td data-h="">What wins</td><td data-h="Large">Reach, gate operations at 15,000–40,000, credit, relationships</td><td data-h="Small/mid">Simplicity, payout speed, trust, price</td></tr>
+   <tr><td data-h="">Economics per deal</td><td data-h="Large">High value, negotiated take, high operational risk (Kyazoonga 2011 <button class="ev" data-ev="GTM-59">GTM-59</button>)</td><td data-h="Small/mid">₹500–1,500 tickets, 15–800 per event; low value per organiser, so acquisition cost decides</td></tr>
+  </tbody></table></div>
+ </figure>
+
+ <figure><div class="ft"><h4>Segmentation of the small and mid-sized market</h4><span class="u">Base case; prices are real Kerala listings</span></div>
+  <div class="tw"><table class="t stack" id="segtab"><thead><tr><th>Segment</th><th>Organiser type</th><th>Frequency</th><th class="r">Typical price</th><th class="r">Paid per event</th><th>Sophistication</th><th>Kerala evidence</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+
+ <figure id="bum"><div class="ft"><h4>Bottom-up market model: organisers × events × tickets × price</h4><span class="u">Edit any input; ₹ crore a year</span></div>
+  <div class="ctl"><label>Scenario</label><div class="seg" id="scSeg"><button data-v="0" aria-pressed="false">Conservative</button><button data-v="1" aria-pressed="true">Base</button><button data-v="2" aria-pressed="false">Aggressive</button></div><label for="shr">Share of serviceable market won by Year 3</label><div class="seg" id="shSeg"><button data-v="0.1" aria-pressed="false">10%</button><button data-v="0.22" aria-pressed="false">22%</button><button data-v="0.35" aria-pressed="true">35%</button></div></div>
+  <div class="tw"><table class="t" id="bu"><thead><tr><th>Segment</th><th class="r">Organisers <span class="tg A">A</span></th><th class="r">Events / organiser <span class="tg A">A</span></th><th class="r">Paid tickets / event</th><th class="r">Avg price ₹</th><th class="r">Sold online %</th><th class="r">Could switch %</th><th class="r">Events</th><th class="r">Tickets</th><th class="r">GMV ₹ cr</th><th class="r">Serviceable ₹ cr</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <div class="kpis" id="buK" style="margin-top:22px"></div>
+  <figcaption><span class="in">Even the aggressive case serves fewer than 700 organisers. Because each organiser is worth little, acquisition cost and retention decide the business, not market size.</span><span class="cv"><b>Organiser counts are not counted.</b> They are implied by dividing category event counts by an assumed frequency. Cross-checks: 289 registered promoter companies in Kerala <button class="ev" data-ev="SUP-32">SUP-32</button> and more than 34 DJ venues in Kochi <button class="ev" data-ev="SUP-04">SUP-04</button>. The base case matches the category build exactly, so nothing is double-counted.</span><span class="sr">Category inputs <button class="ev" data-ev="MOD-02">MOD-02</button>–<button class="ev" data-ev="MOD-11">MOD-11</button>; online and switchable shares are model assumptions; prices from listings <button class="ev" data-ev="SUP-40">SUP-40</button> <button class="ev" data-ev="SUP-37">SUP-37</button> <button class="ev" data-ev="SUP-39">SUP-39</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>From all of Kerala to what COFEE can realistically win</h4><span class="u">₹ crore a year, current scenario</span></div>
+  <div id="wf"></div>
+  <figcaption><span class="in">Each step removes a reason COFEE can't win that money. The last bar is what a three-year plan could actually capture.</span><span class="cv">The share won (10–35%) is a model assumption <button class="ev" data-ev="MOD-21">MOD-21</button>. For a red-ocean entrant, 35% is optimistic.</span><span class="sr">Market model; anchors <button class="ev" data-ev="LRG-55">LRG-55</button>–<button class="ev" data-ev="LRG-60">LRG-60</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Scenario comparison</h4><span class="u">₹ crore a year: GMV, serviceable GMV, COFEE revenue at 2% and at 5% total</span></div>
+  <div id="scen"></div>
+  <figcaption><span class="in">Even the aggressive case yields under ₹1 cr of yearly platform revenue at 2%. The revenue line, not the GMV line, is what pays the team.</span><span class="cv">Revenue here is fee revenue before processing costs, excluding GST. Contribution is in section 10.</span></figcaption></figure>
+
+ <div class="call"><b>What we still need to count</b>The number of active organisers by segment. Method: a 12-week census of Kochi listings on Instagram, BookMyShow, District, Allevents and venue calendars, de-duplicated by organiser handle. Add the MCA company list <button class="ev" data-ev="SUP-32">SUP-32</button> and 20 venue manager interviews. Cost: one analyst for about six weeks <span class="tg A">Assumption</span>. It replaces every organiser count above.</div>
+</div></section>
+
+<!-- ================= 04 ================= -->
+<section class="s" id="s04"><div class="w">
+ <div class="shead"><div class="num">04</div><div>
+  <p class="qline">Competitive landscape · Who already does this job, and why would they keep winning?</p>
+  <h2>A red ocean. At 2%, COFEE competes with payment links and free tools, not with BookMyShow.</h2>
+  <p class="ans">Sixteen alternatives fall into four groups by the job they do. Marketplaces sell demand and take 9–15%. Organiser tools charge 0–8%. Payment rails charge about 2%, and DIY UPI is free. No challenger in our case set won on a low fee. The opening is narrower: a ticketing workflow at payment-link prices, with local support.</p>
+ </div></div>
+
+ <figure><div class="ft"><h4>Competitive landscape, grouped by the job they solve</h4><span class="u">Organiser cost on a ₹1,000 ticket where published</span></div>
+  <div class="land" id="land"></div>
+  <figcaption><span class="in">COFEE's real rivals for small organisers are in the right-hand three columns. They are cheap, familiar and good enough.</span><span class="cv">Ticketcookie and some local players don't publish pricing. A dash means not published, not zero.</span><span class="sr">Fee pages and terms per player (codes in the table below).</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Price comparison</h4><span class="u">₹ paid by organiser and by buyer on a ₹1,000 ticket, GST included where stated</span></div>
+  <div id="price"></div>
+  <figcaption><span class="in">COFEE at 2% sits exactly at payment-link price. With a 3% buyer fee, the total of ₹59 is still about half of what marketplaces take.</span><span class="cv">Marketplace commissions are not published. The 8–12% organiser range is reports and implied take <button class="ev" data-ev="CMP-64">CMP-64</button>. Marketplace buyer convenience fees vary and aren't shown.</span><span class="sr">Codes in the matrix below.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Terms comparison matrix</h4><span class="u">Grouped by category; verified fields only</span></div>
+  <div class="tw"><table class="t" id="cmx"><thead><tr><th style="min-width:150px">Player</th><th>Organiser fee</th><th>Buyer pays</th><th>Settlement</th><th>Brings buyers</th><th>Kerala presence</th><th>Status / note</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in">Settlement speed is one of the few points where marketplaces are verifiably weak: legacy Insider paid organisers the week after the event, and District pays on a negotiated payout day.</span><span class="cv">Check-in, data export and support quality could not be verified per player from public pages, so they're left out rather than guessed.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Positioning: price vs demand</h4><span class="u">x: ₹ paid by organiser + buyer per ₹1,000 ticket · y: buyers the platform brings (qualitative)</span></div>
+  <div id="pos"></div>
+  <figcaption><span class="in">The corner that is both cheap and brings buyers is empty because nobody can afford it. A paid buyer costs about ₹500, while a ticket earns COFEE ₹13–41.</span><span class="cv">The y-axis is a judgement from reach claims (BookMyShow 700+ cities <button class="ev" data-ev="CMP-57">CMP-57</button>, District ~2 mn monthly buyers <button class="ev" data-ev="CMP-60">CMP-60</button>), not measured demand.</span><span class="sr"><button class="ev" data-ev="GTM-02">GTM-02</button> <button class="ev" data-ev="CMP-11">CMP-11</button></span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Competitive threat assessment</h4><span class="u">Threat to COFEE's target segment: recurring small organisers in Kochi</span></div>
+  <div class="tw"><table class="t stack" id="threat"><thead><tr><th>Competitor</th><th>Threat</th><th>Why customers choose them</th><th>How they'd defend</th><th>Where they leave a gap</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+
+ <h3>Why low pricing alone won't differentiate</h3>
+ <div class="cols" style="--n:3">
+  <div><h4>Price floors are already at zero</h4><p>Yano charges 0% commission <button class="ev" data-ev="SEC-19">SEC-19</button>, HighApe advertises "0% Fee" <button class="ev" data-ev="SEC-25">SEC-25</button>, and Cashfree waives fees on a new merchant's first ₹20 lakh <button class="ev" data-ev="SEC-34">SEC-34</button>. A 2% offer is not cheap by comparison.</p></div>
+  <div><h4>Low-fee models have failed or retreated</h4><p>Townscript, the closest low-fee model, is no longer operating <button class="ev" data-ev="GTM-58">GTM-58</button>. DICE dropped its "no booking fees" line to win top shows <button class="ev" data-ev="GTM-60">GTM-60</button>. MeraEvents grew through anchor deals <button class="ev" data-ev="GTM-57">GTM-57</button>.</p></div>
+  <div><h4>Buyers follow artists, not platforms</h4><p>51% of fans attend because they have followed the artist for years <button class="ev" data-ev="DEM-19">DEM-19</button>. Organisers who need demand will keep paying for it. Organisers who have demand compare COFEE with a free UPI QR.</p></div>
+ </div>
+ <div class="call"><b>Where small organisers may remain underserved</b><span class="tg H">Hypothesis</span> A Malayalam-speaking, locally supported tool that runs the whole event loop for recurring organisers: link, ticket, door, refund, payout and buyer list. It would be priced like a payment link. Payment links stop at checkout, and marketplaces keep the data and pay slowly. Whether organisers value this enough to switch is the central thing the pilot tests.</div>
+</div></section>
+
+<!-- ================= 05 ================= -->
+<section class="s" id="s05"><div class="w">
+ <div class="shead"><div class="num">05</div><div>
+  <p class="qline">Right to win · What does COFEE genuinely bring that a newcomer wouldn't?</p>
+  <h2>A head start on building, not on winning. The advantages are real but narrow, and several still need proof.</h2>
+  <p class="ans">COFEE already runs fee collection with reminders, settlement and an events module. That makes building cheaper. But a cheaper build doesn't bring organisers. COFEE also collects through partner payment aggregators rather than its own licence, so the payment-cost advantage is only as good as its partner rates.</p>
+ </div></div>
+
+ <figure><div class="ft"><h4>What exists, what can be reused, what still needs work</h4><span class="u">Capability status from COFEE's public materials</span></div>
+  <div class="tw"><table class="t stack" id="caps"><thead><tr><th>Capability</th><th>Status</th><th>Evidence</th><th>Work still needed for ticketing</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in">Most checkout and payout plumbing can be reused. Event pages, tickets, door scanning at scale, refunds and buyer-fee invoicing need real work.</span><span class="cv">Status is from public pages only. Internal engineering must confirm each row, and none of it is zero-cost.</span><span class="sr">COFEE website and related checks (COF and RBI codes).</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Advantages, classified</h4><span class="u">Confirmed · Potential · Requires validation</span></div>
+  <div class="tw"><table class="t stack" id="advs"><thead><tr><th>Advantage</th><th>Class</th><th>Why it matters</th><th>What would make it false</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+
+ <figure><div class="ft"><h4>COFEE vs the alternatives an organiser actually weighs</h4><span class="u">COFEE column is the planned product: every cell is a hypothesis</span></div>
+  <div class="tw"><table class="t" id="h2h"><thead><tr><th>Dimension</th><th>DIY UPI + forms</th><th>Payment link</th><th>Organiser tool (KonfHub-type)</th><th>Marketplace</th><th style="color:var(--orT)">COFEE (planned)</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in">COFEE can only be better than all four on combinations: data ownership plus next-day payout plus door operations plus local support. No single feature beats them all.</span><span class="cv">Competitor cells are drawn from published terms where available, otherwise category-typical. That's noted per row.</span></figcaption></figure>
+
+ <div class="cols" style="--n:3;margin-top:40px">
+  <div><h4>Why switch to COFEE?</h4><p>For a DIY seller: an official, scam-proof link, a clean attendee list and door scanning, without a 10% commission. For a marketplace user who brings their own audience: money the next day and their buyer list, for about half the cost. <span class="tg H">Hypothesis</span></p></div>
+  <div><h4>Why stay for the next event?</h4><p>Setting up a repeat event in minutes, a buyer list that carries over and can be messaged, payout statements that reconcile to the bank, and a person to call in Kochi. <span class="tg H">Hypothesis</span></p></div>
+  <div><h4>What makes it hard to replace?</h4><p>Accumulated buyer history and repeat-event setups, plus habit, can make COFEE sticky. <b>None of these is a moat</b>: any competitor can copy a feature, and buyer lists are exportable by design. Stickiness has to be measured as repeat usage, not asserted.</p></div>
+ </div>
+</div></section>
+
+<!-- ================= 06 ================= -->
+<section class="s" id="s06"><div class="w">
+ <div class="shead"><div class="num">06</div><div>
+  <p class="qline">Roadblocks and constraints · What could kill this, and what can we control?</p>
+  <h2>Four risks are existential. Most of the rest are execution risks COFEE can manage.</h2>
+  <p class="ans">The existential four: the reachable market is small, COFEE brings no buyers of its own, 2% per ticket is too thin, and nobody yet knows whether organisers will switch and come back. The first two can't be changed and must be designed around. Pricing can be fixed. Repeat usage can only be measured. Partner payment costs are serious but negotiable.</p>
+ </div></div>
+ <figure><div class="ft"><h4>Risk matrix</h4><span class="u">Severity × likelihood, 1–5 (analyst assessment). Filled dot = COFEE can control it; ring = it can't.</span></div>
+  <div class="rmxwrap"><div id="rmx"></div><div id="rmxKey" class="small"></div></div>
+  <figcaption><span class="in">Two existential risks are structural (market size, no own buyers) and can only be designed around. The other two, pricing and repeat usage, are where the pilot should spend its effort.</span><span class="cv">Scores are judgements informed by the evidence column, not measured probabilities.</span></figcaption></figure>
+ <figure><div class="ft"><h4>Risk register</h4><span class="u">Grouped by type</span></div>
+  <div class="tw"><table class="t stack" id="risks"><thead><tr><th>Risk</th><th>Severity</th><th>Likelihood</th><th>Evidence</th><th>Business impact</th><th>Control</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+</div></section>
+
+<!-- ================= 07 ================= -->
+<section class="s" id="s07"><div class="w">
+ <div class="shead"><div class="num">07</div><div>
+  <p class="qline">Solutions and realistic workarounds · What do we do about each roadblock, and how will we know it worked?</p>
+  <h2>Every response costs something. Each one is paired with a test and a number that decides it.</h2>
+  <p class="ans">Seven major roadblocks, each turned into a response with its trade-off, the experiment that validates it, and the success metric. Thresholds are hypotheses with stated reasoning, not promises.</p>
+ </div></div>
+ <div class="pf" id="pf"></div>
+</div></section>
+
+<!-- ================= 08 ================= -->
+<section class="s" id="s08"><div class="w">
+ <div class="shead"><div class="num">08</div><div>
+  <p class="qline">Product strategy and MVP · What is the smallest product that does the job?</p>
+  <h2>Run one event end to end for an organiser who already has an audience. Nothing more at first.</h2>
+  <p class="ans">MVP: event page and checkout, instant e-tickets, door scanning, an attendee list, next-day payout, refunds and a visible buyer fee. Discovery, seat maps and a consumer app are explicitly deferred.</p>
+ </div></div>
+ <div class="cols" style="--n:4">
+  <div><h4>Initial customer</h4><p>Kochi organisers who run at least four paid events a year to an audience they already have: comedy rooms, indie gig promoters, workshops and academies, running and fitness clubs, meet-up hosts.</p></div>
+  <div><h4>Core job</h4><p>"Sell tickets to my people through my own link, get them in at the door, and get my money tomorrow."</p></div>
+  <div><h4>Value proposition</h4><p>A complete event loop at payment-link prices: the organiser pays 2%, the buyer sees a small fee upfront, payout is next day, and the buyer list belongs to the organiser.</p></div>
+  <div><h4>Differentiation hypothesis</h4><p>Recurring organisers will choose and stay with the tool that removes post-payment work and is supported locally, as long as it costs no more than a payment link. <span class="tg H">Hypothesis</span></p></div>
+ </div>
+
+ <figure><div class="ft"><h4>Feature prioritisation (RICE)</h4><span class="u">Reach = pilot organisers who need it (of 45) · Impact 0.25–3 · Confidence % · Effort in person-weeks</span></div>
+  <div class="tw"><table class="t" id="rice"><thead><tr><th>Capability</th><th class="r">Reach</th><th class="r">Impact</th><th class="r">Conf.</th><th class="r">Effort</th><th class="r">RICE</th><th style="width:18%"></th><th>Build</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in">Everything above the line is either a must-solve pain or legally needed to operate (refunds to the original payment mode, upfront fee disclosure, GST invoices).</span><span class="cv">Effort and impact are PM estimates for planning. Engineering must re-estimate against the real COFEE codebase.</span><span class="sr">Refund rules <button class="ev" data-ev="PAY-34">PAY-34</button>, e-commerce rules <button class="ev" data-ev="PAY-60">PAY-60</button>, drip pricing <button class="ev" data-ev="PAY-61">PAY-61</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Organiser workflow and onboarding</h4><span class="u">Target: first event live within a day of sign-up <span class="tg H">Hypothesis</span></span></div>
+  <div class="jr" style="--n:6"><div><b>Sign up</b>Phone, KYC through COFEE's existing merchant onboarding</div><div><b>Create event</b>Template, tiers, capacity cap, buyer-fee toggle</div><div><b>Share link</b>Verified organiser page; Instagram and WhatsApp-ready</div><div><b>Watch sales</b>Live attendee list, export</div><div><b>Run the door</b>Phone scanner, works offline, duplicate alerts</div><div><b>Get paid</b>Next-day payout, statement, refunds if needed</div></div>
+  <h4 style="margin-top:26px">Attendee workflow</h4>
+  <div class="jr k" style="--n:5"><div><b>Tap organiser's link</b>Verified badge, total price shown upfront</div><div><b>Pay</b>UPI first; cards accepted</div><div><b>Get ticket</b>WhatsApp and email, QR code</div><div><b>Enter</b>Scan at the door</div><div><b>Refund if cancelled</b>To the original payment mode, within the rules' timelines</div></div>
+ </figure>
+
+ <div class="cols" style="--n:2;margin-top:40px">
+  <div><h4>Support and operations needed</h4><ul><li>A same-day organiser helpline in Malayalam and English, from the shared CoFee support team (0.3–0.5 FTE) <button class="ev" data-ev="MOD-18">MOD-18</button></li><li>On-site door support for an organiser's first event over 300 tickets</li><li>A grievance desk that meets the e-commerce rules: acknowledge within 48 hours, resolve within a month <button class="ev" data-ev="PAY-60">PAY-60</button></li><li>A settlement holdback policy for high-risk events (chargebacks cost ₹150–600 each <button class="ev" data-ev="PAY-41">PAY-41</button>)</li></ul></div>
+  <div><h4>Product vs go-to-market: kept separate</h4><p><b>Product:</b> the capabilities in the RICE table. <b>Go-to-market:</b> field sales, the Townscript migration offer, venue partnerships, referral credits and repeat-event pricing (section 09). A go-to-market idea doesn't become a feature unless the pilot shows it's needed.</p></div>
+ </div>
+</div></section>
+
+<!-- ================= 09 ================= -->
+<section class="s" id="s09"><div class="w">
+ <div class="shead"><div class="num">09</div><div>
+  <p class="qline">Go-to-market · How does COFEE reach its first 45 organisers without buying demand?</p>
+  <h2>Kochi first, organisers first, through people and partners, not ads.</h2>
+  <p class="ans">Paid ads cost about ₹500 per ticket buyer, against ₹13–41 earned per ticket, so consumer advertising can never pay back. Organisers are worth acquiring. A field-sold organiser costs about ₹6,100 and earns COFEE ₹16,000 a year at 2% or ₹50,000 with the buyer fee.</p>
+ </div></div>
+ <figure><div class="ft"><h4>Acquisition channels, evaluated</h4><span class="u">Cost evidence and verdict</span></div>
+  <div class="tw"><table class="t stack" id="chan"><thead><tr><th>Channel</th><th>Cost evidence</th><th>Role</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+ <figure><div class="ft"><h4>Pilot cohort: 45 organisers in Kochi</h4><span class="u">Proposed mix by segment <span class="tg A">Assumption</span></span></div>
+  <div id="cohort"></div>
+  <figcaption><span class="in">The mix favours segments with their own audience and frequent events, so repeat usage can be measured within six months.</span><span class="cv">The mix is a design choice. Adjust it after the organiser census.</span><span class="sr">Pilot targets <button class="ev" data-ev="MOD-22">MOD-22</button>.</span></figcaption></figure>
+ <figure><div class="ft"><h4>Launch roadmap</h4><span class="u">Expansion only through gates</span></div>
+  <div class="rmwrap"><div class="rm" id="rm"></div></div>
+ </figure>
+</div></section>
+
+<!-- ================= 10 ================= -->
+<section class="s" id="s10"><div class="w">
+ <div class="shead"><div class="num">10</div><div>
+  <p class="qline">Unit economics and viability · Does each ticket, organiser and year make money?</p>
+  <h2>At 2%, every scenario loses money. At 2% plus a 3% buyer fee, about <span class="be5">43</span> active organisers break even.</h2>
+  <p class="ans">These four measures are kept separate throughout: <b>GMV</b> (ticket value sold), <b>platform revenue</b> (COFEE's fees, excluding GST), <b>contribution</b> (revenue after processing, refunds, chargebacks and support) and <b>operating profit</b> (contribution after team and fixed costs).</p>
+ </div></div>
+
+ <figure><div class="ft"><h4>From GMV to profit, on ₹1 crore of tickets</h4><span class="u">₹ lakh, base cost assumptions</span></div>
+  <div id="gmv"></div>
+  <figcaption><span class="in">₹1 cr of tickets is a successful six-month pilot. At 2% it leaves about ₹1.4 lakh of contribution, against about ₹10.6 lakh of half-year team cost.</span><span class="cv">The fixed cost is the lean shared-team case <button class="ev" data-ev="MOD-15">MOD-15</button>–<button class="ev" data-ev="MOD-18">MOD-18</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>What one ticket earns</h4><span class="u">₹ per ticket at the ₹957 average price</span></div>
+  <div id="ptw"></div>
+  <figcaption><span class="in">Processing is the largest cost even with free UPI, because credit cards cost about 1.9%. A card sale at 2% loses money.</span><span class="cv">Payment mix (75% UPI) <button class="ev" data-ev="PAY-66">PAY-66</button>, refunds 2% <button class="ev" data-ev="PAY-71">PAY-71</button> and chargebacks <button class="ev" data-ev="PAY-72">PAY-72</button> are assumptions.</span><span class="sr"><button class="ev" data-ev="PAY-01">PAY-01</button> <button class="ev" data-ev="PAY-69">PAY-69</button> <button class="ev" data-ev="PAY-41">PAY-41</button></span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Pricing models compared</h4><span class="u">Per organiser per year; break-even = active organisers needed to cover ₹21.8 lakh of yearly cost</span></div>
+  <div class="tw"><table class="t" id="pm"><thead><tr><th>Model</th><th class="r">Organiser pays per ₹1,000 ticket</th><th class="r">Buyer pays extra</th><th class="r">Contribution / ticket</th><th class="r">Small organiser / yr</th><th class="r">Typical organiser / yr</th><th class="r">Mid organiser / yr</th><th class="r">Break-even organisers</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in">Subscriptions favour high-volume organisers and punish small ones: ₹24,000 a year (plus GST) on a small organiser's ₹2.9 lakh of sales is about 10%. A visible buyer fee is the only model that breaks even with a realistic number of organisers and stays cheap for small organisers.</span><span class="cv">Flat-fee (₹15), subscription (₹1,999 a month) and hybrid (₹499 a month + 1%) prices are illustrative assumptions. Organiser archetypes: small = 80 tickets × ₹600 × 6 events; typical = 305 × ₹957 × 4; mid = 800 × ₹800 × 4.</span><span class="sr">Unit model; archetypes <button class="ev" data-ev="SUP-64">SUP-64</button> <button class="ev" data-ev="MOD-14">MOD-14</button> <button class="ev" data-ev="MOD-20">MOD-20</button>.</span></figcaption></figure>
+
+ <figure><div class="ft"><h4>Scenarios: Year 3, lean shared team</h4><span class="u">₹ lakh unless stated</span></div>
+  <div class="tw"><table class="t" id="sc3"><thead><tr><th></th><th class="r">Conservative · 2%</th><th class="r">Base · 2%</th><th class="r">Aggressive · 2%</th><th class="r">Conservative · 2%+3%</th><th class="r">Base · 2%+3%</th><th class="r">Aggressive · 2%+3%</th></tr></thead><tbody></tbody></table></div>
+  <figcaption><span class="in" id="sc3cap"></span><span class="cv">Repricing scenarios keep 90% of volume <button class="ev" data-ev="MOD-26">MOD-26</button>, an assumption the pricing test must check.</span><span class="sr">Model presets (conservative, base, optimistic), parity-tested to the rupee.</span></figcaption></figure>
+
+ <figure id="calcfig"><div class="ft"><h4>Try your own assumptions</h4><span class="u">Same formulas as the model; one year</span></div>
+  <div class="calc">
+   <div id="sliders"></div>
+   <div><div class="big" id="cBig"></div><p class="mute" id="cCap" style="margin-top:6px"></p><div class="stm" id="cStm"></div><div class="warn" id="cWarn"></div></div>
+  </div>
+ </figure>
+
+ <div class="call"><b>Assumptions that need primary research before scaling</b>Organiser retention and events per organiser (no benchmark found <button class="ev" data-ev="GTM-39">GTM-39</button>). Organisers signed per rep per month (not found <button class="ev" data-ev="GTM-37">GTM-37</button>). Buyer conversion with a visible fee. The real payment mix and COFEE's actual acquiring costs. Refund rate. Average ticket and tickets per event for COFEE's actual cohort.</div>
+</div></section>
+
+<!-- ================= 11 ================= -->
+<section class="s" id="s11"><div class="w">
+ <div class="shead"><div class="num">11</div><div>
+  <p class="qline">Validation plan and decision gates · What must be true before we spend more?</p>
+  <h2>Eight experiments, cheapest first, with the decision each one triggers.</h2>
+  <p class="ans">Thresholds come from the model where possible (break-even ramp, acquisition payback). Where no benchmark exists they are labelled as hypotheses, with the reasoning shown.</p>
+ </div></div>
+ <figure><div class="ft"><h4>Experiment plan</h4><span class="u">Costs are estimates, ₹</span></div>
+  <div class="tw"><table class="t stack" id="exp"><thead><tr><th>Experiment</th><th>Hypothesis</th><th>Method and sample</th><th>Duration · cost</th><th>Success</th><th>Failure</th><th>Decision</th></tr></thead><tbody></tbody></table></div>
+ </figure>
+ <figure><div class="ft"><h4>Month-6 decision tree</h4><span class="u">Gates agreed before the pilot starts</span></div>
+  <div class="dtree"><div class="root">Month 6 of the Kochi pilot: monthly ticket sales, repeat rate, acquisition cost, buyer-fee test</div><div class="br" id="dtree"></div></div>
+  <figcaption><span class="in">₹15 lakh a month is 35% of the ₹5.1 cr break-even, the point on the ramp that reaches break-even by month 36. ₹16,000 is one year of contribution per organiser at 2%, so acquisition pays back within a year even before repricing.</span><span class="cv">The repeat-rate threshold (50%) is a hypothesis consistent with the 65% retention assumption <button class="ev" data-ev="MOD-20">MOD-20</button>.</span></figcaption></figure>
+</div></section>
+
+<!-- ================= 12 ================= -->
+<section class="s" id="s12"><div class="w">
+ <div class="shead"><div class="num">12</div><div>
+  <p class="qline">Final recommendation</p>
+  <h2>Pilot. A promising pilot is not yet a scalable business, and the report doesn't pretend it is.</h2>
+ </div></div>
+ <div class="tw"><table class="t stack" id="final" style="margin-top:20px"><tbody></tbody></table></div>
+ <div class="cols" style="--n:2;margin-top:40px">
+  <div><h4>What a promising pilot looks like</h4><p>₹15 lakh or more of monthly sales by month 6, half the organisers back for a second event, buyers converting within 10% when they see the fee, no door failures. That proves a <b>small, profitable Kochi add-on</b>, around ₹4–6 lakh of operating profit by Year 3 with institutions included.</p></div>
+  <div><h4>What a scalable business would additionally need</h4><p>Evidence the same playbook works in Thiruvananthapuram and Kozhikode at similar acquisition cost, at least one institutional or anchor contract, and a South India expansion case. That case is not sized in this study <button class="ev" data-ev="MOD-31">MOD-31</button>. Until then, treat COFEE Events as an option worth about ₹14 lakh to test, not a growth bet.</p></div>
+ </div>
+</div></section>
+
+<!-- ================= APPENDIX ================= -->
+<section class="s" id="app"><div class="w">
+ <div class="shead"><div class="num">A</div><div>
+  <p class="qline">Appendix · Evidence, method, design references and consistency checks</p>
+  <h2>Everything behind the numbers.</h2>
+ </div></div>
+ <details class="dd" id="ledger"><summary>Evidence ledger: every sourced fact, searchable</summary>
+  <div class="filters"><input id="lq" type="search" placeholder="Search claims, sources, ids" aria-label="Search evidence"><select id="lg" aria-label="Grade"><option value="">All grades</option><option value="V">Verified</option><option value="E">Estimated</option><option value="A">Assumption / not found</option></select><select id="lw" aria-label="Topic"><option value="">All topics</option></select></div>
+  <p class="small mute" id="lcount"></p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Id</th><th>Claim</th><th>Value</th><th>Grade</th><th>Source</th></tr></thead><tbody id="lbody"></tbody></table></div>
+ </details>
+ <details class="dd"><summary>Where sources conflict, and which we trust</summary><div class="tw"><table class="t stack" id="conf"><thead><tr><th>Topic</th><th>Resolution</th><th>Sources</th></tr></thead><tbody></tbody></table></div></details>
+ <details class="dd"><summary>Method and limits</summary><div class="cols" style="--n:2;border-top:0">
+  <div><p><b>Market sizing.</b> Three independent methods: live listings annualised for seasonality, venue capacity × utilisation, and a category build. A top-down FICCI-EY check is used only as a sanity check, never as the addressable market. Low and high cases are outer bounds, not confidence intervals.</p><p><b>Guardrail.</b> No COFEE subscriber, institute or fee-volume figure feeds market size or volume. COFEE's existing customers appear only as a possible cheaper acquisition channel, tested in the pilot.</p></div>
+  <div><p><b>Fees.</b> Marketplace commissions are not public. The 8–12% organiser range combines reports and implied take rates and must be confirmed in interviews. Processing costs are public benchmarks, not COFEE's acquiring rates.</p><p><b>Dates.</b> Desk research and a live listing scan, 11–14 December 2026. December is peak season, so listing counts are deflated with assumed seasonal weights <button class="ev" data-ev="SUP-62">SUP-62</button>.</p></div></div></details>
+ <details class="dd"><summary>Design research: Mobbin references and principles adopted</summary>
+  <p class="small mute" style="max-width:80ch">Searched on Mobbin (web) on 14 Dec 2026: Stripe dashboards, product-analytics KPI rows, Mixpanel funnels, Linear roadmaps, plan comparison tables and Notion documents. Shopify, Square and Amplitude's own funnel views were not searched specifically. Amplitude appeared only through the KPI query. Only screens actually returned and inspected are listed.</p>
+  <div class="mob" id="mob"></div></details>
+ <details class="dd"><summary>Consistency review</summary><div class="tw"><table class="t stack" id="cons"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody></tbody></table></div></details>
+</div></section>
+</main>
+<footer><div class="w">Prepared for KeyValue leadership · COFEE Events Kerala small-events opportunity assessment · 14 December 2026 · Figures in ₹; 1 crore = 100 lakh · GMV = ticket value; revenue = COFEE fees excl. GST.</div></footer>
+<div id="pop" role="dialog" aria-label="Source"></div><div class="tip" id="tip"></div>
+<script src="calculator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

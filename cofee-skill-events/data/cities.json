@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "title": "COFEE Skill Events: City-Level Market Data",
+    "date": "2026-12-16",
+    "currency": "INR",
+    "scope": "Paid classes, workshops, masterclasses and skill-based experiences",
+    "cities": ["Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad", "Kochi"],
+    "categories": {
+      "A": "Arts, Crafts and Creative Workshops",
+      "B": "Professional and Industry Masterclasses",
+      "C": "Software and Technical Training",
+      "D": "Lifestyle and Personal Development",
+      "E": "Niche Skill-Based Experiences"
+    },
+    "notes": [
+      "TAM = Total annual ticket GMV for qualifying paid skill events, all channels",
+      "Figures are annual, in INR crore unless stated otherwise",
+      "Every number is tagged: F=sourced fact, E=derived estimate (method shown), A=assumption",
+      "Off-platform multiplier applied where noted: 2-3x platform-visible activity"
+    ]
+  },
+
+  "cities": {
+    "bengaluru": {
+      "name": "Bengaluru",
+      "state": "Karnataka",
+      "population_m": 14.0,
+      "per_capita_gsdp_lakh": 4.77,
+      "internet_subscribers_m": 70.2,
+      "creator_share_pct": 8,
+      "market_maturity": "Most mature",
+      "signature": "Non-traditional, indie, tech-driven",
+
+      "observed_weekly": {
+        "total_events": 2655,
+        "workshop_events": 644,
+        "workshop_share_pct": 24,
+        "source": "bengaluru2go.in, 15 Dec 2026",
+        "tag": "F",
+        "id": "M-09"
+      },
+      "median_workshop_ticket": {"value": 799, "tag": "F", "id": "M-09"},
+      "key_venues": ["Hobby Ghar", "Third Wave Coffee", "Four Seasons Hotel", "CBD Central Bar", "Mushroom Studio", "Posh Creative Studio"],
+
+      "tam_cr": {
+        "low": 165, "base": 230, "high": 320,
+        "method": "State TAM Rs 295 cr (base) x 75% city share (E: Bengaluru dominates Karnataka creator economy; 8% of India creators are in KA). Cross-checked: Part 6 estimates 320 sessions/wk on-platform x 2.5 off-platform = 800/wk. Seasonally adjusted (0.75x Dec) = 600/wk. 600 x 12 avg pax x Rs 850 avg x 52 wks = Rs 318 cr. Skill-event subset ~72% of workshop GMV (E: exclude social/date-night ~28%) = Rs 229 cr.",
+        "tag": "E",
+        "ids": ["E-04", "M-09", "M-20", "M-21"]
+      },
+
+      "categories": {
+        "A": {
+          "name": "Arts, Crafts and Creative",
+          "tam_cr": {"low": 28, "base": 42, "high": 60},
+          "share_pct": 18,
+          "subcategories": ["Pottery and ceramics", "Painting and sketching", "Resin art", "DIY and craft", "Photography"],
+          "median_ticket": 899,
+          "avg_batch_size": 12,
+          "platform_listed_pct": 40,
+          "notes": "Hobby Ghar (2 locations), Third Wave Coffee host most. Pottery ~25% of all workshop listings (M-09). 'Non-traditional' city signature (M-21).",
+          "tag": "E"
+        },
+        "B": {
+          "name": "Professional and Industry Masterclasses",
+          "tam_cr": {"low": 55, "base": 80, "high": 115},
+          "share_pct": 35,
+          "subcategories": ["Marketing and branding", "Product management", "Design", "Business", "Content creation"],
+          "median_ticket": 3000,
+          "avg_batch_size": 30,
+          "platform_listed_pct": 25,
+          "notes": "India's startup capital. Strong demand for professional development, content creation. Rs 290 cr South India corporate training TAM (Cat 1) + Rs 60 cr content creation (Cat 4); Karnataka ~31% of South India = ~Rs 108 cr state; city ~75% = ~Rs 81 cr. Most sell via LinkedIn, Instagram DM, Razorpay pages.",
+          "tag": "E"
+        },
+        "C": {
+          "name": "Software and Technical Training",
+          "tam_cr": {"low": 22, "base": 35, "high": 55},
+          "share_pct": 15,
+          "subcategories": ["Coding and technology", "AI tools", "Design software", "Cloud and DevOps"],
+          "median_ticket": 10000,
+          "avg_batch_size": 20,
+          "platform_listed_pct": 20,
+          "notes": "Rs 80 cr South India software training TAM (Cat 3); Karnataka ~35% = ~Rs 28 cr state; city ~90% for tech = ~Rs 25 cr. Add individual creator-led courses. Tech hubs: Whitefield, Electronic City, Koramangala.",
+          "tag": "E"
+        },
+        "D": {
+          "name": "Lifestyle and Personal Development",
+          "tam_cr": {"low": 50, "base": 63, "high": 80},
+          "share_pct": 27,
+          "subcategories": ["Fitness and movement", "Dance", "Yoga and meditation", "Cooking and baking", "Music and language"],
+          "median_ticket": 1500,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 30,
+          "notes": "Rs 200 cr fitness/wellness + Rs 180 cr music/language in South India; Karnataka ~31% = ~Rs 118 cr state; city ~55% (smaller share; studios distributed) = ~Rs 65 cr. Boutique fitness fastest-growing (Deloitte). Cult.fit HQ city.",
+          "tag": "E"
+        },
+        "E": {
+          "name": "Niche Skill-Based Experiences",
+          "tam_cr": {"low": 6, "base": 10, "high": 15},
+          "share_pct": 5,
+          "subcategories": ["Career coaching", "AI prompt engineering", "No-code development", "Public speaking"],
+          "median_ticket": 2000,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 35,
+          "notes": "Rs 8 cr career coaching + Rs 35 cr emerging/niche in South India; Karnataka share ~30% = ~Rs 13 cr state; city ~80% = ~Rs 10 cr. Topmate data: 27,194 proven experts nationally; Bengaluru likely 15-20%.",
+          "tag": "E"
+        }
+      },
+
+      "organisers": {
+        "total_estimated": {"low": 800, "base": 1200, "high": 2000},
+        "platform_listed": {"low": 250, "base": 400, "high": 600},
+        "independent_fragmented": {"low": 550, "base": 800, "high": 1400},
+        "accessible_to_cofee": {"low": 350, "base": 550, "high": 900},
+        "method": "Lyfskills mapped ~7,000 activity centres in Bengaluru (M-19); 96% independent (M-22). Skill-event organisers estimated at 15-25% of all activity centres. Platform-listed from observed workshop listing density / avg listings per organiser (~3).",
+        "tag": "E",
+        "ids": ["M-19", "M-22"]
+      },
+
+      "broader_events_context": {
+        "total_events_gmv_cr": {"low": 220, "base": 320, "high": 440},
+        "note": "All workshops + experiential events including social/date-night formats. Part 6 estimate.",
+        "id": "M-09"
+      }
+    },
+
+    "mumbai": {
+      "name": "Mumbai",
+      "state": "Maharashtra",
+      "population_m": 21.0,
+      "per_capita_gsdp_lakh": 4.20,
+      "internet_subscribers_m": 85.0,
+      "creator_share_pct": 12,
+      "market_maturity": "Mature",
+      "signature": "Date-night, premium, performing arts",
+
+      "observed_weekly": {
+        "total_events": 2340,
+        "workshop_events": 590,
+        "workshop_share_pct": 25,
+        "source": "mumbai2go.in (weekend), 15 Dec 2026",
+        "tag": "F",
+        "id": "M-01"
+      },
+      "median_workshop_ticket": {"value": 899, "tag": "F", "id": "M-01"},
+      "key_venues": ["The Corrner Room (145 listings)", "Hitchki (5 locations)", "Butterfly High", "3 Art House", "Studio Meeraya", "Doolally Taproom"],
+
+      "tam_cr": {
+        "low": 190, "base": 280, "high": 400,
+        "method": "Part 6 estimates Rs 440 cr total workshop+experiential GMV for Mumbai (M-01/M-02). Skill-event subset: exclude date-night/social experiences (~35% of Mumbai workshop listings are pottery dates, paint & sip, blindfold art dates). Skill subset = 65% x Rs 440 cr = Rs 286 cr. Cross-check: Mumbai has India's highest willingness-to-pay; creator share ~12% nationally; professional masterclass demand from corporate sector; premium hotel workshops (Sahara Star Rs 5,225).",
+        "tag": "E",
+        "ids": ["M-01", "M-02", "M-03"]
+      },
+
+      "categories": {
+        "A": {
+          "name": "Arts, Crafts and Creative",
+          "tam_cr": {"low": 50, "base": 78, "high": 110},
+          "share_pct": 28,
+          "subcategories": ["Pottery and ceramics", "Painting and sketching", "Resin art", "Candle making", "Photography"],
+          "median_ticket": 999,
+          "avg_batch_size": 12,
+          "platform_listed_pct": 45,
+          "notes": "The Corrner Room alone has 145 concurrent workshop listings (M-03). Hitchki runs daily craft workshops at 4+ locations. Studio Meeraya pottery Rs 1,200-1,800. Mumbai has highest median ticket. Date-night format dominates but many are genuinely skill-based.",
+          "tag": "E"
+        },
+        "B": {
+          "name": "Professional and Industry Masterclasses",
+          "tam_cr": {"low": 55, "base": 85, "high": 125},
+          "share_pct": 30,
+          "subcategories": ["Marketing and branding", "Design and architecture", "Business", "Film and media", "Content creation"],
+          "median_ticket": 3500,
+          "avg_batch_size": 25,
+          "platform_listed_pct": 20,
+          "notes": "India's commercial capital. Strong B2C corporate training demand from BKC/Nariman Point professionals. Film/media industry masterclasses unique to Mumbai. Most sold via LinkedIn + Razorpay/Cashfree pages. Lil Flea model (400+ brands) combines workshops with shopping.",
+          "tag": "E"
+        },
+        "C": {
+          "name": "Software and Technical Training",
+          "tam_cr": {"low": 15, "base": 25, "high": 40},
+          "share_pct": 9,
+          "subcategories": ["Design software", "AI tools", "Coding", "Data analytics"],
+          "median_ticket": 8000,
+          "avg_batch_size": 20,
+          "platform_listed_pct": 20,
+          "notes": "Smaller tech training market than Bengaluru/Hyderabad. Mumbai's tech identity is fintech and media-tech, not broad software. Creator-led subset is primarily AI/data/design tools.",
+          "tag": "E"
+        },
+        "D": {
+          "name": "Lifestyle and Personal Development",
+          "tam_cr": {"low": 55, "base": 78, "high": 105},
+          "share_pct": 28,
+          "subcategories": ["Fitness and movement", "Dance", "Cooking and baking", "Yoga", "Music"],
+          "median_ticket": 1800,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 30,
+          "notes": "Culinary experiences at premium restaurants/hotels (chef's tables Rs 2,500-7,800; cooking workshops Rs 999-5,225). Dance fitness (Zumba, Bollywood) strong. Western music instruction market. Hotels like JW Marriott, Sahara Star run premium workshops.",
+          "tag": "E"
+        },
+        "E": {
+          "name": "Niche Skill-Based Experiences",
+          "tam_cr": {"low": 10, "base": 14, "high": 20},
+          "share_pct": 5,
+          "subcategories": ["Career coaching", "Personal branding", "Public speaking", "Life coaching"],
+          "median_ticket": 2500,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 30,
+          "notes": "Mumbai's high concentration of corporate professionals drives career coaching. Topmate presence strong. Personal branding workshops unique to Mumbai media industry.",
+          "tag": "E"
+        }
+      },
+
+      "organisers": {
+        "total_estimated": {"low": 900, "base": 1400, "high": 2200},
+        "platform_listed": {"low": 300, "base": 500, "high": 750},
+        "independent_fragmented": {"low": 600, "base": 900, "high": 1450},
+        "accessible_to_cofee": {"low": 380, "base": 600, "high": 950},
+        "method": "Lyfskills mapped ~8,500 activity centres in Mumbai (M-19). 96% independent. Skill-event organisers ~15-25%. Platform-listed from The Corrner Room (1 venue, 145 listings = many unique instructors), Hitchki network, studio count.",
+        "tag": "E",
+        "ids": ["M-19", "M-22", "M-02", "M-03"]
+      },
+
+      "broader_events_context": {
+        "total_events_gmv_cr": {"low": 300, "base": 440, "high": 600},
+        "note": "All workshops + experiential events. Part 6 estimate. Mumbai highest absolute GMV.",
+        "id": "M-01"
+      }
+    },
+
+    "delhi_ncr": {
+      "name": "Delhi NCR",
+      "state": "Delhi / Haryana / UP",
+      "population_m": 32.0,
+      "per_capita_gsdp_lakh": 4.01,
+      "internet_subscribers_m": 95.0,
+      "creator_share_pct": 15,
+      "market_maturity": "Underpenetrated",
+      "signature": "Heritage + CP cluster, fitness-first",
+
+      "observed_weekly": {
+        "total_events": 1125,
+        "workshop_events": 266,
+        "workshop_share_pct": 24,
+        "source": "delhi2go.in, 15 Dec 2026",
+        "tag": "F",
+        "id": "M-04"
+      },
+      "median_workshop_ticket": {"value": 699, "tag": "F", "id": "M-05"},
+      "key_venues": ["SOL Garden Cafe (CP)", "Kenangan Coffee (CP)", "ChalkBoard (Hauz Khas Village)", "Tim Hortons Noida", "Zorba The Buddha"],
+
+      "tam_cr": {
+        "low": 160, "base": 240, "high": 360,
+        "method": "Part 6 estimates Rs 190 cr workshop+experiential GMV (M-04/M-05). But Delhi NCR has the largest population (32M) and lowest listing density relative to size. Underpenetration suggests large off-platform market. Off-platform multiplier 3.0x (higher than other cities; A). Skill-event subset: 70% (less date-night culture than Mumbai; more wellness/professional). Rs 190 cr / 0.7 platform-visible share x 0.70 skill subset = Rs 190 cr on-platform skill. Add off-platform: total ~Rs 240 cr. Cross-check: RAYY launched with 2,500+ activities, 1,500+ partners in Delhi NCR alone (M-17), confirming large supply.",
+        "tag": "E",
+        "ids": ["M-04", "M-05", "M-17"]
+      },
+
+      "categories": {
+        "A": {
+          "name": "Arts, Crafts and Creative",
+          "tam_cr": {"low": 28, "base": 43, "high": 65},
+          "share_pct": 18,
+          "subcategories": ["Pottery and ceramics", "Painting", "Glass art", "Block printing", "Heritage crafts"],
+          "median_ticket": 699,
+          "avg_batch_size": 12,
+          "platform_listed_pct": 35,
+          "notes": "SOL Garden Cafe and Kenangan Coffee run daily workshops in CP (Rs 499-899). Heritage workshops unique: Longpi Black Pottery at Red Fort (Rs 2,500), Shibori at Nila House. ChalkBoard (Hauz Khas) for pottery (Rs 1,499 solo, Rs 2,499 couple). Lowest median ticket of the 5 cities.",
+          "tag": "E"
+        },
+        "B": {
+          "name": "Professional and Industry Masterclasses",
+          "tam_cr": {"low": 50, "base": 75, "high": 110},
+          "share_pct": 31,
+          "subcategories": ["Marketing", "Business", "Government and policy", "Media", "Content creation"],
+          "median_ticket": 3000,
+          "avg_batch_size": 30,
+          "platform_listed_pct": 20,
+          "notes": "Delhi's government/policy ecosystem creates unique masterclass categories. Corporate training demand from Gurgaon/Noida corporate offices. Large English-speaking professional population.",
+          "tag": "E"
+        },
+        "C": {
+          "name": "Software and Technical Training",
+          "tam_cr": {"low": 18, "base": 28, "high": 42},
+          "share_pct": 12,
+          "subcategories": ["Coding", "AI tools", "Data science", "Design software"],
+          "median_ticket": 8000,
+          "avg_batch_size": 20,
+          "platform_listed_pct": 20,
+          "notes": "Noida/Gurgaon IT corridor. Growing but behind Bengaluru and Hyderabad. NSRCEL and similar incubators host tech workshops.",
+          "tag": "E"
+        },
+        "D": {
+          "name": "Lifestyle and Personal Development",
+          "tam_cr": {"low": 52, "base": 78, "high": 118},
+          "share_pct": 33,
+          "subcategories": ["Fitness", "Yoga and meditation", "Dance", "Cooking", "Wellness retreats"],
+          "median_ticket": 1500,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 25,
+          "notes": "Delhi is 'fitness-first' per Lyfskills city signature (M-21). Zorba The Buddha (Chhatarpur) runs premium wellness workshops (Rs 5,000+). Largest absolute wellness/spiritual market of the 5 cities. Tantra, intimacy and wellness category more prominent than other cities.",
+          "tag": "E"
+        },
+        "E": {
+          "name": "Niche Skill-Based Experiences",
+          "tam_cr": {"low": 10, "base": 16, "high": 25},
+          "share_pct": 6,
+          "subcategories": ["Career coaching", "UPSC/exam prep coaching (1:1)", "Personal development", "Astrology", "Language learning"],
+          "median_ticket": 2000,
+          "avg_batch_size": 12,
+          "platform_listed_pct": 25,
+          "notes": "UPSC/government exam coaching is a Delhi-specific niche. Large NRI/expat community drives language and cultural workshops. RAYY's 2,500+ activities include many niche categories.",
+          "tag": "E"
+        }
+      },
+
+      "organisers": {
+        "total_estimated": {"low": 1200, "base": 1800, "high": 3000},
+        "platform_listed": {"low": 300, "base": 450, "high": 700},
+        "independent_fragmented": {"low": 900, "base": 1350, "high": 2300},
+        "accessible_to_cofee": {"low": 500, "base": 750, "high": 1200},
+        "method": "Lyfskills mapped ~11,000 activity centres in Delhi (M-19). Largest count but lowest listing density for workshops. RAYY onboarded 1,500+ partners (M-17) suggesting deep independent supply. High off-platform share due to large Instagram creator base (Delhi has ~15% of India's creators).",
+        "tag": "E",
+        "ids": ["M-04", "M-17", "M-19"]
+      },
+
+      "broader_events_context": {
+        "total_events_gmv_cr": {"low": 130, "base": 190, "high": 270},
+        "note": "All workshops + experiential events. Underpenetrated relative to population.",
+        "id": "M-04"
+      }
+    },
+
+    "hyderabad": {
+      "name": "Hyderabad",
+      "state": "Telangana",
+      "population_m": 10.5,
+      "per_capita_gsdp_lakh": 4.62,
+      "internet_subscribers_m": 37.7,
+      "creator_share_pct": 3,
+      "market_maturity": "Growing fast",
+      "signature": "Tech + craft hybrid",
+
+      "observed_weekly": {
+        "total_events": 782,
+        "workshop_events": 507,
+        "workshop_share_pct": 65,
+        "source": "hyderabad2go.in, 15 Dec 2026",
+        "tag": "F",
+        "id": "M-08"
+      },
+      "median_workshop_ticket": {"value": 799, "tag": "F", "id": "M-08"},
+      "key_venues": ["Third Wave Coffee (Gachibowli)", "Red Rhino (Banjara Hills)", "Rumor Sky Lounge", "CEMNT Cafe", "Chinnus Bake Studio"],
+
+      "tam_cr": {
+        "low": 100, "base": 155, "high": 230,
+        "method": "State TAM Rs 140 cr (base), city share ~85% (E: Hyderabad dominates Telangana). Cross-check: Part 6 estimates Rs 255 cr total workshop+experiential GMV (M-08). 65% workshop share (highest of 5 cities). Skill subset ~60% = Rs 153 cr. Tech corridor (Gachibowli, HITEC City) drives professional and software training demand.",
+        "tag": "E",
+        "ids": ["M-08", "E-23"]
+      },
+
+      "categories": {
+        "A": {
+          "name": "Arts, Crafts and Creative",
+          "tam_cr": {"low": 22, "base": 34, "high": 50},
+          "share_pct": 22,
+          "subcategories": ["Pottery and ceramics", "Resin art", "Kintsugi", "Block printing", "Lippan art"],
+          "median_ticket": 799,
+          "avg_batch_size": 10,
+          "platform_listed_pct": 40,
+          "notes": "Third Wave Coffee Gachibowli is a workshop hub: clay miniatures, LEGO, pottery painting, resin, Kintsugi, Lippan art (Rs 599-999). Red Rhino premium craft brewery: Rs 1,139-1,614 (higher than Third Wave).",
+          "tag": "E"
+        },
+        "B": {
+          "name": "Professional and Industry Masterclasses",
+          "tam_cr": {"low": 28, "base": 45, "high": 68},
+          "share_pct": 29,
+          "subcategories": ["Marketing", "Business", "Product management", "Data analytics", "Content creation"],
+          "median_ticket": 2500,
+          "avg_batch_size": 25,
+          "platform_listed_pct": 20,
+          "notes": "GCC/tech hub identity drives corporate training demand. Second-highest per-capita GSDP (Rs 4.62L). OWASP meetups, AWS User Group, Kafka meetups visible in listings.",
+          "tag": "E"
+        },
+        "C": {
+          "name": "Software and Technical Training",
+          "tam_cr": {"low": 18, "base": 28, "high": 42},
+          "share_pct": 18,
+          "subcategories": ["AI and ML", "Cloud computing", "Design software", "Coding"],
+          "median_ticket": 10000,
+          "avg_batch_size": 20,
+          "platform_listed_pct": 20,
+          "notes": "GCC hub: Google, Microsoft, Amazon offices. Tech workshops/meetups are a parallel ecosystem. AI/ML workshops particularly visible. HITEC City/Gachibowli corridor.",
+          "tag": "E"
+        },
+        "D": {
+          "name": "Lifestyle and Personal Development",
+          "tam_cr": {"low": 25, "base": 38, "high": 55},
+          "share_pct": 25,
+          "subcategories": ["Fitness", "Dance", "Cooking and baking", "Yoga", "Music"],
+          "median_ticket": 1200,
+          "avg_batch_size": 12,
+          "platform_listed_pct": 30,
+          "notes": "BakerontheHill (Jubilee Hills), 100 Folds Academy, Chinnus Bake Studio (Kondapur) - multiple dedicated baking studios. Christmas bakes, gingerbread cookies, rum plum cake workshops visible. Alive App's second city after Bengaluru.",
+          "tag": "E"
+        },
+        "E": {
+          "name": "Niche Skill-Based Experiences",
+          "tam_cr": {"low": 6, "base": 10, "high": 15},
+          "share_pct": 6,
+          "subcategories": ["Career coaching", "AI tools workshops", "No-code", "Public speaking"],
+          "median_ticket": 2000,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 25,
+          "notes": "Tech ecosystem drives AI/no-code workshops. Growing creator economy. Telugu creators account for ~11% of India's creator base (combined AP + TS).",
+          "tag": "E"
+        }
+      },
+
+      "organisers": {
+        "total_estimated": {"low": 500, "base": 800, "high": 1300},
+        "platform_listed": {"low": 180, "base": 300, "high": 450},
+        "independent_fragmented": {"low": 320, "base": 500, "high": 850},
+        "accessible_to_cofee": {"low": 220, "base": 350, "high": 580},
+        "method": "Highest workshop share (65%) of any metro suggests workshop culture is mainstream. Third Wave Coffee + Red Rhino venue network hosts many independent instructors. Alive App launched here as 2nd city (M-14). Tech meetup organisers add to base.",
+        "tag": "E",
+        "ids": ["M-08", "M-14"]
+      },
+
+      "broader_events_context": {
+        "total_events_gmv_cr": {"low": 175, "base": 255, "high": 350},
+        "note": "All workshops + experiential events. Growing fast.",
+        "id": "M-08"
+      }
+    },
+
+    "kochi": {
+      "name": "Kochi",
+      "state": "Kerala",
+      "population_m": 2.1,
+      "per_capita_gsdp_lakh": 3.46,
+      "internet_subscribers_m": 35.6,
+      "creator_share_pct": 3,
+      "market_maturity": "Small but documented",
+      "signature": "Cafe-based DIY, education-first culture",
+
+      "observed_weekly": {
+        "total_events": null,
+        "workshop_events": null,
+        "workshop_share_pct": null,
+        "source": "BMS Kerala snapshot, 11 Dec 2026 (87 workshop listings, mostly Ernakulam)",
+        "tag": "F",
+        "id": "CAT-23"
+      },
+      "median_workshop_ticket": {"value": 799, "tag": "F", "id": "CAT-23"},
+      "key_venues": ["Loa Cafe - Slow Burn Social (67 listings)", "Relish Patisserie / YelloveOrbit", "Nihshreyasa (Fort Kochi)", "Chai Sutta Bar"],
+
+      "tam_cr": {
+        "low": 8, "base": 14, "high": 24,
+        "method": "Kerala state TAM Rs 135 cr (base) for all creator-led classes. Kochi city share ~40% of Kerala (E: Ernakulam had 59% of all Kerala event listings, but classes are more distributed). Kochi skill-event subset = Rs 135 cr x 0.40 x 0.25 (workshops/classes are ~25% of Kerala's creator TAM; rest is corporate training, music, fitness at state level) = Rs 13.5 cr. Direct evidence: categories.md estimates 2,000 workshop sessions/yr in Kerala, Kochi ~60%, at 12 pax and Rs 850 avg = Rs 1.2 cr for cafe workshops alone. Add fitness classes, music/dance recurring, professional meetups, and online creator courses with Kochi creators: ~Rs 14 cr total.",
+        "tag": "E",
+        "ids": ["CAT-23", "CAT-24", "CAT-25"]
+      },
+
+      "categories": {
+        "A": {
+          "name": "Arts, Crafts and Creative",
+          "tam_cr": {"low": 1.5, "base": 2.8, "high": 5.0},
+          "share_pct": 20,
+          "subcategories": ["Pottery", "Painting", "Terrarium", "Candle making", "DIY crafts"],
+          "median_ticket": 799,
+          "avg_batch_size": 12,
+          "platform_listed_pct": 55,
+          "notes": "87 BMS workshop listings in Kerala; 67 from Loa Cafe alone (CAT-24). Median Rs 799, range Rs 499-1,999. 4 organisers supply ~95% of platform-listed workshops. Couple formats (terrarium date Rs 1,499). Christmas-seasonal uplift visible.",
+          "tag": "E"
+        },
+        "B": {
+          "name": "Professional and Industry Masterclasses",
+          "tam_cr": {"low": 2.0, "base": 3.5, "high": 6.0},
+          "share_pct": 25,
+          "subcategories": ["Content creation", "Digital marketing", "Business summits", "Professional development"],
+          "median_ticket": 2000,
+          "avg_batch_size": 50,
+          "platform_listed_pct": 20,
+          "notes": "Manorama Horizon runs paid workshops. Dhanam Business Summit Rs 2,999-3,999 + GST (CAT-44). Content Creator Workshop Rs 1,500-1,999. Smaller market but high-value events. Many sold on IndiaEve, Quickerala, own portals.",
+          "tag": "E"
+        },
+        "C": {
+          "name": "Software and Technical Training",
+          "tam_cr": {"low": 1.0, "base": 1.8, "high": 3.0},
+          "share_pct": 13,
+          "subcategories": ["Design software", "Coding", "AI tools"],
+          "median_ticket": 5000,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 15,
+          "notes": "GDG Cochin (DevFest on KonfHub). Kochi tech ecosystem smaller than other metros but growing. KeyValue's presence and Infopark/Technopark ecosystem. KSUM-linked events.",
+          "tag": "E"
+        },
+        "D": {
+          "name": "Lifestyle and Personal Development",
+          "tam_cr": {"low": 2.5, "base": 4.5, "high": 8.0},
+          "share_pct": 32,
+          "subcategories": ["Dance (bachata, salsa)", "Sound healing", "Yoga", "Cooking and baking", "Music (Carnatic)"],
+          "median_ticket": 600,
+          "avg_batch_size": 15,
+          "platform_listed_pct": 25,
+          "notes": "Nihshreyasa runs 100+ sound bath/meditation sessions per year (Rs 499-1,999). Luxe Dance Studio TVM (bachata Rs 750). Trivandrum Socials weekly (Rs 499-599). Kerala is heartland of Carnatic music with deep guru-shishya teaching ecosystem. High off-platform share.",
+          "tag": "E"
+        },
+        "E": {
+          "name": "Niche Skill-Based Experiences",
+          "tam_cr": {"low": 0.5, "base": 1.4, "high": 2.0},
+          "share_pct": 10,
+          "subcategories": ["Heritage walks", "Career coaching", "Specialised workshops"],
+          "median_ticket": 1500,
+          "avg_batch_size": 10,
+          "platform_listed_pct": 20,
+          "notes": "The Kochi Heritage Project offers heritage walks at ~US$27-28/adult via OTAs. Fort Kochi tourist experience ecosystem. Small but culturally rich niche segment. Townscript shutdown orphaned several organisers here.",
+          "tag": "E"
+        }
+      },
+
+      "organisers": {
+        "total_estimated": {"low": 40, "base": 60, "high": 100},
+        "platform_listed": {"low": 15, "base": 25, "high": 40},
+        "independent_fragmented": {"low": 25, "base": 35, "high": 60},
+        "accessible_to_cofee": {"low": 13, "base": 20, "high": 33},
+        "named_organisers": 60,
+        "named_recurring": 22,
+        "named_high_fit": 10,
+        "method": "60 named Kerala organisers found (organisers.md). 22 recurring (4+ events/yr), 18 in Ernakulam/Kochi. 32 use non-incumbent channels. 10 rated High or Medium-High COFEE fit. Estimate ~60 total recurring paid-event organisers in Kochi (range 40-100); ~120 in Kerala. Skill-event subset is smaller: ~60% of these run skill/learning events.",
+        "tag": "E",
+        "ids": ["organisers.md"]
+      },
+
+      "broader_events_context": {
+        "total_events_gmv_cr": {"low": 25, "base": 42, "high": 65},
+        "note": "All Kerala paid events (concerts, comedy, NYE, festivals, conferences, workshops). From the Kerala model's category sum.",
+        "id": "model.py"
+      }
+    }
+  },
+
+  "totals": {
+    "tam_cr": {
+      "low": 623, "base": 919, "high": 1334,
+      "note": "Sum of 5-city TAMs. Does not include tier-2 cities or online-only creators."
+    },
+    "accessible_organisers": {
+      "low": 1463, "base": 2270, "high": 3663,
+      "note": "Sum of city-level accessible-to-COFEE organiser estimates."
+    }
+  },
+
+  "category_totals_cr": {
+    "A": {"low": 129.5, "base": 199.8, "high": 290.0, "share_pct": 22},
+    "B": {"low": 190.0, "base": 288.5, "high": 424.0, "share_pct": 31},
+    "C": {"low": 74.0, "base": 117.8, "high": 182.0, "share_pct": 13},
+    "D": {"low": 184.5, "base": 261.5, "high": 366.0, "share_pct": 28},
+    "E": {"low": 32.5, "base": 51.4, "high": 77.0, "share_pct": 6}
+  },
+
+  "platform_landscape": {
+    "district_zomato": {
+      "type": "Going-out super-app",
+      "fy26_nov_cr": 9399,
+      "fy26_revenue_cr": 973,
+      "fy26_transactions_m": 56,
+      "entities": "45K+ restaurants, 5K+ movie screens, 7,500+ events, 2K+ activity outlets",
+      "workshop_role": "Dominant venue-centric workshop marketplace in metros",
+      "fee_model": "Commission on ticket + convenience fee to buyer (variable, unpublished)",
+      "organiser_take_rate_est_pct": "9-15%",
+      "strength": "Cross-category demand (dinner -> movie -> workshop), massive user base",
+      "weakness": "Venue-centric not creator-centric; small/long-tail workshops underserved",
+      "ids": ["M-23", "M-24", "M-25", "M-26"]
+    },
+    "bookmyshow": {
+      "type": "Event ticketing",
+      "workshop_role": "Moderate workshop section across metros",
+      "fee_model": "Convenience fee (undisclosed) + organiser commission (~12% anecdotal)",
+      "strength": "Brand recognition, movie-to-events funnel",
+      "weakness": "Workshops are minor segment vs movies/concerts",
+      "ids": ["ORG-05"]
+    },
+    "alive_app": {
+      "type": "Curated experiences marketplace",
+      "fy25_revenue_lakh": 44.2,
+      "funding_m_usd": 1.68,
+      "cities": 6,
+      "experiences": 500,
+      "creators": 400,
+      "target_arr_cr": 100,
+      "first_profitable_quarter": "Bengaluru Q2 2026",
+      "note": "Most direct comparison to what COFEE could become. Creates experiences with partners rather than just listing.",
+      "ids": ["M-10", "M-11", "M-12", "M-13", "M-14"]
+    },
+    "rayy": {
+      "type": "Discovery + booking (Delhi NCR only)",
+      "activities": 2500,
+      "partners": 1500,
+      "launch": "Nov 2026",
+      "note": "Focus on sports, fitness, kids, creative workshops. Delhi NCR only.",
+      "ids": ["M-17"]
+    },
+    "tagmango": {
+      "type": "Creator monetisation platform",
+      "fy26_creator_earnings_cr": 500,
+      "active_creators": 10000,
+      "paid_learners_month": 200000,
+      "note": "Market leader for creator-led courses/cohorts/communities. Not a ticketing platform - creators sell through their own branded pages.",
+      "ids": ["E-06", "E-07", "E-08"]
+    },
+    "topmate": {
+      "type": "Expert marketplace",
+      "proven_experts": 27194,
+      "paid_orders_12m": 584596,
+      "fee_model": "10% own link, 20% marketplace + 2% gateway",
+      "note": "Primarily 1:1 calls, webinars, digital products. Not offline workshops.",
+      "ids": ["E-09", "E-10", "E-11"]
+    },
+    "konfhub": {
+      "type": "Conference/event ticketing (self-serve)",
+      "fee_model": "Lite 2.5% + GST (UPI only); Silver 3.75% + GST (all methods)",
+      "note": "Best comparison for COFEE's self-serve model. Used by GDG Cochin.",
+      "ids": ["revenue_costs.md"]
+    },
+    "diy_free": {
+      "type": "Instagram + WhatsApp + UPI + Google Forms",
+      "fee_model": "0%",
+      "market_share_est_pct": "60-75% of all skill event transactions",
+      "note": "The invisible market. Most small creators never use a platform. The real competitor is free.",
+      "ids": ["E-25"]
+    }
+  }
+}

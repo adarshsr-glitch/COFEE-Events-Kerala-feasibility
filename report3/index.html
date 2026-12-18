@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COFEE Events in Kerala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#fff;--panel:#F5F6F8;--panel2:#ECEEF1;--ink:#0D1117;--ink2:#3A4250;--mute:#68707D;--line:#E3E6EA;
+ --go:#0A7D62;--go2:#62C2A6;--go3:#D6F0E7;--goT:#075E4A;
+ --big:#7A8494;--lock:#2B3340;--amber:#A35F00;--amberS:#FFF3E0;--red:#B42318;--redS:#FDECEA;
+ --hatch:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 2px,transparent 2px 8px);
+ --r:10px;
+}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 18px}body{font-size:16px}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.brand{font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-size:15px}
+.brand span{color:var(--mute);font-weight:500}
+.steps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.steps::-webkit-scrollbar{display:none}
+.steps a{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;color:var(--mute);padding:8px 12px;border-radius:8px;white-space:nowrap;font-weight:500}
+.steps a i{font-style:normal;font-family:"Geist Mono";font-size:12px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--panel);color:var(--mute)}
+.steps a:hover{background:var(--panel)}
+.steps a.on{color:var(--ink)}
+.steps a.on i{background:var(--ink);color:var(--bg)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--go);width:0}
+@media(max-width:700px){.brand{display:none}nav.top .wrap{gap:0}}
+
+/* hero */
+.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:"Geist Mono";font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.035em;margin:16px 0 20px;font-weight:700;max-width:14ch}
+.hero p.lead{font-size:clamp(19px,2vw,23px);color:var(--ink2);max-width:46ch;margin:0}
+.hero .route{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.route a{text-decoration:none;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:block;transition:border-color .15s}
+.route a:hover{border-color:var(--ink)}
+.route b{display:block;font-size:17px;margin-top:6px}
+.route span{font-size:14px;color:var(--mute)}
+@media(max-width:800px){.hero .route{grid-template-columns:1fr 1fr}}
+
+.glance{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:2px solid var(--ink)}
+.glance div{padding:18px 18px 0 0}
+.glance b{display:block;font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.glance span{display:block;font-size:14.5px;color:var(--ink2);margin-top:6px;max-width:22ch}
+@media(max-width:800px){.glance{grid-template-columns:1fr 1fr;row-gap:12px}}
+/* chapters */
+section.ch{padding:96px 0 40px}
+section.ch+section.ch{border-top:1px solid var(--line)}
+.chead{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:40px;max-width:860px}
+.chead h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0;font-weight:700}
+.chead p{margin:0;font-size:19px;color:var(--ink2);max-width:62ch}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:"Geist Mono";font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--panel2);color:var(--mute);vertical-align:2px;font-weight:500;white-space:nowrap}
+.tag.est::before{content:"";width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor}
+.src{border:0;background:none;padding:0 0 0 2px;color:var(--mute);cursor:pointer;font-size:13px;text-decoration:underline dotted;text-underline-offset:3px;white-space:nowrap}
+.src:hover{color:var(--ink)}
+.card{background:var(--panel);border-radius:14px;padding:24px}
+.cap{font-size:14px;color:var(--mute);margin-top:12px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--bg);padding:22px 22px 20px}
+.stat .v{font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .v small{font-size:.5em;letter-spacing:-.01em;color:var(--mute);font-weight:500}
+.stat .l{font-size:15px;color:var(--ink2);margin-top:10px;line-height:1.4}
+.stat .m{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* context: map */
+.ctx{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:56px;align-items:start}
+@media(max-width:900px){.ctx{grid-template-columns:1fr;gap:32px}}
+#map svg{width:100%;height:auto;display:block;overflow:visible}
+#map path{stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+#map path:hover,#map path.sel{stroke:var(--ink);stroke-width:2}
+#map .pin circle{fill:var(--ink)}
+#map .pin text{font:600 14px Geist;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#map .pin text.s{font-weight:600;fill:var(--goT);font-size:12.5px}
+.mapbox{position:relative}
+.mapinfo{margin-top:14px;min-height:72px;border-left:3px solid var(--go);padding:4px 0 4px 14px}
+.mapinfo b{display:block;font-size:17px}
+.mapinfo span{font-size:15px;color:var(--ink2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ramp{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.ramp div{height:8px;width:120px;border-radius:4px;background:linear-gradient(90deg,var(--go3),var(--go))}
+.how{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.how-t{font-weight:600;font-size:15px}
+.tri{display:grid;gap:8px;margin-top:14px}
+.tri div{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.tri i{height:10px;background:var(--ink2);border-radius:0 4px 4px 0;display:block}
+.cine{margin-top:20px;display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--ink2);background:var(--panel);border-radius:12px;padding:14px 16px}
+.cine b{color:var(--ink)}
+
+/* treemap */
+.tmwrap{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:stretch}
+@media(max-width:960px){.tmwrap{grid-template-columns:1fr}}
+#tree{position:relative;height:520px;border-radius:12px;overflow:hidden}
+@media(max-width:700px){#tree{height:760px}.tile{padding:8px}.tile b{font-size:13px}}
+.tile{position:absolute;padding:10px 12px;color:#fff;cursor:pointer;overflow:hidden;border:2px solid var(--bg);border-radius:10px;display:flex;flex-direction:column;gap:2px;transition:filter .15s}
+.tile:hover{filter:brightness(1.08)}
+.tile.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.tile b{font-size:15px;font-weight:600;line-height:1.2}
+.tile .num{font-size:13px;opacity:.9}
+.tile.g-start{background:var(--go)}
+.tile.g-next{background:var(--go2);color:#06261D}
+.sumbar .nx{color:#06261D}
+.tile.g-big{background:var(--big)}
+.tile.g-lock{background:var(--hatch),var(--lock)}
+.tile.sm b{font-size:12.5px}
+.tile.xs b,.tile.xs .num{display:none}
+.tile b{hyphens:auto}
+.tmside{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.tmside .k{font-family:"Geist Mono";font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.tmside h3{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.tmside .big{font-size:36px;font-weight:600;letter-spacing:-.03em}
+.tmside dl{margin:0;display:grid;gap:10px}
+.tmside dt{font-size:13px;color:var(--mute)}
+.tmside dd{margin:0;font-size:15px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pill.g-start{background:var(--go3);color:var(--goT)}
+.pill.g-next{background:var(--go3);color:var(--goT)}
+.pill.g-big{background:var(--panel2);color:var(--ink2)}
+.pill.g-lock{background:var(--panel2);color:var(--ink2)}
+.tmleg{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 16px;font-size:14px;color:var(--ink2)}
+.tmleg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.tmleg .s{background:var(--go)}.tmleg .n{background:var(--go2)}.tmleg .b{background:var(--big)}.tmleg .l{background:var(--hatch),var(--lock)}
+.sumbar{display:flex;height:44px;border-radius:10px;overflow:hidden;margin-top:28px;gap:2px}
+.sumbar div{display:flex;align-items:center;padding:0 12px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.sumrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;font-size:14px;color:var(--ink2)}
+@media(max-width:700px){.sumrow{grid-template-columns:1fr 1fr}}
+
+/* players */
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
+@media(max-width:900px){.players{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.players{grid-template-columns:1fr}}
+.pl{border:1px solid var(--line);border-radius:12px;padding:18px}
+.pl h4{margin:0 0 2px;font-size:18px;letter-spacing:-.01em}
+.pl .o{font-size:13px;color:var(--mute)}
+.pl p{margin:10px 0 0;font-size:15px;color:var(--ink2)}
+.h3{font-size:22px;letter-spacing:-.02em;margin:56px 0 4px;font-weight:600}
+.h3+p{margin:0;color:var(--mute);font-size:15px}
+
+/* problem */
+.ticket{display:grid;gap:18px}
+.trow{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}
+@media(max-width:760px){.trow{grid-template-columns:1fr;gap:8px}}
+.trow .who b{display:block;font-size:17px}
+.trow .who span{font-size:14px;color:var(--mute)}
+.tbar{display:flex;height:48px;border-radius:10px;overflow:hidden;gap:2px;font-size:14px;font-weight:600}
+.tbar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.tbar .keep{background:var(--panel2);color:var(--ink)}
+.tbar .fee{background:var(--red);color:#fff;justify-content:center}
+.tbar .fee.g{background:var(--go)}
+.tbar .fee.n{background:var(--big)}
+.tbar .fee.z{background:var(--panel2);color:var(--mute);width:0;padding:0}
+.trow .note{grid-column:2;font-size:14px;color:var(--ink2);margin-top:-8px}
+@media(max-width:760px){.trow .note{grid-column:1;margin-top:0}}
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+@media(max-width:960px){.pains{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pains{grid-template-columns:1fr}}
+.pain{border-radius:12px;background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:10px}
+.pain svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pain h4{margin:0;font-size:18px;letter-spacing:-.01em}
+.pain p{margin:0;font-size:15px;color:var(--ink2)}
+.pain q{font-size:15px;color:var(--ink);quotes:"“" "”"}
+.honest{margin-top:20px;font-size:15px;color:var(--ink2);display:flex;gap:10px;align-items:baseline}
+
+.upi{margin-top:24px}
+.upigrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;align-items:start}
+@media(max-width:900px){.upigrid{grid-template-columns:1fr}}
+.ufacts{display:grid;gap:12px}
+.uf{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.uf .k{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:8px}
+.uf .k.g{background:var(--go3);color:var(--goT)}.uf .k.a{background:var(--amberS);color:var(--amber)}.uf .k.r{background:var(--redS);color:var(--red)}
+.uf b{display:block;font-size:16px;margin-bottom:4px}
+.uf p{margin:0;font-size:14.5px;color:var(--ink2)}
+.scn{display:grid;gap:14px;margin-top:16px}
+.sr .t{display:flex;justify-content:space-between;gap:12px;font-size:14.5px}
+.sr .t b{font-weight:600}
+.sr .bar{height:12px;background:var(--panel2);border-radius:6px;margin:6px 0 4px;overflow:hidden}
+.sr .bar i{display:block;height:100%;background:var(--go);border-radius:6px}
+.sr.w .bar i{background:var(--amber)}
+.sr .s{font-size:13px;color:var(--mute)}
+.sr .s .neg{color:var(--red);font-weight:600}
+.tax{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media(max-width:960px){.tax{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tax{grid-template-columns:1fr}}
+.tax div{border-top:2px solid var(--ink);padding-top:10px;font-size:14.5px;color:var(--ink2)}
+.tax b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.tax .who{display:block;font-size:12.5px;color:var(--mute);margin-top:6px}
+/* how we win */
+.hl-head{display:grid;grid-template-columns:56px 1fr 40px 1fr 150px;gap:16px;align-items:end;padding:0 16px 10px;border-bottom:2px solid var(--ink);font-family:"Geist Mono";font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.hl-head .w{color:var(--goT)}
+.hl-head button{justify-self:end;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;font:500 12.5px Geist;color:var(--ink2);cursor:pointer;text-transform:none;letter-spacing:0}
+.hl{list-style:none;margin:0;padding:0}
+.hr{border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.hrow{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:56px 1fr 40px 1fr 150px;gap:16px;align-items:center;padding:20px 16px;border-radius:10px;transition:background .15s}
+.hrow:hover{background:var(--panel)}
+.hrow:focus-visible{outline:2px solid var(--go)}
+.hn{font-family:"Geist Mono";font-size:22px;color:var(--mute);font-weight:500}
+.hp b,.hw b{display:block;font-size:18px;letter-spacing:-.015em;line-height:1.3;font-weight:600}
+.hw b{color:var(--goT)}
+.hp small,.hw small{display:block;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4}
+.ha{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);font-size:15px}
+.hx{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.pt{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--go3);color:var(--goT);white-space:nowrap}
+.chev{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--mute);transition:transform .2s}
+.hr.open .chev{transform:rotate(180deg)}
+.hr.open .hrow{background:var(--panel);border-radius:10px 10px 0 0}
+.hd{background:var(--panel);border-radius:0 0 10px 10px;padding:4px 16px 20px calc(56px + 32px);margin-bottom:12px}
+.hd-g{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.hd .k{font-family:"Geist Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:8px}
+.hd p{margin:0;font-size:15px;color:var(--ink2)}
+.hd ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.hd li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}
+.hd li::before{content:"✓";width:18px;height:18px;border-radius:50%;background:var(--go3);color:var(--goT);display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+.hd-f{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px}
+.hd-f b{color:var(--goT)}
+.hd-f a{color:var(--mute);font-size:14px}
+@media(max-width:860px){
+ .hl-head{display:none}
+ .hrow{grid-template-columns:40px 1fr;gap:10px 12px;padding:18px 8px}
+ .hn{font-size:18px;grid-row:span 2;align-self:start;padding-top:2px}
+ .ha{display:none}
+ .hw{grid-column:2;padding-left:12px;border-left:2px solid var(--go)}
+ .hx{grid-column:2;justify-content:flex-start}
+ .hd{padding:4px 12px 18px}
+ .hd-g{grid-template-columns:1fr;gap:18px}
+}
+.wkey{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:16px}
+.mvlink{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;padding:4px 10px 4px 6px;border-radius:999px;background:var(--go3);color:var(--goT);text-decoration:none;white-space:nowrap;vertical-align:1px}
+.mvlink i{font-style:normal;font-family:"Geist Mono";font-size:11px;background:var(--bg);border-radius:999px;padding:1px 6px}
+.mvlink:hover{filter:brightness(.97)}
+.fmoves{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fmoves a{font-size:14px;color:var(--bg);text-decoration:none;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:999px;padding:6px 12px}
+.fmoves a:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.fmoves a i{font-style:normal;font-family:"Geist Mono";font-size:11px;opacity:.6;margin-right:6px}
+/* approach */
+.stair{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
+@media(max-width:900px){.stair{grid-template-columns:1fr;align-items:stretch}}
+.st{border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);position:relative}
+.st.s1{background:var(--go);color:#fff;border-color:var(--go);min-height:380px}
+.st.s2{min-height:420px;border-color:var(--go2);border-width:2px}
+.st.s3{min-height:460px}
+@media(max-width:900px){.st.s1,.st.s2,.st.s3{min-height:0}}
+.st .when{font-family:"Geist Mono";font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.st h3{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.st .where{font-size:15px;opacity:.9}
+.st .chips{display:flex;flex-wrap:wrap;gap:6px}
+.st .chips span{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--ink)}
+.st.s1 .chips span{background:rgba(255,255,255,.16);color:#fff}
+.st .val{margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.st .val .v{font-size:34px;font-weight:600;letter-spacing:-.03em}
+.st .val .l{font-size:14px;opacity:.85}
+.st .gate{font-size:14px;opacity:.9}
+.arrow{display:none}
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
+@media(max-width:960px){.why{grid-template-columns:1fr 1fr}}
+.why div{border-top:2px solid var(--ink);padding-top:12px}
+.why b{display:block;font-size:20px;letter-spacing:-.02em}
+.why span{font-size:14px;color:var(--ink2)}
+.idea{margin-top:32px;background:var(--panel);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.idea .ic{width:36px;height:36px;border-radius:9px;background:var(--go3);display:grid;place-items:center;color:var(--goT);font-weight:700}
+.idea p{margin:4px 0 0;font-size:15px;color:var(--ink2)}
+
+/* solution */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media(max-width:960px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.fs{padding:20px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px;position:relative}
+.fs:last-child{border-right:0}
+@media(max-width:960px){.fs{border-bottom:1px solid var(--line)}}
+.fs .n{font-family:"Geist Mono";font-size:12px;color:var(--mute)}
+.fs h4{margin:0;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.fs p{margin:0;font-size:14px;color:var(--ink2)}
+.ok,.todo{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;align-self:flex-start;margin-top:auto}
+.ok{background:var(--go3);color:var(--goT)}
+.todo{background:var(--amberS);color:var(--amber)}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;align-items:start}
+@media(max-width:900px){.price{grid-template-columns:1fr;gap:28px}}
+.price h3{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+.price p{margin:0;color:var(--ink2);font-size:16px}
+.split{display:grid;gap:10px}
+.split .row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.split .row b{font-weight:600}
+.split .row.tot{border-bottom:2px solid var(--ink);font-weight:600}
+.split .row.us{color:var(--goT);font-weight:600}
+.split .row span.d{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;margin:16px 0 8px}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+/* plan */
+.be{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;background:var(--panel);border-radius:16px;padding:28px 32px}
+@media(max-width:900px){.be{grid-template-columns:1fr;gap:24px;padding:20px}}
+.waffle{display:grid;grid-template-rows:repeat(10,22px);grid-auto-flow:column;grid-auto-columns:22px;gap:7px;margin-top:16px}
+@media(max-width:520px){.waffle{grid-template-rows:repeat(10,15px);grid-auto-columns:15px;gap:5px}}
+.waffle i{border-radius:50%;background:#D5D9DF;transition:background .25s}
+.waffle i.p{background:var(--goT)}
+.waffle i.b{background:var(--go2)}
+.waffle i.b2{background:var(--amber)}
+.waffle i.y{box-shadow:inset 0 0 0 3px var(--goT)}
+.waffle i.b2.y{box-shadow:inset 0 0 0 3px #6B3E00}
+.wscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px}
+.bel .sum{font-size:22px;letter-spacing:-.02em;line-height:1.3;font-weight:600;margin:0 0 20px;max-width:30ch}
+.bel .sum span{color:var(--goT)}
+.bel .sum span.w{color:var(--amber)}
+.bel .row{display:grid;grid-template-columns:18px 64px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.bel .sw{width:16px;height:16px;border-radius:50%}
+.bel .v{font-size:26px;font-weight:600;letter-spacing:-.03em}
+.bel .t{font-size:15px;color:var(--ink2);line-height:1.35}
+.bel .t b{color:var(--ink);display:block;font-size:15.5px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative}
+.tl::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:2px;background:linear-gradient(90deg,var(--goT),var(--go2) 60%,var(--line))}
+.ts{position:relative;padding-top:36px;display:flex;flex-direction:column}
+.ts::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--goT)}
+.ts.now::before{background:var(--goT)}
+.ts .w{font-family:"Geist Mono";font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ts h4{margin:4px 0 14px;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.ts .box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ts ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ts li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14.5px;line-height:1.4}
+.ts li::before{content:"";width:10px;height:10px;border-radius:3px;border:2px solid var(--goT);margin-top:5px}
+.ts .st{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts .st div{background:var(--panel);border-radius:10px;padding:10px 12px}
+.ts .st b{display:block;font-size:24px;letter-spacing:-.03em;font-weight:600}
+.ts .st span{font-size:13px;color:var(--ink2)}
+.ts .note{font-size:13.5px;color:var(--mute);margin:0}
+.ts .gate{display:grid;grid-template-columns:12px 1fr;gap:10px;font-size:14px;line-height:1.4}
+.ts .gate i{width:12px;height:12px;border-radius:50%;margin-top:4px}
+.ts .gate b{display:block;font-size:15px}
+.ts .gate span{color:var(--ink2)}
+.ts .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;height:130px}
+.ts .gr div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:left}
+.ts .gr b{font-size:15px;margin-bottom:4px}
+.ts .gr i{display:block;background:var(--go);border-radius:6px 6px 2px 2px}
+.ts .gr span{font-size:12px;color:var(--mute);margin-top:4px}
+@media(max-width:1000px){.tl{grid-template-columns:1fr 1fr}.tl::before{display:none}}
+@media(max-width:600px){.tl{grid-template-columns:1fr}}
+.final{margin-top:72px;background:var(--ink);color:var(--bg);border-radius:18px;padding:44px}
+.final h3{margin:0;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.15;max-width:28ch}
+.final ol{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:f}
+@media(max-width:800px){.final ol{grid-template-columns:1fr}.final{padding:28px}}
+.final li{counter-increment:f;font-size:16px;opacity:.92}
+.final li::before{content:counter(f,decimal-leading-zero);display:block;font-family:"Geist Mono";font-size:13px;opacity:.6;margin-bottom:6px}
+
+/* sources */
+footer{border-top:1px solid var(--line);margin-top:80px;padding:40px 0 80px;font-size:14px;color:var(--ink2)}
+footer details{margin-top:12px}
+footer summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.srclist{columns:2;column-gap:32px;margin-top:14px;font-size:13.5px}
+@media(max-width:700px){.srclist{columns:1}}
+.srclist div{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
+.srclist .id{font-family:"Geist Mono";font-size:11.5px;color:var(--mute);margin-right:6px}
+#pop{position:fixed;z-index:50;max-width:340px;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.45;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#pop a{color:var(--go2)}
+#pop .t{font-weight:600;margin-bottom:4px}
+#tip{position:fixed;z-index:40;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;display:none;max-width:260px}
+.kbd{font-family:"Geist Mono";font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Chapters"><div class="wrap">
+ <div class="brand">COFEE Events <span>· Kerala</span></div>
+ <div class="steps" id="steps">
+  <a href="#market"><i>1</i>The market</a>
+  <a href="#players"><i>2</i>Who sells what</a>
+  <a href="#problem"><i>3</i>The problem</a>
+  <a href="#approach"><i>4</i>Our approach</a>
+  <a href="#solution"><i>5</i>The product</a>
+  <a href="#win"><i>6</i>How we win</a>
+  <a href="#plan"><i>7</i>Numbers &amp; plan</a>
+ </div>
+</div><div class="prog" id="prog"></div></nav>
+
+<header class="hero"><div class="wrap">
+ <div class="eyebrow">Market study · December 2026</div>
+ <h1>Event ticketing in Kerala: is there room for COFEE?</h1>
+ <p class="lead">Yes, if we start with the small organisers the big platforms overlook, prove it in Kochi, and grow from there.</p>
+ <div class="route">
+  <a href="#market"><span>Context</span><b>How big is the market, and who has it?</b></a>
+  <a href="#problem"><span>Problem</span><b>What small organisers struggle with</b></a>
+  <a href="#approach"><span>Approach</span><b>Where we start, and how we grow</b></a>
+  <a href="#win"><span>Solution</span><b>How we get past the big players, and a Kochi pilot</b></a>
+ </div>
+ <div class="glance">
+  <div><b class="num">₹65–70 cr</b><span>Kerala's live-event ticket spend a year</span></div>
+  <div><b class="num">₹19 cr</b><span>realistically open to a new player</span></div>
+  <div><b class="num">44</b><span>organisers needed for COFEE to break even</span></div>
+  <div><b class="num">₹14 L</b><span>for a 6-month Kochi pilot to prove it</span></div>
+ </div>
+</div></header>
+
+<main>
+<!-- 1 MARKET -->
+<section class="ch" id="market"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">01 · Context</div>
+  <h2>Kerala spends about ₹65–70 crore a year on live-event tickets. Half of it is in Kochi.</h2>
+  <p>Concerts, comedy, club nights, workshops, conferences, sport and festivals. Cinema is a separate market and not counted here.</p>
+ </div>
+ <div class="ctx">
+  <div class="mapbox">
+   <div class="legend" style="margin-bottom:12px"><div class="ramp">Less <div></div> More ticket spend</div></div>
+   <div id="map" role="img" aria-label="Map of Kerala districts shaded by estimated share of event ticket spend"></div>
+   <div class="mapinfo" id="mapinfo"></div>
+  </div>
+  <div>
+   <div class="stats">
+    <div class="stat"><div class="v num">₹65–70<small> cr</small></div><div class="l">spent on live-event tickets in Kerala each year</div><div class="m"><span class="tag est">Estimate</span><button class="src" data-ids="OBS-snapshot,DEM-17,MOD-21">source</button></div></div>
+    <div class="stat"><div class="v num">50<small>%</small></div><div class="l">of that spend happens in Ernakulam (Kochi)</div><div class="m"><span class="tag est">Estimate</span><button class="src" data-ids="OBS-snapshot">source</button></div></div>
+    <div class="stat"><div class="v num">2 in 3</div><div class="l">paid events listed on BookMyShow and District were in Kochi when we counted</div><div class="m"><span class="tag">Counted 11 Dec 2026</span><button class="src" data-ids="OBS-snapshot">source</button></div></div>
+    <div class="stat"><div class="v num">₹29<small> cr</small></div><div class="l">of the total comes from small and mid-sized events</div><div class="m"><span class="tag est">Estimate</span><button class="src" data-ids="MOD-21">source</button></div></div>
+   </div>
+   <div class="cine"><span class="tag">Not counted</span><span><b>Cinema</b> is the biggest ticket category, but it runs on deals between BookMyShow, District and cinema chains. It is a different business, so we leave it out. <button class="src" data-ids="CMP-43">source</button></span></div>
+   <div class="how"><div class="how-t">How we got to ₹65–70 crore</div>
+    <p style="font-size:15px;color:var(--ink2);margin:10px 0 0">No one publishes this number, so we estimated it three different ways. They land close together.</p>
+    <div class="tri" id="tri"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 2 PLAYERS -->
+<section class="ch" id="players"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">02 · Context</div>
+  <h2>The big events are already signed up. The small ones are up for grabs.</h2>
+  <p>Each box is one kind of event, sized by ticket spend per year. Tap a box to see examples and who sells its tickets today.</p>
+ </div>
+ <div class="tmleg"><span><i class="s"></i>Start here</span><span><i class="n"></i>Next, once we have traction</span><span><i class="b"></i>Big events, sold by marketplaces</span><span><i class="l"></i>Signed to one platform</span></div>
+ <div class="tmwrap">
+  <div id="tree" role="list" aria-label="Treemap of Kerala event ticket spend by event type"></div>
+  <aside class="tmside" id="tmside" aria-live="polite"></aside>
+ </div>
+ <div class="sumbar" id="sumbar" aria-hidden="true"></div>
+ <div class="sumrow" id="sumrow"></div>
+
+ <div class="h3">Who already holds the big events</div>
+ <p>All of this is public. These deals are why we don't start with big concerts or sport.</p>
+ <div class="players" id="playersList"></div>
+</div></section>
+
+<!-- 3 PROBLEM -->
+<section class="ch" id="problem"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">03 · Problem</div>
+  <h2>Small organisers choose between an expensive marketplace and a bare UPI link.</h2>
+  <p>On a ₹1,000 ticket, this is what the organiser gives up, and what they get in return.</p>
+ </div>
+ <div class="ticket" id="ticket"></div>
+ <div class="upi" id="upi">
+  <div class="h3">Is UPI really free? Not always, for us.</div>
+  <p>For the buyer, yes. For COFEE, it depends on two things: a new government charge, and what our payment partners charge us.</p>
+  <div class="upigrid">
+   <div class="ufacts" id="ufacts"></div>
+   <div class="card">
+    <div style="font-weight:600;font-size:16px">What COFEE keeps on a ₹1,000 ticket</div>
+    <div class="cap" style="margin-top:2px">2% organiser fee + 3% booking fee. Grey text: 2% fee only.</div>
+    <div class="scn" id="scn"></div>
+   </div>
+  </div>
+  <div class="h3" style="font-size:18px;margin-top:40px">Taxes around a ticket</div>
+  <p>None of these come out of COFEE's margin, but organisers will ask about them.</p>
+  <div class="tax" id="tax"></div>
+ </div>
+ <div class="pains" id="pains"></div>
+ <p class="honest"><span class="tag">Still to confirm</span>These pains come from news, platform policies and organisers elsewhere in India. We have not yet interviewed Kerala organisers. That is the first job of the pilot.</p>
+</div></section>
+
+<!-- 4 APPROACH -->
+<section class="ch" id="approach"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">04 · Approach</div>
+  <h2>Start where the big platforms aren't looking. Grow as word spreads.</h2>
+  <p>Three steps. Each one starts only when the previous one is working.</p>
+ </div>
+ <div class="stair" id="stair"></div>
+ <div class="h3">Why an organiser would switch to COFEE</div>
+ <p>A lower fee alone has never been enough. These five things together are the pitch.</p>
+ <div class="why" id="why"></div>
+ <div class="idea"><div class="ic">!</div><div><b>A head start in Kochi</b><p>COFEE already works with dance, music and sports academies in Kochi (24 of the 47 customer logos on its website that name a city). Many of them run paid recitals and shows. They could be the first organisers to try COFEE Events. This is an idea to test, and it is not counted in any number here. <button class="src" data-ids="COF-18">source</button></p></div></div>
+</div></section>
+
+<!-- 5 SOLUTION -->
+<section class="ch" id="solution"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">05 · Solution</div>
+  <h2>COFEE Events already does most of the job. One piece needs building.</h2>
+  <p>What an organiser does with COFEE, step by step, and what is ready today.</p>
+ </div>
+ <div class="flow" id="flow"></div>
+ <div class="price">
+  <div>
+   <h3>The price: 2% for organisers, plus a small booking fee for buyers</h3>
+   <p>At 2% alone, COFEE earns too little per ticket to cover a team. Adding a 3% booking fee that the buyer sees at checkout is what makes the numbers work. Marketplaces charge buyers a fee too.</p>
+   <div class="seg" role="tablist" aria-label="Price option"><button class="on" data-bf="3">2% + 3% booking fee</button><button data-bf="0">2% only</button></div>
+   <p class="cap" id="splitcap"></p>
+  </div>
+  <div class="split" id="split"></div>
+ </div>
+</div></section>
+
+<!-- 6 HOW WE WIN -->
+<section class="ch" id="win"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">06 · How we win</div>
+  <h2>Nine hurdles, and how we clear each one.</h2>
+  <p>What stands in our way is on the left, our answer on the right. Open any row for the evidence, the steps and how we'll know it's working.</p>
+ </div>
+ <div class="hl-head"><span>#</span><span>What stands in our way</span><span></span><span class="w">How we get around it</span><button id="hlall" type="button">Open all</button></div>
+ <ol class="hl" id="hl"></ol>
+ <p class="wkey"><span class="pt">Pilot tests this</span> marks the three hurdles that decide the outcome.</p>
+</div></section>
+
+<!-- 7 PLAN -->
+<section class="ch" id="plan"><div class="wrap">
+ <div class="chead">
+  <div class="eyebrow">07 · Numbers &amp; plan</div>
+  <h2>With the booking fee, COFEE needs about 44 organisers to break even. Kerala has about 150 within reach.</h2>
+  <p>"Within reach" means small and mid-sized organisers who sell online and could switch. Break-even covers a small team and running costs.</p>
+ </div>
+ <div class="be">
+  <div>
+   <div class="seg" id="beseg" role="tablist" aria-label="Price option" style="margin:0"><button class="on" data-v="44" type="button">2% + 3% booking fee</button><button data-v="137" type="button">2% only</button></div>
+   <div class="waffle" id="waffle" role="img" aria-label="150 dots, one per organiser within reach"></div>
+   <div class="wscale"><span>Each dot is one organiser</span><span>150 within reach</span></div>
+  </div>
+  <div class="bel" id="bel" aria-live="polite"></div>
+ </div>
+ <p class="cap">Break-even covers a small team and running costs. It assumes an average ticket of ₹957 and about 1,220 tickets per organiser a year. <span class="tag est">Estimate</span> <button class="src" data-ids="MOD-21,MOD-22">source</button></p>
+
+ <div class="h3">The plan, step by step</div>
+ <p>Each step starts only when the one before it is working.</p>
+ <div class="tl" id="tl"></div>
+
+ <div class="final">
+  <h3>The recommendation: go after Kochi's small organisers with a clear price, prove it in six months, then grow.</h3>
+  <ol>
+   <li>Price at 2% for organisers plus a 3% booking fee for buyers.</li>
+   <li>Build automatic refunds and get written rates from the payment partners before the first paid event.</li>
+   <li>Run the Kochi pilot with the month-6 checkpoints above, then add Thiruvananthapuram and Kozhikode.</li>
+  </ol>
+  <div style="margin-top:28px;font-family:'Geist Mono';font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.6">The nine moves behind it</div>
+  <div class="fmoves" id="fmoves"></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <b style="color:var(--ink)">About the numbers</b>
+ <p style="margin:6px 0 0;max-width:80ch">Numbers marked <span class="tag est">Estimate</span> come from our market model, built from event listings, venue sizes and ticket prices. Everything else comes from a public source you can open. We never used COFEE's own customer numbers to size the market.</p>
+ <details><summary>All sources used on this page</summary><div class="srclist" id="srclist"></div></details>
+ <details><summary>Design references</summary><p style="margin:10px 0 0;max-width:80ch">Layout patterns were taken from real products on Mobbin: the labelled treemap from Searchable and Monarch's allocation view, the map beside a ranked list from Cloudflare and Profound analytics, the big-number stat rows from Spade and Amplemarket, and the “How we win” section from Ploy’s and Zaro’s before-and-after layouts and Heron AI’s numbered selector with a detail panel. The Kerala map uses 2011 Census district boundaries from the DataMeet community maps project.</p></details>
+</div></footer>
+<div id="pop" role="dialog"></div>
+<div id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>

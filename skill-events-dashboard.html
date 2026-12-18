@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Events Market Research</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --sidebar-bg: #111318;
+    --sidebar-text: #9ca0ab;
+    --sidebar-text-active: #fff;
+    --sidebar-hover: #1a1d25;
+    --sidebar-active-bg: #1e2129;
+    --sidebar-border: #25282f;
+    --sidebar-width: 240px;
+    --main-bg: #f7f8fa;
+    --card-bg: #fff;
+    --card-border: #e5e7eb;
+    --text-primary: #111318;
+    --text-secondary: #6b7280;
+    --text-tertiary: #9ca3af;
+    --accent: #3b82f6;
+    --accent-light: #eff6ff;
+    --green: #10b981;
+    --green-bg: #ecfdf5;
+    --green-text: #065f46;
+    --orange: #f59e0b;
+    --orange-bg: #fffbeb;
+    --orange-text: #92400e;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --red-text: #991b1b;
+    --purple: #8b5cf6;
+    --purple-bg: #f5f3ff;
+    --purple-text: #5b21b6;
+    --blue-bg: #eff6ff;
+    --blue-text: #1e40af;
+    --divider: #e5e7eb;
+    --radius: 8px;
+    --radius-sm: 4px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--main-bg);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── Sidebar ──────────────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 20px 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--sidebar-border);
+  }
+
+  .sidebar-logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .sidebar-logo-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sidebar-text-active);
+    letter-spacing: -0.01em;
+  }
+
+  .sidebar-logo-sub {
+    font-size: 11px;
+    color: var(--sidebar-text);
+    margin-top: -2px;
+  }
+
+  .sidebar-section {
+    padding: 16px 12px 4px;
+  }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555a65;
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--sidebar-text);
+    position: relative;
+  }
+
+  .sidebar-item:hover {
+    background: var(--sidebar-hover);
+    color: #c8ccd3;
+  }
+
+  .sidebar-item.active {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-text-active);
+  }
+
+  .sidebar-item .icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+  }
+
+  .sidebar-item.active .icon { opacity: 1; }
+
+  .sidebar-item .badge {
+    margin-left: auto;
+    background: rgba(59,130,246,0.15);
+    color: #6ea1f7;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 10px;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid var(--sidebar-border);
+  }
+
+  .sidebar-bottom-label {
+    font-size: 11px;
+    color: #555a65;
+  }
+
+  /* ─── Main content ─────────────────────────────────────── */
+  .main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--card-border);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .topbar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .topbar-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .topbar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .content-area {
+    padding: 28px 32px 48px;
+    max-width: 1200px;
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .page-desc {
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    max-width: 720px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* ─── Tabs (sub-navigation in content) ─────────────────── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 24px;
+  }
+
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .tab:hover { color: var(--text-primary); }
+  .tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+
+  .tab .tab-count {
+    margin-left: 6px;
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .tab.active .tab-count {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  /* ─── Stat cards ───────────────────────────────────────── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-label .data-tag {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stat-label .tag-v { background: var(--green-bg); color: var(--green-text); }
+  .stat-label .tag-e { background: var(--blue-bg); color: var(--blue-text); }
+  .stat-label .tag-a { background: var(--orange-bg); color: var(--orange-text); }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+  }
+
+  /* ─── Tables ───────────────────────────────────────────── */
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+
+  .table-header-bar {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .table-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .table-summary {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 12px;
+    background: #fafbfc;
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+  }
+
+  thead th.right { text-align: right; }
+
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover { background: #fafbfc; }
+
+  td.right { text-align: right; }
+
+  td .finding-id {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+
+  td .finding-title {
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  td .finding-meta {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  td .finding-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* ─── Pills/badges ─────────────────────────────────────── */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .pill-green { background: var(--green-bg); color: var(--green-text); }
+  .pill-orange { background: var(--orange-bg); color: var(--orange-text); }
+  .pill-red { background: var(--red-bg); color: var(--red-text); }
+  .pill-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .pill-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .pill-gray { background: #f3f4f6; color: #6b7280; }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .pill-green .pill-dot { background: var(--green); }
+  .pill-orange .pill-dot { background: var(--orange); }
+  .pill-red .pill-dot { background: var(--red); }
+  .pill-blue .pill-dot { background: var(--accent); }
+  .pill-purple .pill-dot { background: var(--purple); }
+
+  /* ─── Confidence bars ──────────────────────────────────── */
+  .confidence-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .confidence-bar-track {
+    width: 56px;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .confidence-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+
+  .confidence-bar-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 32px;
+  }
+
+  /* ─── Score circles ────────────────────────────────────── */
+  .score-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .score-high { background: var(--green-bg); color: var(--green-text); border: 2px solid var(--green); }
+  .score-mid { background: var(--orange-bg); color: var(--orange-text); border: 2px solid var(--orange); }
+  .score-low { background: #f3f4f6; color: var(--text-secondary); border: 2px solid #d1d5db; }
+
+  /* ─── Callout ──────────────────────────────────────────── */
+  .callout {
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    border-left: 3px solid;
+  }
+
+  .callout-info {
+    background: var(--blue-bg);
+    border-left-color: var(--accent);
+    color: var(--blue-text);
+  }
+
+  .callout-warning {
+    background: var(--orange-bg);
+    border-left-color: var(--orange);
+    color: var(--orange-text);
+  }
+
+  .callout-success {
+    background: var(--green-bg);
+    border-left-color: var(--green);
+    color: var(--green-text);
+  }
+
+  .callout-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* ─── Charts container ─────────────────────────────────── */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chart-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .chart-card-sub {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+
+  .chart-canvas-wrap {
+    position: relative;
+    height: 220px;
+  }
+
+  .chart-canvas-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* ─── Section divider ──────────────────────────────────── */
+  .section-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: 28px 0;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  /* ─── Three-card grid ──────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .info-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .info-card-title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .info-card-body {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ─── Filter bar ───────────────────────────────────────── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ─── Hide all pages by default ────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── Expandable rows ──────────────────────────────────── */
+  .expand-row { cursor: pointer; }
+  .expand-row:hover { background: #f5f6fa !important; }
+  .expand-icon {
+    display: inline-block;
+    width: 18px;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    transition: transform 0.2s;
+  }
+  .expand-icon.open { transform: rotate(90deg); }
+  .expand-detail { display: none; }
+  .expand-detail.open { display: table-row; }
+  .expand-detail td {
+    background: #fafbfc;
+    padding: 14px 18px 14px 46px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ─── Responsive ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .charts-grid, .card-grid { grid-template-columns: 1fr; }
+    .content-area { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">SE</div>
+    <div>
+      <div class="sidebar-logo-text">Skill Events</div>
+      <div class="sidebar-logo-sub">Market Research</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Market</div>
+    <div class="sidebar-item active" data-page="overview">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+      </span>
+      Overview
+      <span class="badge">5</span>
+    </div>
+    <div class="sidebar-item" data-page="cities">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 8h13M8 1.5c-2 2.5-2 5-2 6.5s0 4 2 6.5M8 1.5c2 2.5 2 5 2 6.5s0 4-2 6.5" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      City Breakdown
+      <span class="badge">5</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Analysis</div>
+    <div class="sidebar-item" data-page="categories">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12V4l4 3v5H2zm5 0V7l4-3v8H7zm5 0V4l2-1v9h-2z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+      </span>
+      Categories
+      <span class="badge">5</span>
+    </div>
+    <div class="sidebar-item" data-page="organisers">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14c0-3 2.5-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </span>
+      Organisers
+      <span class="badge">33</span>
+    </div>
+    <div class="sidebar-item" data-page="platforms">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 6h12" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      Platforms
+      <span class="badge">10</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Economics</div>
+    <div class="sidebar-item" data-page="pricing">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M5 4.5h4.5a2 2 0 010 4H5m0 0h5a2 2 0 010 4H5" stroke="currentColor" stroke-width="1.5"/></svg>
+      </span>
+      Pricing &amp; Transactions
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Strategy</div>
+    <div class="sidebar-item" data-page="gaps">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5M8 10.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      Market Gaps
+      <span class="badge">7</span>
+    </div>
+    <div class="sidebar-item" data-page="priorities">
+      <span class="icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Priorities
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-bottom-label">CoFee Events Feasibility Study</div>
+    <div class="sidebar-bottom-label" style="margin-top:4px;opacity:0.5">Dec 2026 &middot; 5 metros</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<div class="main">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-dot"></div>
+      <span class="topbar-label">Research complete &middot; 7 data sources</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="topbar-pill">Research Mode</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Overview ═══ -->
+  <div class="content-area page active" id="page-overview">
+    <h1 class="page-title">Market Overview</h1>
+    <p class="page-desc">Monetised skill-based events across five Indian metros. Each number traces back to a source, estimate methodology, or stated assumption.</p>
+
+    <div class="callout callout-info">
+      <div class="callout-title">Data quality labels</div>
+      <strong style="display:inline-flex;align-items:center;gap:4px"><span class="data-tag tag-v" style="font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;background:#ecfdf5;color:#065f46">V</span> Verified</strong> &mdash; observed on a live page or named source. &nbsp;
+      <strong style="display:inline-flex;align-items:center;gap:4px"><span class="data-tag tag-e" style="font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;background:#eff6ff;color:#1e40af">E</span> Estimate</strong> &mdash; derived with method shown. &nbsp;
+      <strong style="display:inline-flex;align-items:center;gap:4px"><span class="data-tag tag-a" style="font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;background:#fffbeb;color:#92400e">A</span> Assumption</strong> &mdash; judgement value, no benchmark.
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">5-City Workshop GMV (annual) <span class="data-tag tag-e">E</span></div>
+        <div class="stat-value">~&#8377;1,235 Cr</div>
+        <div class="stat-sub">Sum of city-level estimates</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">5-City TAM, base case <span class="data-tag tag-e">E</span></div>
+        <div class="stat-value">&#8377;1,150 Cr</div>
+        <div class="stat-sub">Skill-based events only (excl. social/dating framing)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Platform-listed workshop events <span class="data-tag tag-v">V</span></div>
+        <div class="stat-value">2,094/wk</div>
+        <div class="stat-sub">Observed 15 Dec 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Estimated active organisers <span class="data-tag tag-e">E</span></div>
+        <div class="stat-value">1,000-2,500+</div>
+        <div class="stat-sub">Platform-visible + off-platform</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">Weekly Workshop Events by City</div>
+        <div class="chart-card-sub"><span class="data-tag tag-v" style="font-size:9px;padding:1px 4px;border-radius:3px;font-weight:600;background:#ecfdf5;color:#065f46">V</span> Observed Dec 2026</div>
+        <div class="chart-canvas-wrap"><canvas id="chart-events"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Estimated Annual GMV by City</div>
+        <div class="chart-card-sub"><span class="data-tag tag-e" style="font-size:9px;padding:1px 4px;border-radius:3px;font-weight:600;background:#eff6ff;color:#1e40af">E</span> Estimate, includes off-platform multiplier</div>
+        <div class="chart-canvas-wrap"><canvas id="chart-gmv"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">Category Distribution (Base TAM)</div>
+        <div class="chart-card-sub"><span class="data-tag tag-e" style="font-size:9px;padding:1px 4px;border-radius:3px;font-weight:600;background:#eff6ff;color:#1e40af">E</span> &#8377;1,150 Cr total across 5 categories</div>
+        <div class="chart-canvas-wrap"><canvas id="chart-categories"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Platform Fee Comparison (Where Published)</div>
+        <div class="chart-card-sub"><span class="data-tag tag-v" style="font-size:9px;padding:1px 4px;border-radius:3px;font-weight:600;background:#ecfdf5;color:#065f46">V</span> From platform pricing pages, +GST</div>
+        <div class="chart-canvas-wrap"><canvas id="chart-fees"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="section-title">Honest Limitations</div>
+    <div class="callout callout-warning">
+      <div class="callout-title">What this study cannot tell you</div>
+      <div style="margin-top:6px">
+        <strong>1.</strong> No public source gives city-wise workshop GMV. Every TAM number is an estimate. &#8377;1,150 Cr is a range, not a measured figure.<br><br>
+        <strong>2.</strong> The off-platform multiplier (2-3x) is the single biggest assumption. It could be 1.5x (TAM ~ &#8377;700 Cr) or 5x (TAM ~ &#8377;1,800 Cr). This alone swings the market by &#8377;500+ Cr.<br><br>
+        <strong>3.</strong> December is seasonally high. Weekly counts may overstate annual averages by 25-40%.<br><br>
+        <strong>4.</strong> Named organisers (33 total) are the platform-visible layer only. Instagram/WhatsApp-only market was not systematically surveyed.<br><br>
+        <strong>5.</strong> Platform fees for BMS and District are not published. Comparative analysis limited to 3 of 11 platforms.<br><br>
+        <strong>6.</strong> Category boundaries are blurry. Double-counting is possible.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Cities ═══ -->
+  <div class="content-area page" id="page-cities">
+    <h1 class="page-title">City-wise Breakdown</h1>
+    <p class="page-desc">Five metros compared on workshop volume, pricing, maturity, and organiser density. Click a city row to see named organisers and details.</p>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Cross-City Comparison</div>
+        <div class="table-summary">5 cities &middot; &#8377;1,235 Cr total GMV</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"></th>
+            <th>City</th>
+            <th>Market Character</th>
+            <th class="right">Events/wk</th>
+            <th class="right">Workshop %</th>
+            <th>Confidence</th>
+            <th>Maturity</th>
+            <th class="right">GMV (Cr/yr)</th>
+          </tr>
+        </thead>
+        <tbody id="city-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Categories ═══ -->
+  <div class="content-area page" id="page-categories">
+    <h1 class="page-title">Category Segmentation</h1>
+    <p class="page-desc">Five categories of monetised skill-based events. TAM estimates are for the 5-metro scope. Click a row to expand.</p>
+
+    <div class="callout callout-warning">
+      <div class="callout-title">Confidence varies widely</div>
+      Arts &amp; Crafts has the highest confidence (observable on platforms). Professional, Tech and Niche are largely invisible on platforms and sized from top-down estimates with wide error bars.
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Categories</div>
+        <div class="table-summary">5 categories &middot; &#8377;1,150 Cr base TAM</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"></th>
+            <th>Category</th>
+            <th>Examples</th>
+            <th class="right">TAM (Base)</th>
+            <th class="right">Median Ticket</th>
+            <th>Platform Penetration</th>
+            <th>Confidence</th>
+            <th class="right">Score</th>
+          </tr>
+        </thead>
+        <tbody id="category-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Organisers ═══ -->
+  <div class="content-area page" id="page-organisers">
+    <h1 class="page-title">Organiser Landscape</h1>
+    <p class="page-desc">33 named organisers identified across 5 cities. This is the platform-visible layer; the independent/Instagram market is estimated at 2-3x larger.</p>
+
+    <div class="filter-bar" id="org-filters"></div>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Named Organisers</div>
+        <div class="table-summary" id="org-count-label">33 organisers</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Organiser</th>
+            <th>City</th>
+            <th>Category</th>
+            <th class="right">Price Range</th>
+            <th>Platform</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="org-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="section-title">How Organisers Sell Today</div>
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-title">Platform-Listed (~30-40%)</div>
+          <span class="pill pill-blue"><span class="pill-dot"></span>Visible</span>
+        </div>
+        <div class="info-card-body">Listed on District, BMS, or Alive. Primarily cafe-hosted workshops and dedicated studios. Discovery comes from the platform. Payment through platform checkout.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-title">Own Website + Payment Link (~20-30%)</div>
+          <span class="pill pill-orange"><span class="pill-dot"></span>Partial</span>
+        </div>
+        <div class="info-card-body">Own website with Razorpay/Cashfree links. WhatsApp for communication. Instagram for discovery. Examples: Canella Studio, NrithyaHolics, Claysutra.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-title">Instagram / WhatsApp / UPI (~40-50%)</div>
+          <span class="pill pill-gray"><span class="pill-dot" style="background:#9ca3af"></span>Invisible</span>
+        </div>
+        <div class="info-card-body">Instagram Stories/Reels for marketing. Google Forms or DMs for registration. UPI for payment. WhatsApp groups for attendance. The invisible majority.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Platforms ═══ -->
+  <div class="content-area page" id="page-platforms">
+    <h1 class="page-title">Platform Landscape</h1>
+    <p class="page-desc">10 platforms serving or adjacent to the skill-based events market. Fee data from platform pages accessed Nov-Dec 2026.</p>
+
+    <div class="callout callout-warning">
+      <div class="callout-title">Only 3 of 11 Indian event platforms publish organiser rates</div>
+      KonfHub (2.5-3.75% + GST), AllEvents ($1 flat per ticket), and Eventbrite (3.7% + $1.79 + 2.9%) are the only ones with published pricing. BMS, District, Insider, IndiaEve, and others set fees by individual agreement. Source: Gigavent/Zenodo dataset, 18 Nov 2026.
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Platform Comparison</div>
+        <div class="table-summary">10 platforms</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"></th>
+            <th>Platform</th>
+            <th>Published Fee</th>
+            <th>Cities</th>
+            <th>Workshop Strength</th>
+            <th>Gap for Workshop Organisers</th>
+          </tr>
+        </thead>
+        <tbody id="platform-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Pricing ═══ -->
+  <div class="content-area page" id="page-pricing">
+    <h1 class="page-title">Pricing &amp; Transactions</h1>
+    <p class="page-desc">Ticket prices, batch sizes, and transaction volume estimates across cities and categories.</p>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">Median Ticket Prices by City</div>
+        <div class="chart-card-sub"><span class="data-tag tag-v" style="font-size:9px;padding:1px 4px;border-radius:3px;font-weight:600;background:#ecfdf5;color:#065f46">V</span> From platform listings</div>
+        <div class="chart-canvas-wrap"><canvas id="chart-tickets"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Category TAM: Low / Base / High</div>
+        <div class="chart-card-sub"><span class="data-tag tag-e" style="font-size:9px;padding:1px 4px;border-radius:3px;font-weight:600;background:#eff6ff;color:#1e40af">E</span> Range reflects uncertainty</div>
+        <div class="chart-canvas-wrap"><canvas id="chart-tam-range"></canvas></div>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-title">Methodology</div>
+      GMV estimated from: observed weekly events &times; de-duplication factor (50%) &times; off-platform multiplier (2.5x) &times; seasonality factor (0.75x) &times; avg attendance (10-12) &times; avg ticket price. These are order-of-magnitude estimates, not measured figures.
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Transaction Volume Estimates</div>
+        <div class="table-summary">All figures are estimates (E)</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>City</th>
+            <th class="right">Platform sessions/wk</th>
+            <th class="right">Total sessions/wk</th>
+            <th class="right">Annual sessions</th>
+            <th class="right">Annual GMV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bengaluru</td><td class="right">320</td><td class="right">800</td><td class="right">31,200</td><td class="right" style="font-weight:600">&#8377;320 Cr</td></tr>
+          <tr><td>Mumbai</td><td class="right">295</td><td class="right">740</td><td class="right">28,860</td><td class="right" style="font-weight:600">&#8377;440 Cr</td></tr>
+          <tr><td>Hyderabad</td><td class="right">250</td><td class="right">625</td><td class="right">24,375</td><td class="right" style="font-weight:600">&#8377;255 Cr</td></tr>
+          <tr><td>Delhi NCR</td><td class="right">135</td><td class="right">405</td><td class="right">15,795</td><td class="right" style="font-weight:600">&#8377;190 Cr</td></tr>
+          <tr><td>Kochi</td><td class="right">44</td><td class="right">110</td><td class="right">4,290</td><td class="right" style="font-weight:600">&#8377;30 Cr</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Ticket Price Ranges by Category</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="right">Ticket Range</th>
+            <th class="right">Median</th>
+            <th class="right">Batch Size</th>
+            <th>Frequency</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody id="pricing-cat-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Gaps ═══ -->
+  <div class="content-area page" id="page-gaps">
+    <h1 class="page-title">Market Gaps</h1>
+    <p class="page-desc">Identified gaps in how skill-based workshops are currently marketed, managed, and monetised.</p>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Findings</div>
+        <div class="table-summary">7 gaps identified</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px"></th>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="gaps-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="section-title">The Central Question</div>
+    <div class="callout callout-info">
+      <div class="callout-title">Is there a sufficiently large and underserved market?</div>
+      The evidence says: <strong>yes</strong>, the market exists (~&#8377;1,150 Cr across 5 metros), and <strong>yes</strong>, it is underserved &mdash; 40-50% of transactions happen through Instagram/WhatsApp/UPI with no dedicated tooling. But the opportunity is not in building another discovery marketplace (District owns that). It is in building the <strong>organiser-side operating system</strong>: recurring booking, payment collection, attendee management, and communication &mdash; the tools that turn a WhatsApp-and-UPI operation into a repeatable business.
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: Priorities ═══ -->
+  <div class="content-area page" id="page-priorities">
+    <h1 class="page-title">Opportunity Prioritisation</h1>
+    <p class="page-desc">Each category-city combination scored on Demand (40%), inverse Competition (30%), and Acquisition Ease (30%).</p>
+
+    <div class="table-wrapper">
+      <div class="table-header-bar">
+        <div class="table-title">Opportunity Matrix</div>
+        <div class="table-summary">15 combinations &middot; sorted by score</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">Rank</th>
+            <th>Category</th>
+            <th>City</th>
+            <th class="right">Demand</th>
+            <th class="right">Competition</th>
+            <th class="right">Acq. Ease</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="priority-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="section-title">Recommended Focus Areas</div>
+    <div class="card-grid">
+      <div class="info-card" style="border-top:3px solid var(--green)">
+        <div class="info-card-header">
+          <div class="info-card-title">Priority 1</div>
+          <span class="pill pill-green"><span class="pill-dot"></span>Highest</span>
+        </div>
+        <div style="font-weight:600;margin-bottom:6px">Arts &amp; Crafts in Bengaluru + Hyderabad</div>
+        <div class="info-card-body">Highest demand, moderate competition, growing fast. Bengaluru has the most mature workshop culture. Hyderabad has the highest workshop-to-event ratio (65%) and lower competition.</div>
+      </div>
+      <div class="info-card" style="border-top:3px solid var(--accent)">
+        <div class="info-card-header">
+          <div class="info-card-title">Priority 2</div>
+          <span class="pill pill-blue"><span class="pill-dot"></span>High</span>
+        </div>
+        <div style="font-weight:600;margin-bottom:6px">Lifestyle &amp; Wellness across metros</div>
+        <div class="info-card-body">Largest underserved segment. Yoga, dance, fitness instructors are overwhelmingly off-platform (Instagram + UPI). Recurring billing need is acute.</div>
+      </div>
+      <div class="info-card" style="border-top:3px solid var(--orange)">
+        <div class="info-card-header">
+          <div class="info-card-title">Priority 3</div>
+          <span class="pill pill-orange"><span class="pill-dot"></span>Testing</span>
+        </div>
+        <div style="font-weight:600;margin-bottom:6px">Kochi as testing ground</div>
+        <div class="info-card-body">Small market (&#8377;30 Cr) but lowest competition, highest acquisition ease. 4 organisers hold 95% of platform listings. Townscript shutdown creates near-term opening.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="section-title">What Would Need to Be True</div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Assumption</th>
+            <th>If True</th>
+            <th>If False</th>
+            <th>How to Test</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500">Off-platform market is 2-3x visible</td>
+            <td>TAM is &#8377;1,150+ Cr; large underserved base</td>
+            <td>TAM drops to ~&#8377;500 Cr; market is smaller</td>
+            <td>Survey 50 workshop organisers across 3 cities on booking channel mix</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Organisers will pay 2-5% for tools</td>
+            <td>Viable SaaS/commission model</td>
+            <td>Need to monetise through payments only (PG margin)</td>
+            <td>Pilot with 10 organisers; track willingness to pay vs free alternatives</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Workshops are growing structurally</td>
+            <td>Multi-year opportunity</td>
+            <td>Pandemic/novelty spike that fades</td>
+            <td>Track quarter-over-quarter listing counts on District/BMS</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Recurring classes need different tools</td>
+            <td>Product differentiation vs BMS/District</td>
+            <td>One-off ticketing suffices; no defensible niche</td>
+            <td>Interview yoga/dance instructors on pain points</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Discovery is not the bottleneck; operations are</td>
+            <td>Build tools, not a marketplace</td>
+            <td>Organisers need buyers more than tools; marketplace wins</td>
+            <td>Ask organisers: what is harder &mdash; finding students or managing the business?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+const CITIES = [
+  { id:"bengaluru", name:"Bengaluru", events:644, total:2655, share:0.24, median:799, gmv:320, maturity:"Most mature", signature:"Non-traditional, indie studios + cafes", topVenues:"Bistro Claytopia, Hobby Ghar, Third Wave Coffee, Posh Creative Studio", strengths:"Tech ecosystem drives software/AI workshops; highest creator density (8%); strong cafe-as-venue culture", organisers:"150-250", dominant:"District + BMS + Alive", organisersData:[
+    {name:"Bistro Claytopia",cat:"Arts/Crafts",price:"599-2000",platform:"Own website",note:"Pottery cafe in Koramangala; 200 bookings/day cap"},
+    {name:"Maati Sona",cat:"Arts/Crafts",price:"1900+",platform:"MyTribe",note:"Pottery glazing, HSR Layout"},
+    {name:"Paint Cafe Studio",cat:"Arts/Crafts",price:"1800+",platform:"MyTribe",note:"Pottery/painting/mixed media, Whitefield"},
+    {name:"Canella Studio",cat:"Lifestyle",price:"3000-5000",platform:"Own website + WhatsApp",note:"Chef Natasha Celmi cooking classes, Indiranagar; 12 seats"},
+    {name:"Hobby Ghar",cat:"Arts/Crafts",price:"299-1299",platform:"District + BMS",note:"Multi-craft studio, 2 locations"},
+    {name:"Primate Advisory",cat:"Professional",price:"1499-7999",platform:"WhatsApp booking",note:"Design thinking workshops, Indiranagar"},
+    {name:"Inst. of Product Leadership",cat:"Professional",price:"1499",platform:"Own website",note:"AI-ready career workshops, Whitefield"},
+    {name:"Sarath Raj",cat:"Professional",price:"1799",platform:"BMS",note:"Personal branding for influencers"},
+  ]},
+  { id:"mumbai", name:"Mumbai", events:590, total:2340, share:0.25, median:899, gmv:440, maturity:"Mature", signature:"Date-night culture, premium pricing, restaurant-hosted", topVenues:"The Corrner Room (145 listings), Hitchki, Butterfly High, Studio Meeraya", strengths:"Highest willingness-to-pay; date-night and social format dominates; large Lil Flea model", organisers:"200-350", dominant:"District + BMS + Paytm Insider", organisersData:[
+    {name:"The Mixsy Club",cat:"Arts/Crafts",price:"999-1499",platform:"Own website",note:"Pottery, resin at Rude Lounge Powai; +500 venue cover"},
+    {name:"Social Sailor Entertainment",cat:"Arts/Crafts",price:"1499-1699",platform:"District",note:"Resin art dates at Butterfly High; 3366 events"},
+    {name:"Studio Meeraya",cat:"Arts/Crafts",price:"1200-1800",platform:"District",note:"Pottery wheel + handbuilding + ceramic painting"},
+    {name:"Furxotic Studio",cat:"Arts/Crafts",price:"1000-2000",platform:"Own website",note:"Candle, soap, crochet, Borivali"},
+    {name:"Small World Events",cat:"Arts/Crafts",price:"899-1499",platform:"Own website",note:"Painting, kintsugi across venues"},
+    {name:"Alive App (Mumbai)",cat:"Professional",price:"3999",platform:"iamalive.app",note:"Creator masterclass with 310K+ creator"},
+  ]},
+  { id:"delhi", name:"Delhi NCR", events:266, total:1125, share:0.24, median:699, gmv:190, maturity:"Underpenetrated", signature:"CP cluster (SOL Garden, Kenangan), heritage workshops", topVenues:"SOL Garden Cafe, Kenangan Coffee, ChalkBoard HKV, Blue Tokai CP", strengths:"CP is a workshop hub; heritage/cultural workshops unique; RAYY launched with 2500+ activities", organisers:"100-200", dominant:"District + RAYY (new)", organisersData:[
+    {name:"SOL Garden Cafe",cat:"Arts/Crafts",price:"499",platform:"District",note:"Pottery workshops Sat/Sun/Tue in CP"},
+    {name:"Kenangan Coffee",cat:"Arts/Crafts",price:"599-699",platform:"District",note:"Pottery painting + mug painting daily in CP"},
+    {name:"ChalkBoard",cat:"Arts/Crafts",price:"1499-2499",platform:"District + BMS",note:"Pottery studio, Hauz Khas Village"},
+    {name:"Scratch Pottery",cat:"Arts/Crafts",price:"799",platform:"BMS",note:"At Blue Tokai CP; hobby workshops"},
+    {name:"Z School / ZEUX",cat:"Professional",price:"14999",platform:"Own website",note:"Product Design Strategy Sprint; 2-day cohort"},
+    {name:"RAYY Platform",cat:"Multi-category",price:"Varies",platform:"Own app",note:"2500+ activities, 1500+ partners; launched Nov 2026"},
+  ]},
+  { id:"hyderabad", name:"Hyderabad", events:507, total:782, share:0.65, median:799, gmv:255, maturity:"Growing fast", signature:"Tech + craft hybrid; highest workshop share of events", topVenues:"Third Wave Coffee Gachibowli, Red Rhino, Claysutra, 100Folds Academy", strengths:"GCC/tech hub; 65% of events are workshops (highest share); strong baking academy ecosystem", organisers:"80-150", dominant:"District + Alive", organisersData:[
+    {name:"Claysutra",cat:"Arts/Crafts",price:"500-2000",platform:"Own website",note:"Wheel, handbuilding, paint-your-pot; daily slots"},
+    {name:"Studio Myraa",cat:"Arts/Crafts",price:"1350",platform:"BMS",note:"Wheel + handbuilt pottery, Banjara Hills"},
+    {name:"Kclay Studio",cat:"Arts/Crafts",price:"~1500",platform:"Own website",note:"Pottery wheel, Miyapur; online booking only"},
+    {name:"Escapades Culinary Academy",cat:"Lifestyle",price:"10000-177000",platform:"Own website",note:"Chef Arundati Rao; certification + weekend programs"},
+    {name:"100Folds Academy",cat:"Lifestyle",price:"1500-22000",platform:"Own website",note:"Chef Alisha Faleiro; Christmas cookies 3500"},
+  ]},
+  { id:"kochi", name:"Kochi", events:87, total:170, share:0.51, median:799, gmv:30, maturity:"Nascent but concentrated", signature:"Loa Cafe = 77% of BMS listings; Fort Kochi yoga/heritage", topVenues:"Loa Cafe, TinkerSpace, DanceNation Studio, Fort Kochi yoga schools", strengths:"High literacy; NRI demand; 4 organisers hold 95% of listings; Townscript shutdown creates opening", organisers:"40-80", dominant:"BMS + Small World + IndiaEve", organisersData:[
+    {name:"Loa Cafe (Slow Burn Social)",cat:"Arts/Crafts",price:"699-1899",platform:"BMS + Small World",note:"67 BMS listings; 270-400 sessions/yr"},
+    {name:"YelloveOrbit",cat:"Arts/Crafts",price:"799-1999",platform:"BMS",note:"Bottle art, Kintsugi; 30-60 sessions/yr"},
+    {name:"Nihshreyasa",cat:"Lifestyle/Wellness",price:"499-1999",platform:"BMS + District",note:"Sound baths, meditation; Fort Kochi; 100+ sessions/yr"},
+    {name:"NrithyaHolics",cat:"Lifestyle (Dance)",price:"599-950",platform:"Own website",note:"Bollywood Kathak workshops; WhatsApp booking"},
+    {name:"TinkerSpace",cat:"Niche/Tech",price:"TBA",platform:"kochi.buzz",note:"15 workshops in one Saturday: resin, candle, coffee, guitar"},
+    {name:"Sangeeta Kalyan / Lift Studio",cat:"Lifestyle (Yoga)",price:"2000+",platform:"MyTribe",note:"6-week Dynamic Yoga Flow; DM to book"},
+    {name:"Santhi School of Yoga",cat:"Lifestyle (Yoga)",price:"700/session",platform:"Own website",note:"Fort Kochi; walk-in; 200hr TT"},
+    {name:"Praana Yoga School",cat:"Lifestyle (Yoga)",price:"700/session",platform:"Own website",note:"Fort Kochi; Saturday masterclass"},
+  ]},
+];
+
+const CATEGORIES = [
+  {id:"arts",name:"A. Arts, Crafts & Creative Experiences",short:"Arts & Crafts",examples:"Pottery, painting, resin art, candle making, kintsugi, terrarium",low:250,base:380,high:550,ticket:"499-1899",median:899,batch:"10-15",freq:"Weekly/daily at top venues",platform:"High (District + BMS)",confidence:"Medium-High",score:9,notes:"Largest visible category. Pottery is 20-25% of all listings. Cafe-as-venue model means low risk."},
+  {id:"pro",name:"B. Professional & Industry Masterclasses",short:"Professional",examples:"Marketing, design thinking, product management, strategy",low:150,base:250,high:400,ticket:"1499-14999",median:3200,batch:"15-30",freq:"Monthly/quarterly cohorts",platform:"Low (own website + WhatsApp)",confidence:"Low-Medium",score:7,notes:"Highest ticket value. Most sell through personal brand. LinkedIn is discovery channel."},
+  {id:"tech",name:"C. Software & Technical Training",short:"Tech Training",examples:"Figma, AI tools, coding bootcamps, data science",low:80,base:130,high:200,ticket:"5000-15000",median:7999,batch:"15-25",freq:"Monthly/bi-weekly",platform:"Low (Graphy, Classplus)",confidence:"Low",score:5,notes:"Bengaluru and Hyderabad are dominant. TagMango captures cohort-based delivery."},
+  {id:"life",name:"D. Lifestyle, Wellness & Personal Dev",short:"Lifestyle & Wellness",examples:"Yoga, fitness, dance, cooking/baking, sound healing, meditation",low:200,base:320,high:500,ticket:"500-5000",median:1200,batch:"10-20",freq:"Weekly recurring (yoga/dance); monthly (cooking)",platform:"Mixed (Instagram+WhatsApp dominant)",confidence:"Low-Medium",score:8,notes:"Largest off-platform category. Yoga, dance instructors mostly use Instagram + UPI."},
+  {id:"niche",name:"E. Niche Skills & Knowledge Sessions",short:"Niche Skills",examples:"Content creation, personal branding, public speaking, astrology",low:40,base:70,high:120,ticket:"500-5000",median:1799,batch:"15-30",freq:"Variable",platform:"Very low",confidence:"Low",score:6,notes:"Catch-all for emerging categories. Creators teaching creators. AI tools, no-code emerging."},
+];
+
+const PLATFORMS = [
+  {name:"District (Zomato)",fee:"Not published (per-agreement)",cities:"Pan-India metros",strength:"High",metric:"FY26: 9399 cr NOV, 973 cr revenue",gap:"Venue-centric, not creator-centric; small workshops get lost"},
+  {name:"BookMyShow",fee:"Not published (est. 5-25%)",cities:"Pan-India",strength:"Moderate",metric:"India's largest ticketing brand",gap:"Small workshops compete with stadium concerts for visibility"},
+  {name:"Alive App",fee:"Not published (full-stack model)",cities:"BLR, HYD, MUM, CHN, DEL, GOA",strength:"High",metric:"FY25 rev: 44.2L; targeting 100cr ARR",gap:"Pre-revenue; experiences are low-frequency purchases"},
+  {name:"Skillbox",fee:"Exclusive: 8%+GST; Non-excl: 10%+GST",cities:"MUM, BLR, DEL (music)",strength:"Low",metric:"6.3M users; Warner Music invested",gap:"Music and nightlife focus; not for workshops"},
+  {name:"Small World Events",fee:"Not published",cities:"BLR, MUM, HYD + 10 more",strength:"High",metric:"43 venues; 4.9 star rating",gap:"Small scale; no self-serve for organisers"},
+  {name:"TagMango",fee:"Commission-based (unpublished)",cities:"Pan-India (online-first)",strength:"High (online)",metric:"Rs 500+ cr creator earnings FY26",gap:"Online-first; no offline event tooling"},
+  {name:"Topmate",fee:"10% own link; 20% marketplace",cities:"Pan-India (online)",strength:"Medium",metric:"27K experts; 584K paid orders/yr",gap:"1:1 and online focus; not for offline"},
+  {name:"KonfHub",fee:"Lite: 2.5%+GST; Silver: 3.75%+GST",cities:"Pan-India (tech events)",strength:"Medium",metric:"Published transparent pricing",gap:"Tech-event focused; no consumer discovery"},
+  {name:"Gigavent",fee:"Free to list; 10% on tickets sold",cities:"India (new entrant)",strength:"Low",metric:"Published fee dataset (Zenodo)",gap:"Early stage; limited consumer traffic"},
+  {name:"IndiaEve",fee:"Not published",cities:"Kerala focused",strength:"Low",metric:"Active in Kerala comedy, music",gap:"Kerala-only; no workshop-specific tools"},
+];
+
+const GAPS = [
+  {id:1,title:"No dedicated platform for skill-based workshop organisers",severity:"Critical",detail:"District and BMS are going-out super-apps. TagMango/Topmate are online-first. No platform is purpose-built for the offline workshop instructor.",evidence:"96% of activity centres are independently run (Lyfskills). Most sell via Instagram + UPI."},
+  {id:2,title:"Off-platform market is 2-3x the visible market",severity:"High",detail:"The majority of paid workshops are sold through Instagram DMs, WhatsApp groups, and direct UPI.",evidence:"TagMango alone = Rs 500cr FY26, but off-platform estimated at 2-3x platform volume."},
+  {id:3,title:"Organiser tools gap: registration + payment + communication",severity:"High",detail:"Independent organisers cobble together Google Forms + Razorpay links + WhatsApp groups.",evidence:"NrithyaHolics, Canella Studio, Primate Advisory all use WhatsApp-based booking."},
+  {id:4,title:"Townscript shutdown orphaned organisers",severity:"Medium",detail:"Townscript (BMS-owned) shut down in 2026. Kerala runs, summits, heritage events need a new tool.",evidence:"Kovalam Marathon, Golden Peak Run, Kochi Heritage Project all used Townscript."},
+  {id:5,title:"No discovery layer for non-metro workshops",severity:"Medium",detail:"District and BMS focus on metros. Tier-2 cities have growing scenes but limited platform coverage.",evidence:"Kochi2go shows workshops but last listed workshop was 14 Nov. kochi.buzz lists tech-only."},
+  {id:6,title:"Recurring class management is unsolved",severity:"High",detail:"Most platforms treat each session as a one-off. No tool for: recurring schedules, subscription billing, student progress.",evidence:"Yoga studios run daily drop-ins at Rs 700. Dance runs monthly workshops. Neither uses a platform for recurring management."},
+  {id:7,title:"Platform fees are opaque for most incumbents",severity:"Medium",detail:"Of 11 Indian event platforms, only 3 publish organiser rates.",evidence:"Gigavent/Zenodo dataset Nov 2026: 7 of 11 set rate by agreement or don't publish."},
+];
+
+const PRIORITIES = [
+  {cat:"Arts & Crafts",city:"Bengaluru",demand:9,comp:7,ease:6,score:7.3},
+  {cat:"Arts & Crafts",city:"Hyderabad",demand:8,comp:5,ease:7,score:7.3},
+  {cat:"Lifestyle & Wellness",city:"Bengaluru",demand:9,comp:4,ease:7,score:7.3},
+  {cat:"Arts & Crafts",city:"Mumbai",demand:9,comp:8,ease:5,score:7.0},
+  {cat:"Lifestyle & Wellness",city:"Mumbai",demand:8,comp:5,ease:6,score:6.7},
+  {cat:"Arts & Crafts",city:"Delhi NCR",demand:7,comp:5,ease:6,score:6.3},
+  {cat:"Lifestyle & Wellness",city:"Hyderabad",demand:7,comp:3,ease:7,score:6.3},
+  {cat:"Lifestyle & Wellness",city:"Kochi",demand:6,comp:2,ease:8,score:6.0},
+  {cat:"Professional",city:"Bengaluru",demand:8,comp:3,ease:5,score:5.7},
+  {cat:"Arts & Crafts",city:"Kochi",demand:5,comp:3,ease:8,score:5.7},
+  {cat:"Lifestyle & Wellness",city:"Delhi NCR",demand:7,comp:4,ease:5,score:5.7},
+  {cat:"Professional",city:"Mumbai",demand:7,comp:3,ease:4,score:4.7},
+  {cat:"Professional",city:"Delhi NCR",demand:7,comp:3,ease:4,score:4.7},
+  {cat:"Professional",city:"Hyderabad",demand:6,comp:2,ease:5,score:4.7},
+  {cat:"Professional",city:"Kochi",demand:3,comp:1,ease:7,score:4.0},
+].sort((a,b)=>b.score-a.score);
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+document.querySelectorAll('.sidebar-item[data-page]').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    const page = item.dataset.page;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+function severityPill(sev) {
+  if (sev === 'Critical') return '<span class="pill pill-red"><span class="pill-dot"></span>Critical</span>';
+  if (sev === 'High') return '<span class="pill pill-orange"><span class="pill-dot"></span>High</span>';
+  return '<span class="pill pill-gray"><span class="pill-dot"></span>Medium</span>';
+}
+
+function maturityPill(m) {
+  if (m === 'Most mature' || m === 'Mature') return `<span class="pill pill-green"><span class="pill-dot"></span>${m}</span>`;
+  if (m === 'Growing fast') return `<span class="pill pill-blue"><span class="pill-dot"></span>${m}</span>`;
+  if (m === 'Underpenetrated') return `<span class="pill pill-orange"><span class="pill-dot"></span>${m}</span>`;
+  return `<span class="pill pill-purple"><span class="pill-dot"></span>${m}</span>`;
+}
+
+function confidenceBar(label) {
+  let pct = 30;
+  let color = '#d1d5db';
+  if (label === 'Medium-High') { pct = 75; color = '#10b981'; }
+  else if (label === 'Low-Medium') { pct = 50; color = '#f59e0b'; }
+  else if (label === 'Low') { pct = 30; color = '#ef4444'; }
+  return `<div class="confidence-bar"><div class="confidence-bar-track"><div class="confidence-bar-fill" style="width:${pct}%;background:${color}"></div></div><span class="confidence-bar-label">${label}</span></div>`;
+}
+
+function scoreCircle(s) {
+  let cls = s >= 7 ? 'score-high' : s >= 5 ? 'score-mid' : 'score-low';
+  return `<div class="score-circle ${cls}">${s.toFixed?s.toFixed(1):s}</div>`;
+}
+
+function workshopStrength(s) {
+  if (s === 'High' || s === 'High (online)') return '<span class="pill pill-green" style="font-size:11px"><span class="pill-dot"></span>High</span>';
+  if (s === 'Moderate' || s === 'Medium') return '<span class="pill pill-orange" style="font-size:11px"><span class="pill-dot"></span>Medium</span>';
+  return '<span class="pill pill-gray" style="font-size:11px"><span class="pill-dot" style="background:#9ca3af"></span>Low</span>';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Cities table
+// ═══════════════════════════════════════════════════════════════
+(function renderCities() {
+  const tbody = document.getElementById('city-table-body');
+  let html = '';
+  CITIES.forEach((c, i) => {
+    const pct = Math.round(c.share * 100);
+    const conf = pct >= 50 ? 'Medium-High' : pct >= 24 ? 'Low-Medium' : 'Low';
+    html += `<tr class="expand-row" data-idx="${i}">
+      <td><span class="expand-icon" id="city-icon-${i}">&#9654;</span></td>
+      <td>
+        <div class="finding-title">${c.name}</div>
+        <div class="finding-meta"><span>${c.dominant}</span><span>&middot; ${c.organisers} organisers (est.)</span></div>
+      </td>
+      <td style="color:var(--text-secondary);font-size:12.5px;max-width:200px">${c.signature}</td>
+      <td class="right" style="font-weight:500;font-variant-numeric:tabular-nums">${c.events.toLocaleString()}</td>
+      <td class="right"><div class="confidence-bar"><div class="confidence-bar-track"><div class="confidence-bar-fill" style="width:${pct}%;background:${pct>=50?'#10b981':pct>=24?'#f59e0b':'#ef4444'}"></div></div><span class="confidence-bar-label">${pct}%</span></div></td>
+      <td>${maturityPill(c.maturity)}</td>
+      <td class="right" style="font-weight:600;font-variant-numeric:tabular-nums">&#8377;${c.gmv} Cr</td>
+    </tr>`;
+    html += `<tr class="expand-detail" id="city-detail-${i}"><td colspan="8">
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:20px">
+        <div>
+          <div style="font-weight:600;margin-bottom:6px">City Profile</div>
+          <div style="margin-bottom:4px"><strong>Strengths:</strong> ${c.strengths}</div>
+          <div style="margin-bottom:4px"><strong>Top Venues:</strong> ${c.topVenues}</div>
+          <div><strong>Median Ticket:</strong> &#8377;${c.median}</div>
+        </div>
+        <div>
+          <div style="font-weight:600;margin-bottom:6px">Key Organisers (${c.organisersData.length})</div>
+          <table style="font-size:12px;width:100%"><thead><tr><th style="padding:4px 8px;text-align:left;border-bottom:1px solid #e5e7eb">Name</th><th style="padding:4px 8px;text-align:left;border-bottom:1px solid #e5e7eb">Category</th><th style="padding:4px 8px;text-align:right;border-bottom:1px solid #e5e7eb">Price</th><th style="padding:4px 8px;text-align:left;border-bottom:1px solid #e5e7eb">Platform</th></tr></thead><tbody>
+          ${c.organisersData.map(o=>`<tr><td style="padding:3px 8px">${o.name}</td><td style="padding:3px 8px;color:var(--text-secondary)">${o.cat}</td><td style="padding:3px 8px;text-align:right">&#8377;${o.price}</td><td style="padding:3px 8px;color:var(--text-secondary)">${o.platform}</td></tr>`).join('')}
+          </tbody></table>
+        </div>
+      </div>
+    </td></tr>`;
+  });
+  tbody.innerHTML = html;
+
+  document.querySelectorAll('.expand-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const idx = row.dataset.idx;
+      const detail = document.getElementById('city-detail-' + idx);
+      const icon = document.getElementById('city-icon-' + idx);
+      if (!detail) return;
+      detail.classList.toggle('open');
+      icon.classList.toggle('open');
+    });
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Categories table
+// ═══════════════════════════════════════════════════════════════
+(function renderCategories() {
+  const tbody = document.getElementById('category-table-body');
+  let html = '';
+  CATEGORIES.forEach((c, i) => {
+    html += `<tr class="expand-row" data-cidx="${i}">
+      <td><span class="expand-icon" id="cat-icon-${i}">&#9654;</span></td>
+      <td>
+        <div class="finding-title">${c.short}</div>
+        <div class="finding-meta"><span>${c.examples.substring(0,60)}...</span></div>
+      </td>
+      <td style="color:var(--text-secondary);font-size:12px;max-width:150px">${c.examples}</td>
+      <td class="right" style="font-weight:600">&#8377;${c.base} Cr</td>
+      <td class="right" style="font-variant-numeric:tabular-nums">&#8377;${c.median.toLocaleString()}</td>
+      <td>${c.platform}</td>
+      <td>${confidenceBar(c.confidence)}</td>
+      <td class="right">${scoreCircle(c.score)}</td>
+    </tr>`;
+    html += `<tr class="expand-detail" id="cat-detail-${i}"><td colspan="8">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+        <div><strong>TAM Range:</strong> &#8377;${c.low} &ndash; ${c.base} &ndash; ${c.high} Cr (Low / Base / High)</div>
+        <div><strong>Ticket Range:</strong> &#8377;${c.ticket} &middot; <strong>Batch:</strong> ${c.batch}</div>
+        <div><strong>Frequency:</strong> ${c.freq} &middot; <strong>Growth:</strong> ${c.score >= 8 ? 'Very high' : c.score >= 6 ? 'High' : 'Moderate'}</div>
+      </div>
+      <div style="margin-top:8px;padding:8px 12px;background:#f9fafb;border-radius:6px;font-size:12px">${c.notes}</div>
+    </td></tr>`;
+  });
+  tbody.innerHTML = html;
+
+  document.querySelectorAll('[data-cidx]').forEach(row => {
+    row.addEventListener('click', () => {
+      const idx = row.dataset.cidx;
+      document.getElementById('cat-detail-' + idx).classList.toggle('open');
+      document.getElementById('cat-icon-' + idx).classList.toggle('open');
+    });
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Organisers table + filters
+// ═══════════════════════════════════════════════════════════════
+(function renderOrganisers() {
+  const allOrgs = CITIES.flatMap(c => c.organisersData.map(o => ({...o, city: c.name})));
+  const filterBar = document.getElementById('org-filters');
+  const tbody = document.getElementById('org-table-body');
+  const countLabel = document.getElementById('org-count-label');
+
+  let activeFilter = 'all';
+
+  function render() {
+    const filtered = activeFilter === 'all' ? allOrgs : allOrgs.filter(o => o.city === activeFilter);
+    countLabel.textContent = filtered.length + ' organisers';
+    tbody.innerHTML = filtered.map(o => `<tr>
+      <td style="font-weight:500">${o.name}</td>
+      <td>${o.city}</td>
+      <td><span class="pill pill-gray" style="font-size:11px">${o.cat}</span></td>
+      <td class="right" style="font-variant-numeric:tabular-nums">&#8377;${o.price}</td>
+      <td style="color:var(--text-secondary)">${o.platform}</td>
+      <td style="color:var(--text-secondary);font-size:12px;max-width:220px">${o.note}</td>
+    </tr>`).join('');
+  }
+
+  let btns = `<button class="filter-btn active" data-filter="all">All (${allOrgs.length})</button>`;
+  CITIES.forEach(c => {
+    btns += `<button class="filter-btn" data-filter="${c.name}">${c.name} (${c.organisersData.length})</button>`;
+  });
+  filterBar.innerHTML = btns;
+
+  filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  render();
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Platforms table
+// ═══════════════════════════════════════════════════════════════
+(function renderPlatforms() {
+  const tbody = document.getElementById('platform-table-body');
+  let html = '';
+  PLATFORMS.forEach((p, i) => {
+    html += `<tr class="expand-row" data-pidx="${i}">
+      <td><span class="expand-icon" id="plat-icon-${i}">&#9654;</span></td>
+      <td style="font-weight:500">${p.name}</td>
+      <td style="font-size:12px">${p.fee}</td>
+      <td style="color:var(--text-secondary);font-size:12px">${p.cities}</td>
+      <td>${workshopStrength(p.strength)}</td>
+      <td style="color:var(--text-secondary);font-size:12px;max-width:200px">${p.gap}</td>
+    </tr>`;
+    html += `<tr class="expand-detail" id="plat-detail-${i}"><td colspan="6">
+      <strong>Key Metric:</strong> ${p.metric}
+    </td></tr>`;
+  });
+  tbody.innerHTML = html;
+
+  document.querySelectorAll('[data-pidx]').forEach(row => {
+    row.addEventListener('click', () => {
+      const idx = row.dataset.pidx;
+      document.getElementById('plat-detail-' + idx).classList.toggle('open');
+      document.getElementById('plat-icon-' + idx).classList.toggle('open');
+    });
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Pricing categories
+// ═══════════════════════════════════════════════════════════════
+(function renderPricingCats() {
+  const tbody = document.getElementById('pricing-cat-body');
+  tbody.innerHTML = CATEGORIES.map(c => `<tr>
+    <td style="font-weight:500">${c.short}</td>
+    <td class="right">&#8377;${c.ticket}</td>
+    <td class="right" style="font-weight:600">&#8377;${c.median.toLocaleString()}</td>
+    <td class="right">${c.batch}</td>
+    <td style="color:var(--text-secondary)">${c.freq}</td>
+    <td>${confidenceBar(c.confidence)}</td>
+  </tr>`).join('');
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Gaps table
+// ═══════════════════════════════════════════════════════════════
+(function renderGaps() {
+  const tbody = document.getElementById('gaps-table-body');
+  let html = '';
+  GAPS.forEach((g, i) => {
+    html += `<tr class="expand-row" data-gidx="${i}">
+      <td><span class="expand-icon" id="gap-icon-${i}">&#9654;</span></td>
+      <td>
+        <div class="finding-id">GAP-${String(g.id).padStart(2,'0')}</div>
+        <div class="finding-title">${g.title}</div>
+      </td>
+      <td>${severityPill(g.severity)}</td>
+      <td style="color:var(--text-secondary);font-size:12px;max-width:300px">${g.evidence}</td>
+    </tr>`;
+    html += `<tr class="expand-detail" id="gap-detail-${i}"><td colspan="4">${g.detail}</td></tr>`;
+  });
+  tbody.innerHTML = html;
+
+  document.querySelectorAll('[data-gidx]').forEach(row => {
+    row.addEventListener('click', () => {
+      const idx = row.dataset.gidx;
+      document.getElementById('gap-detail-' + idx).classList.toggle('open');
+      document.getElementById('gap-icon-' + idx).classList.toggle('open');
+    });
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER: Priorities table
+// ═══════════════════════════════════════════════════════════════
+(function renderPriorities() {
+  const tbody = document.getElementById('priority-table-body');
+  tbody.innerHTML = PRIORITIES.map((p, i) => {
+    const rowBg = i < 3 ? 'background:#f0fdf4;' : '';
+    return `<tr style="${rowBg}">
+      <td style="text-align:center;font-weight:600;color:${i<3?'var(--green)':'var(--text-secondary)'}">${i+1}</td>
+      <td style="font-weight:500">${p.cat}</td>
+      <td>${p.city}</td>
+      <td class="right">${p.demand}</td>
+      <td class="right">${p.comp}</td>
+      <td class="right">${p.ease}</td>
+      <td>${scoreCircle(p.score)}</td>
+    </tr>`;
+  }).join('');
+})();
+
+// ═══════════════════════════════════════════════════════════════
+// CHARTS
+// ═══════════════════════════════════════════════════════════════
+const chartColors = ['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ef4444','#06b6d4'];
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { backgroundColor: '#111318', titleFont: { size: 12 }, bodyFont: { size: 12 }, padding: 10, cornerRadius: 6 } },
+  scales: { x: { grid: { display: false }, ticks: { font: { size: 11 } } }, y: { grid: { color: '#f3f4f6' }, ticks: { font: { size: 11 } } } },
+};
+
+// Events chart
+new Chart(document.getElementById('chart-events'), {
+  type: 'bar',
+  data: { labels: CITIES.map(c=>c.name), datasets: [{ data: CITIES.map(c=>c.events), backgroundColor: chartColors, borderRadius: 4, barPercentage: 0.65 }] },
+  options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, tooltip: { ...chartDefaults.plugins.tooltip, callbacks: { label: ctx => ctx.raw.toLocaleString() + ' events/wk' } } } },
+});
+
+// GMV chart
+new Chart(document.getElementById('chart-gmv'), {
+  type: 'bar',
+  data: { labels: CITIES.map(c=>c.name), datasets: [{ data: CITIES.map(c=>c.gmv), backgroundColor: chartColors.map(c=>c+'cc'), borderColor: chartColors, borderWidth: 1.5, borderRadius: 4, barPercentage: 0.65 }] },
+  options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, tooltip: { ...chartDefaults.plugins.tooltip, callbacks: { label: ctx => '₹' + ctx.raw + ' Cr' } } } },
+});
+
+// Categories donut
+new Chart(document.getElementById('chart-categories'), {
+  type: 'doughnut',
+  data: { labels: CATEGORIES.map(c=>c.short), datasets: [{ data: CATEGORIES.map(c=>c.base), backgroundColor: chartColors, borderWidth: 2, borderColor: '#fff' }] },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '55%', plugins: { legend: { position: 'right', labels: { font: { size: 11 }, padding: 12, usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx => ctx.label + ': ₹' + ctx.raw + ' Cr' } } } },
+});
+
+// Fee comparison
+new Chart(document.getElementById('chart-fees'), {
+  type: 'bar',
+  data: { labels: ['KonfHub Lite','KonfHub Silver','Skillbox Excl.','Skillbox Non-Excl','Gigavent','Tikkl India'], datasets: [{ data: [2.5,3.75,8,10,10,8], backgroundColor: ['#10b981','#10b981','#f59e0b','#ef4444','#ef4444','#f59e0b'], borderRadius: 4, barPercentage: 0.65 }] },
+  options: { ...chartDefaults, indexAxis: 'y', plugins: { ...chartDefaults.plugins, tooltip: { ...chartDefaults.plugins.tooltip, callbacks: { label: ctx => ctx.raw + '% + GST' } } }, scales: { x: { grid: { color: '#f3f4f6' }, ticks: { callback: v=>v+'%', font: { size: 11 } } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } } },
+});
+
+// Pricing page: tickets
+new Chart(document.getElementById('chart-tickets'), {
+  type: 'bar',
+  data: { labels: CITIES.map(c=>c.name), datasets: [{ data: CITIES.map(c=>c.median), backgroundColor: '#8b5cf6', borderRadius: 4, barPercentage: 0.55 }] },
+  options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, tooltip: { ...chartDefaults.plugins.tooltip, callbacks: { label: ctx => '₹' + ctx.raw } } }, scales: { ...chartDefaults.scales, y: { ...chartDefaults.scales.y, ticks: { callback: v=>'₹'+v, font: { size: 11 } } } } },
+});
+
+// TAM range
+new Chart(document.getElementById('chart-tam-range'), {
+  type: 'bar',
+  data: {
+    labels: CATEGORIES.map(c=>c.short),
+    datasets: [
+      { label: 'Low', data: CATEGORIES.map(c=>c.low), backgroundColor: '#e5e7eb', borderRadius: 4, barPercentage: 0.7 },
+      { label: 'Base', data: CATEGORIES.map(c=>c.base), backgroundColor: '#3b82f6', borderRadius: 4, barPercentage: 0.7 },
+      { label: 'High', data: CATEGORIES.map(c=>c.high), backgroundColor: '#3b82f633', borderColor: '#3b82f6', borderWidth: 1, borderRadius: 4, barPercentage: 0.7 },
+    ],
+  },
+  options: { ...chartDefaults, plugins: { legend: { labels: { font: { size: 11 }, usePointStyle: true, pointStyle: 'circle', padding: 12 } }, tooltip: { ...chartDefaults.plugins.tooltip, callbacks: { label: ctx => ctx.dataset.label + ': ₹' + ctx.raw + ' Cr' } } } },
+});
+
+</script>
+</body>
+</html>

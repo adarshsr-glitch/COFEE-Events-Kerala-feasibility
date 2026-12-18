@@ -1,0 +1,73 @@
+{
+ "BMS": {
+  "total": 205,
+  "by_district": {
+   "Ernakulam": 136,
+   "Alappuzha": 46,
+   "Thiruvananthapuram": 9,
+   "Kozhikode": 5,
+   "Thrissur": 3,
+   "Kerala": 2,
+   "Palakkad": 1,
+   "Kannur": 1,
+   "Malappuram": 1,
+   "Kottayam": 1
+  },
+  "paid_priced": 205,
+  "median_min_price": 899.0
+ },
+ "District": {
+  "total": 140,
+  "by_district": {
+   "Ernakulam": 96,
+   "Kozhikode": 24,
+   "Thrissur": 7,
+   "Alappuzha": 6,
+   "Thiruvananthapuram": 6,
+   "Idukki": 1
+  },
+  "paid_priced": 140,
+  "median_min_price": 899.0
+ },
+ "AllEvents": {
+  "total": 186,
+  "by_district": {
+   "Ernakulam": 84,
+   "Thiruvananthapuram": 34,
+   "Kozhikode": 14,
+   "Thrissur": 11,
+   "Malappuram": 9,
+   "Kannur": 8,
+   "Kottayam": 7,
+   "Kollam": 5,
+   "Palakkad": 4,
+   "Pathanamthitta": 4,
+   "Alappuzha": 3,
+   "Wayanad": 3
+  },
+  "paid_priced": 16,
+  "median_min_price": 2450.0
+ },
+ "overlap_titles": 7,
+ "unique_bms": 151,
+ "unique_district": 25,
+ "quartiles_min_price": [
+  700.0,
+  899.0,
+  2000.0
+ ],
+ "category_counts": {
+  "Arts and Crafts": 77,
+  "[inferred] New Year / parties": 39,
+  "[inferred] Attractions/Activities/F&B": 31,
+  "NYE Live Performances": 28,
+  "[inferred] Sports/Fitness": 26,
+  "[inferred] Performances/Theatre/Culture": 25,
+  "NYE Star Hotels": 23,
+  "Stand up Comedy": 9,
+  "Magic": 8,
+  "Theatre": 7,
+  "[inferred] Festivals/Expos": 7,
+  "Concerts": 6
+ }
+}

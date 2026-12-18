@@ -1,0 +1,2421 @@
+{
+ "meta": {
+  "title": "COFEE Skill Events: 5-City Market Model",
+  "date": "2026-12-16",
+  "scope": "Paid classes, workshops, masterclasses and skill-based experiences",
+  "pricing": "3% organiser + 3% buyer = 6% total",
+  "cities": [
+   "Kochi",
+   "Bengaluru",
+   "Hyderabad",
+   "Delhi NCR",
+   "Mumbai"
+  ],
+  "categories": {
+   "A": "Arts, Crafts and Creative",
+   "B": "Professional Masterclasses",
+   "C": "Software and Technical Training",
+   "D": "Lifestyle and Personal Dev",
+   "E": "Niche Skill-Based"
+  },
+  "exclusions": "Concerts, comedy, DJ nights, college fests, NYE parties, food festivals \u2014 excluded from primary analysis"
+ },
+ "tam_sam": {
+  "tam_total_cr": {
+   "low": 610.5,
+   "base": 919.0,
+   "high": 1339.0
+  },
+  "sam_total_cr": {
+   "low": 197.2,
+   "base": 297.7,
+   "high": 434.9
+  },
+  "sam_filters": {
+   "category_compatible": {
+    "A": 0.95,
+    "B": 0.8,
+    "C": 0.7,
+    "D": 0.85,
+    "E": 0.8
+   },
+   "not_locked_to_platform": {
+    "A": 0.6,
+    "B": 0.8,
+    "C": 0.85,
+    "D": 0.65,
+    "E": 0.85
+   },
+   "organiser_willing": {
+    "A": 0.5,
+    "B": 0.6,
+    "C": 0.55,
+    "D": 0.5,
+    "E": 0.55
+   }
+  },
+  "category_totals": {
+   "A": {
+    "name": "Arts, Crafts and Creative",
+    "tam": {
+     "low": 129.5,
+     "base": 199.8,
+     "high": 290.0
+    },
+    "sam": {
+     "low": 36.9,
+     "base": 56.9,
+     "high": 82.6
+    },
+    "tam_share_pct": 21.7
+   },
+   "B": {
+    "name": "Professional Masterclasses",
+    "tam": {
+     "low": 190.0,
+     "base": 288.5,
+     "high": 424.0
+    },
+    "sam": {
+     "low": 73.0,
+     "base": 110.8,
+     "high": 162.8
+    },
+    "tam_share_pct": 31.4
+   },
+   "C": {
+    "name": "Software and Technical Training",
+    "tam": {
+     "low": 74.0,
+     "base": 117.8,
+     "high": 182.0
+    },
+    "sam": {
+     "low": 24.2,
+     "base": 38.5,
+     "high": 59.5
+    },
+    "tam_share_pct": 12.8
+   },
+   "D": {
+    "name": "Lifestyle and Personal Dev",
+    "tam": {
+     "low": 184.5,
+     "base": 261.5,
+     "high": 366.0
+    },
+    "sam": {
+     "low": 51.0,
+     "base": 72.2,
+     "high": 101.1
+    },
+    "tam_share_pct": 28.5
+   },
+   "E": {
+    "name": "Niche Skill-Based",
+    "tam": {
+     "low": 32.5,
+     "base": 51.4,
+     "high": 77.0
+    },
+    "sam": {
+     "low": 12.2,
+     "base": 19.2,
+     "high": 28.8
+    },
+    "tam_share_pct": 5.6
+   }
+  },
+  "cities": {
+   "bengaluru": {
+    "name": "Bengaluru",
+    "pop_m": 14.0,
+    "categories": {
+     "A": {
+      "name": "Arts, Crafts and Creative",
+      "tam": {
+       "low": 28,
+       "base": 42,
+       "high": 60
+      },
+      "sam": {
+       "low": 7.98,
+       "base": 11.97,
+       "high": 17.1
+      },
+      "sam_rate": 0.285,
+      "median_ticket": 899,
+      "avg_batch": 12
+     },
+     "B": {
+      "name": "Professional Masterclasses",
+      "tam": {
+       "low": 55,
+       "base": 80,
+       "high": 115
+      },
+      "sam": {
+       "low": 21.12,
+       "base": 30.72,
+       "high": 44.16
+      },
+      "sam_rate": 0.384,
+      "median_ticket": 3000,
+      "avg_batch": 30
+     },
+     "C": {
+      "name": "Software and Technical Training",
+      "tam": {
+       "low": 22,
+       "base": 35,
+       "high": 55
+      },
+      "sam": {
+       "low": 7.2,
+       "base": 11.45,
+       "high": 18.0
+      },
+      "sam_rate": 0.3272,
+      "median_ticket": 10000,
+      "avg_batch": 20
+     },
+     "D": {
+      "name": "Lifestyle and Personal Dev",
+      "tam": {
+       "low": 50,
+       "base": 63,
+       "high": 80
+      },
+      "sam": {
+       "low": 13.81,
+       "base": 17.4,
+       "high": 22.1
+      },
+      "sam_rate": 0.2762,
+      "median_ticket": 1500,
+      "avg_batch": 15
+     },
+     "E": {
+      "name": "Niche Skill-Based",
+      "tam": {
+       "low": 6,
+       "base": 10,
+       "high": 15
+      },
+      "sam": {
+       "low": 2.24,
+       "base": 3.74,
+       "high": 5.61
+      },
+      "sam_rate": 0.374,
+      "median_ticket": 2000,
+      "avg_batch": 15
+     }
+    },
+    "tam_total": {
+     "low": 161,
+     "base": 230,
+     "high": 325
+    },
+    "sam_total": {
+     "low": 52.35000000000001,
+     "base": 75.27999999999999,
+     "high": 106.96999999999998
+    },
+    "organisers": {
+     "total": [
+      800,
+      1200,
+      2000
+     ],
+     "platform_listed": [
+      250,
+      400,
+      600
+     ],
+     "accessible": [
+      350,
+      550,
+      900
+     ],
+     "independent": [
+      550,
+      800,
+      1400
+     ]
+    },
+    "broader_events_gmv_cr": [
+     220,
+     320,
+     440
+    ]
+   },
+   "mumbai": {
+    "name": "Mumbai",
+    "pop_m": 21.0,
+    "categories": {
+     "A": {
+      "name": "Arts, Crafts and Creative",
+      "tam": {
+       "low": 50,
+       "base": 78,
+       "high": 110
+      },
+      "sam": {
+       "low": 14.25,
+       "base": 22.23,
+       "high": 31.35
+      },
+      "sam_rate": 0.285,
+      "median_ticket": 999,
+      "avg_batch": 12
+     },
+     "B": {
+      "name": "Professional Masterclasses",
+      "tam": {
+       "low": 55,
+       "base": 85,
+       "high": 125
+      },
+      "sam": {
+       "low": 21.12,
+       "base": 32.64,
+       "high": 48.0
+      },
+      "sam_rate": 0.384,
+      "median_ticket": 3500,
+      "avg_batch": 25
+     },
+     "C": {
+      "name": "Software and Technical Training",
+      "tam": {
+       "low": 15,
+       "base": 25,
+       "high": 40
+      },
+      "sam": {
+       "low": 4.91,
+       "base": 8.18,
+       "high": 13.09
+      },
+      "sam_rate": 0.3272,
+      "median_ticket": 8000,
+      "avg_batch": 20
+     },
+     "D": {
+      "name": "Lifestyle and Personal Dev",
+      "tam": {
+       "low": 55,
+       "base": 78,
+       "high": 105
+      },
+      "sam": {
+       "low": 15.19,
+       "base": 21.55,
+       "high": 29.01
+      },
+      "sam_rate": 0.2762,
+      "median_ticket": 1800,
+      "avg_batch": 15
+     },
+     "E": {
+      "name": "Niche Skill-Based",
+      "tam": {
+       "low": 10,
+       "base": 14,
+       "high": 20
+      },
+      "sam": {
+       "low": 3.74,
+       "base": 5.24,
+       "high": 7.48
+      },
+      "sam_rate": 0.374,
+      "median_ticket": 2500,
+      "avg_batch": 15
+     }
+    },
+    "tam_total": {
+     "low": 185,
+     "base": 280,
+     "high": 400
+    },
+    "sam_total": {
+     "low": 59.21,
+     "base": 89.84,
+     "high": 128.93
+    },
+    "organisers": {
+     "total": [
+      900,
+      1400,
+      2200
+     ],
+     "platform_listed": [
+      300,
+      500,
+      750
+     ],
+     "accessible": [
+      380,
+      600,
+      950
+     ],
+     "independent": [
+      600,
+      900,
+      1450
+     ]
+    },
+    "broader_events_gmv_cr": [
+     300,
+     440,
+     600
+    ]
+   },
+   "delhi_ncr": {
+    "name": "Delhi NCR",
+    "pop_m": 32.0,
+    "categories": {
+     "A": {
+      "name": "Arts, Crafts and Creative",
+      "tam": {
+       "low": 28,
+       "base": 43,
+       "high": 65
+      },
+      "sam": {
+       "low": 7.98,
+       "base": 12.25,
+       "high": 18.52
+      },
+      "sam_rate": 0.285,
+      "median_ticket": 699,
+      "avg_batch": 12
+     },
+     "B": {
+      "name": "Professional Masterclasses",
+      "tam": {
+       "low": 50,
+       "base": 75,
+       "high": 110
+      },
+      "sam": {
+       "low": 19.2,
+       "base": 28.8,
+       "high": 42.24
+      },
+      "sam_rate": 0.384,
+      "median_ticket": 3000,
+      "avg_batch": 30
+     },
+     "C": {
+      "name": "Software and Technical Training",
+      "tam": {
+       "low": 18,
+       "base": 28,
+       "high": 42
+      },
+      "sam": {
+       "low": 5.89,
+       "base": 9.16,
+       "high": 13.74
+      },
+      "sam_rate": 0.3272,
+      "median_ticket": 8000,
+      "avg_batch": 20
+     },
+     "D": {
+      "name": "Lifestyle and Personal Dev",
+      "tam": {
+       "low": 52,
+       "base": 78,
+       "high": 118
+      },
+      "sam": {
+       "low": 14.37,
+       "base": 21.55,
+       "high": 32.6
+      },
+      "sam_rate": 0.2762,
+      "median_ticket": 1500,
+      "avg_batch": 15
+     },
+     "E": {
+      "name": "Niche Skill-Based",
+      "tam": {
+       "low": 10,
+       "base": 16,
+       "high": 25
+      },
+      "sam": {
+       "low": 3.74,
+       "base": 5.98,
+       "high": 9.35
+      },
+      "sam_rate": 0.374,
+      "median_ticket": 2000,
+      "avg_batch": 12
+     }
+    },
+    "tam_total": {
+     "low": 158,
+     "base": 240,
+     "high": 360
+    },
+    "sam_total": {
+     "low": 51.18,
+     "base": 77.74,
+     "high": 116.44999999999999
+    },
+    "organisers": {
+     "total": [
+      1200,
+      1800,
+      3000
+     ],
+     "platform_listed": [
+      300,
+      450,
+      700
+     ],
+     "accessible": [
+      500,
+      750,
+      1200
+     ],
+     "independent": [
+      900,
+      1350,
+      2300
+     ]
+    },
+    "broader_events_gmv_cr": [
+     130,
+     190,
+     270
+    ]
+   },
+   "hyderabad": {
+    "name": "Hyderabad",
+    "pop_m": 10.5,
+    "categories": {
+     "A": {
+      "name": "Arts, Crafts and Creative",
+      "tam": {
+       "low": 22,
+       "base": 34,
+       "high": 50
+      },
+      "sam": {
+       "low": 6.27,
+       "base": 9.69,
+       "high": 14.25
+      },
+      "sam_rate": 0.285,
+      "median_ticket": 799,
+      "avg_batch": 10
+     },
+     "B": {
+      "name": "Professional Masterclasses",
+      "tam": {
+       "low": 28,
+       "base": 45,
+       "high": 68
+      },
+      "sam": {
+       "low": 10.75,
+       "base": 17.28,
+       "high": 26.11
+      },
+      "sam_rate": 0.384,
+      "median_ticket": 2500,
+      "avg_batch": 25
+     },
+     "C": {
+      "name": "Software and Technical Training",
+      "tam": {
+       "low": 18,
+       "base": 28,
+       "high": 42
+      },
+      "sam": {
+       "low": 5.89,
+       "base": 9.16,
+       "high": 13.74
+      },
+      "sam_rate": 0.3272,
+      "median_ticket": 10000,
+      "avg_batch": 20
+     },
+     "D": {
+      "name": "Lifestyle and Personal Dev",
+      "tam": {
+       "low": 25,
+       "base": 38,
+       "high": 55
+      },
+      "sam": {
+       "low": 6.91,
+       "base": 10.5,
+       "high": 15.19
+      },
+      "sam_rate": 0.2762,
+      "median_ticket": 1200,
+      "avg_batch": 12
+     },
+     "E": {
+      "name": "Niche Skill-Based",
+      "tam": {
+       "low": 6,
+       "base": 10,
+       "high": 15
+      },
+      "sam": {
+       "low": 2.24,
+       "base": 3.74,
+       "high": 5.61
+      },
+      "sam_rate": 0.374,
+      "median_ticket": 2000,
+      "avg_batch": 15
+     }
+    },
+    "tam_total": {
+     "low": 99,
+     "base": 155,
+     "high": 230
+    },
+    "sam_total": {
+     "low": 32.06,
+     "base": 50.37,
+     "high": 74.9
+    },
+    "organisers": {
+     "total": [
+      500,
+      800,
+      1300
+     ],
+     "platform_listed": [
+      180,
+      300,
+      450
+     ],
+     "accessible": [
+      220,
+      350,
+      580
+     ],
+     "independent": [
+      320,
+      500,
+      850
+     ]
+    },
+    "broader_events_gmv_cr": [
+     175,
+     255,
+     350
+    ]
+   },
+   "kochi": {
+    "name": "Kochi",
+    "pop_m": 2.1,
+    "categories": {
+     "A": {
+      "name": "Arts, Crafts and Creative",
+      "tam": {
+       "low": 1.5,
+       "base": 2.8,
+       "high": 5.0
+      },
+      "sam": {
+       "low": 0.43,
+       "base": 0.8,
+       "high": 1.42
+      },
+      "sam_rate": 0.285,
+      "median_ticket": 799,
+      "avg_batch": 12
+     },
+     "B": {
+      "name": "Professional Masterclasses",
+      "tam": {
+       "low": 2.0,
+       "base": 3.5,
+       "high": 6.0
+      },
+      "sam": {
+       "low": 0.77,
+       "base": 1.34,
+       "high": 2.3
+      },
+      "sam_rate": 0.384,
+      "median_ticket": 2000,
+      "avg_batch": 50
+     },
+     "C": {
+      "name": "Software and Technical Training",
+      "tam": {
+       "low": 1.0,
+       "base": 1.8,
+       "high": 3.0
+      },
+      "sam": {
+       "low": 0.33,
+       "base": 0.59,
+       "high": 0.98
+      },
+      "sam_rate": 0.3272,
+      "median_ticket": 5000,
+      "avg_batch": 15
+     },
+     "D": {
+      "name": "Lifestyle and Personal Dev",
+      "tam": {
+       "low": 2.5,
+       "base": 4.5,
+       "high": 8.0
+      },
+      "sam": {
+       "low": 0.69,
+       "base": 1.24,
+       "high": 2.21
+      },
+      "sam_rate": 0.2762,
+      "median_ticket": 600,
+      "avg_batch": 15
+     },
+     "E": {
+      "name": "Niche Skill-Based",
+      "tam": {
+       "low": 0.5,
+       "base": 1.4,
+       "high": 2.0
+      },
+      "sam": {
+       "low": 0.19,
+       "base": 0.52,
+       "high": 0.75
+      },
+      "sam_rate": 0.374,
+      "median_ticket": 1500,
+      "avg_batch": 10
+     }
+    },
+    "tam_total": {
+     "low": 7.5,
+     "base": 14.0,
+     "high": 24.0
+    },
+    "sam_total": {
+     "low": 2.4099999999999997,
+     "base": 4.49,
+     "high": 7.659999999999999
+    },
+    "organisers": {
+     "total": [
+      40,
+      60,
+      100
+     ],
+     "platform_listed": [
+      15,
+      25,
+      40
+     ],
+     "accessible": [
+      13,
+      20,
+      33
+     ],
+     "independent": [
+      25,
+      35,
+      60
+     ]
+    },
+    "broader_events_gmv_cr": [
+     25,
+     42,
+     65
+    ]
+   }
+  }
+ },
+ "som_scenarios": {
+  "conservative": {
+   "label": "Conservative",
+   "params": {
+    "adoption_pct": 0.1,
+    "events_per_org_yr": 2,
+    "avg_ticket_price": null,
+    "cofee_txn_share": 0.6,
+    "retention_yr2": 0.5,
+    "retention_yr3": 0.4,
+    "new_cities_yr2": 0,
+    "new_cities_yr3": 1,
+    "price_discount": 0.85
+   },
+   "years": [
+    {
+     "year": 1,
+     "cities": {
+      "bengaluru": {
+       "active": false
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": false
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 1,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 679,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 1,
+         "events": 2,
+         "tickets": 60,
+         "avg_price": 1700,
+         "gmv_cr": 0.01,
+         "revenue_lakh": 0.06,
+         "contribution_lakh": 0.05
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 4250,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 1,
+         "events": 2,
+         "tickets": 18,
+         "avg_price": 510,
+         "gmv_cr": 0.001,
+         "revenue_lakh": 0.01,
+         "contribution_lakh": 0.0
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 1275,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        }
+       },
+       "gmv_cr": 0.01
+      }
+     },
+     "totals": {
+      "active_cities": 1,
+      "organisers_active": 2,
+      "total_tickets": 78,
+      "gmv_cr": 0.01,
+      "gross_revenue_lakh": 0.07,
+      "contribution_lakh": 0.06,
+      "fixed_costs_lakh": 17.5,
+      "marketing_lakh": 0.72,
+      "operating_profit_lakh": -18.16
+     }
+    },
+    {
+     "year": 2,
+     "cities": {
+      "bengaluru": {
+       "active": false
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": false
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 679,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 2,
+         "events": 4,
+         "tickets": 120,
+         "avg_price": 1700,
+         "gmv_cr": 0.02,
+         "revenue_lakh": 0.12,
+         "contribution_lakh": 0.11
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 4250,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 2,
+         "events": 4,
+         "tickets": 36,
+         "avg_price": 510,
+         "gmv_cr": 0.002,
+         "revenue_lakh": 0.01,
+         "contribution_lakh": 0.01
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 1275,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        }
+       },
+       "gmv_cr": 0.02
+      }
+     },
+     "totals": {
+      "active_cities": 1,
+      "organisers_active": 4,
+      "total_tickets": 156,
+      "gmv_cr": 0.02,
+      "gross_revenue_lakh": 0.13,
+      "contribution_lakh": 0.12,
+      "fixed_costs_lakh": 17.5,
+      "marketing_lakh": 0.72,
+      "operating_profit_lakh": -18.1
+     }
+    },
+    {
+     "year": 3,
+     "cities": {
+      "bengaluru": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 14,
+         "events": 28,
+         "tickets": 202,
+         "avg_price": 764,
+         "gmv_cr": 0.015,
+         "revenue_lakh": 0.09,
+         "contribution_lakh": 0.08
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 33,
+         "events": 66,
+         "tickets": 1188,
+         "avg_price": 2550,
+         "gmv_cr": 0.303,
+         "revenue_lakh": 1.82,
+         "contribution_lakh": 1.64
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 12,
+         "events": 24,
+         "tickets": 288,
+         "avg_price": 8500,
+         "gmv_cr": 0.245,
+         "revenue_lakh": 1.47,
+         "contribution_lakh": 1.34
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 20,
+         "events": 40,
+         "tickets": 360,
+         "avg_price": 1275,
+         "gmv_cr": 0.046,
+         "revenue_lakh": 0.28,
+         "contribution_lakh": 0.24
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 4,
+         "events": 8,
+         "tickets": 72,
+         "avg_price": 1700,
+         "gmv_cr": 0.012,
+         "revenue_lakh": 0.07,
+         "contribution_lakh": 0.07
+        }
+       },
+       "gmv_cr": 0.62
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": false
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 3,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 679,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 2,
+         "events": 4,
+         "tickets": 120,
+         "avg_price": 1700,
+         "gmv_cr": 0.02,
+         "revenue_lakh": 0.12,
+         "contribution_lakh": 0.11
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 4250,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 2,
+         "events": 4,
+         "tickets": 36,
+         "avg_price": 510,
+         "gmv_cr": 0.002,
+         "revenue_lakh": 0.01,
+         "contribution_lakh": 0.01
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 0,
+         "events": 0,
+         "tickets": 0,
+         "avg_price": 1275,
+         "gmv_cr": 0.0,
+         "revenue_lakh": 0.0,
+         "contribution_lakh": 0.0
+        }
+       },
+       "gmv_cr": 0.02
+      }
+     },
+     "totals": {
+      "active_cities": 2,
+      "organisers_active": 87,
+      "total_tickets": 2266,
+      "gmv_cr": 0.64,
+      "gross_revenue_lakh": 3.86,
+      "contribution_lakh": 3.5,
+      "fixed_costs_lakh": 27.5,
+      "marketing_lakh": 1.44,
+      "operating_profit_lakh": -25.44
+     }
+    }
+   ],
+   "cumulative_profit_lakh": -61.7
+  },
+  "base": {
+   "label": "Base Case",
+   "params": {
+    "adoption_pct": 0.25,
+    "events_per_org_yr": 4,
+    "avg_ticket_price": null,
+    "cofee_txn_share": 0.75,
+    "retention_yr2": 0.65,
+    "retention_yr3": 0.55,
+    "new_cities_yr2": 1,
+    "new_cities_yr3": 2,
+    "price_discount": 1.0
+   },
+   "years": [
+    {
+     "year": 1,
+     "cities": {
+      "bengaluru": {
+       "active": false
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": false
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 1,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 1,
+         "events": 4,
+         "tickets": 36,
+         "avg_price": 799,
+         "gmv_cr": 0.003,
+         "revenue_lakh": 0.02,
+         "contribution_lakh": 0.02
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 1,
+         "events": 4,
+         "tickets": 150,
+         "avg_price": 2000,
+         "gmv_cr": 0.03,
+         "revenue_lakh": 0.18,
+         "contribution_lakh": 0.16
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 1,
+         "events": 4,
+         "tickets": 45,
+         "avg_price": 5000,
+         "gmv_cr": 0.022,
+         "revenue_lakh": 0.14,
+         "contribution_lakh": 0.12
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 1,
+         "events": 4,
+         "tickets": 45,
+         "avg_price": 600,
+         "gmv_cr": 0.003,
+         "revenue_lakh": 0.02,
+         "contribution_lakh": 0.01
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 1,
+         "events": 4,
+         "tickets": 30,
+         "avg_price": 1500,
+         "gmv_cr": 0.004,
+         "revenue_lakh": 0.03,
+         "contribution_lakh": 0.02
+        }
+       },
+       "gmv_cr": 0.06
+      }
+     },
+     "totals": {
+      "active_cities": 1,
+      "organisers_active": 5,
+      "total_tickets": 306,
+      "gmv_cr": 0.06,
+      "gross_revenue_lakh": 0.38,
+      "contribution_lakh": 0.34,
+      "fixed_costs_lakh": 17.5,
+      "marketing_lakh": 0.72,
+      "operating_profit_lakh": -17.88
+     }
+    },
+    {
+     "year": 2,
+     "cities": {
+      "bengaluru": {
+       "active": true,
+       "years_active": 1,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 22,
+         "events": 88,
+         "tickets": 792,
+         "avg_price": 899,
+         "gmv_cr": 0.071,
+         "revenue_lakh": 0.43,
+         "contribution_lakh": 0.37
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 56,
+         "events": 224,
+         "tickets": 5040,
+         "avg_price": 3000,
+         "gmv_cr": 1.512,
+         "revenue_lakh": 9.07,
+         "contribution_lakh": 8.22
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 21,
+         "events": 84,
+         "tickets": 1260,
+         "avg_price": 10000,
+         "gmv_cr": 1.26,
+         "revenue_lakh": 7.56,
+         "contribution_lakh": 6.92
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 32,
+         "events": 128,
+         "tickets": 1440,
+         "avg_price": 1500,
+         "gmv_cr": 0.216,
+         "revenue_lakh": 1.3,
+         "contribution_lakh": 1.16
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 7,
+         "events": 28,
+         "tickets": 315,
+         "avg_price": 2000,
+         "gmv_cr": 0.063,
+         "revenue_lakh": 0.38,
+         "contribution_lakh": 0.34
+        }
+       },
+       "gmv_cr": 3.12
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": false
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 72,
+         "avg_price": 799,
+         "gmv_cr": 0.006,
+         "revenue_lakh": 0.03,
+         "contribution_lakh": 0.03
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 300,
+         "avg_price": 2000,
+         "gmv_cr": 0.06,
+         "revenue_lakh": 0.36,
+         "contribution_lakh": 0.32
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 90,
+         "avg_price": 5000,
+         "gmv_cr": 0.045,
+         "revenue_lakh": 0.27,
+         "contribution_lakh": 0.25
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 90,
+         "avg_price": 600,
+         "gmv_cr": 0.005,
+         "revenue_lakh": 0.03,
+         "contribution_lakh": 0.03
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 60,
+         "avg_price": 1500,
+         "gmv_cr": 0.009,
+         "revenue_lakh": 0.05,
+         "contribution_lakh": 0.05
+        }
+       },
+       "gmv_cr": 0.13
+      }
+     },
+     "totals": {
+      "active_cities": 2,
+      "organisers_active": 148,
+      "total_tickets": 9459,
+      "gmv_cr": 3.25,
+      "gross_revenue_lakh": 19.48,
+      "contribution_lakh": 17.69,
+      "fixed_costs_lakh": 27.5,
+      "marketing_lakh": 1.44,
+      "operating_profit_lakh": -11.25
+     }
+    },
+    {
+     "year": 3,
+     "cities": {
+      "bengaluru": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 36,
+         "events": 144,
+         "tickets": 1296,
+         "avg_price": 899,
+         "gmv_cr": 0.117,
+         "revenue_lakh": 0.7,
+         "contribution_lakh": 0.61
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 92,
+         "events": 368,
+         "tickets": 8280,
+         "avg_price": 3000,
+         "gmv_cr": 2.484,
+         "revenue_lakh": 14.9,
+         "contribution_lakh": 13.5
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 35,
+         "events": 140,
+         "tickets": 2100,
+         "avg_price": 10000,
+         "gmv_cr": 2.1,
+         "revenue_lakh": 12.6,
+         "contribution_lakh": 11.53
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 53,
+         "events": 212,
+         "tickets": 2385,
+         "avg_price": 1500,
+         "gmv_cr": 0.358,
+         "revenue_lakh": 2.15,
+         "contribution_lakh": 1.92
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 12,
+         "events": 48,
+         "tickets": 540,
+         "avg_price": 2000,
+         "gmv_cr": 0.108,
+         "revenue_lakh": 0.65,
+         "contribution_lakh": 0.58
+        }
+       },
+       "gmv_cr": 5.17
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 28,
+         "events": 112,
+         "tickets": 840,
+         "avg_price": 799,
+         "gmv_cr": 0.067,
+         "revenue_lakh": 0.4,
+         "contribution_lakh": 0.35
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 50,
+         "events": 200,
+         "tickets": 3750,
+         "avg_price": 2500,
+         "gmv_cr": 0.938,
+         "revenue_lakh": 5.62,
+         "contribution_lakh": 5.08
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 26,
+         "events": 104,
+         "tickets": 1560,
+         "avg_price": 10000,
+         "gmv_cr": 1.56,
+         "revenue_lakh": 9.36,
+         "contribution_lakh": 8.56
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 30,
+         "events": 120,
+         "tickets": 1080,
+         "avg_price": 1200,
+         "gmv_cr": 0.13,
+         "revenue_lakh": 0.78,
+         "contribution_lakh": 0.69
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 10,
+         "events": 40,
+         "tickets": 450,
+         "avg_price": 2000,
+         "gmv_cr": 0.09,
+         "revenue_lakh": 0.54,
+         "contribution_lakh": 0.49
+        }
+       },
+       "gmv_cr": 2.78
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 3,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 72,
+         "avg_price": 799,
+         "gmv_cr": 0.006,
+         "revenue_lakh": 0.03,
+         "contribution_lakh": 0.03
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 300,
+         "avg_price": 2000,
+         "gmv_cr": 0.06,
+         "revenue_lakh": 0.36,
+         "contribution_lakh": 0.32
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 90,
+         "avg_price": 5000,
+         "gmv_cr": 0.045,
+         "revenue_lakh": 0.27,
+         "contribution_lakh": 0.25
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 90,
+         "avg_price": 600,
+         "gmv_cr": 0.005,
+         "revenue_lakh": 0.03,
+         "contribution_lakh": 0.03
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 2,
+         "events": 8,
+         "tickets": 60,
+         "avg_price": 1500,
+         "gmv_cr": 0.009,
+         "revenue_lakh": 0.05,
+         "contribution_lakh": 0.05
+        }
+       },
+       "gmv_cr": 0.13
+      }
+     },
+     "totals": {
+      "active_cities": 3,
+      "organisers_active": 382,
+      "total_tickets": 22893,
+      "gmv_cr": 8.08,
+      "gross_revenue_lakh": 48.45,
+      "contribution_lakh": 44.0,
+      "fixed_costs_lakh": 37.5,
+      "marketing_lakh": 2.16,
+      "operating_profit_lakh": 4.34
+     }
+    }
+   ],
+   "cumulative_profit_lakh": -24.79
+  },
+  "optimistic": {
+   "label": "Optimistic",
+   "params": {
+    "adoption_pct": 0.4,
+    "events_per_org_yr": 6,
+    "avg_ticket_price": null,
+    "cofee_txn_share": 0.85,
+    "retention_yr2": 0.75,
+    "retention_yr3": 0.65,
+    "new_cities_yr2": 2,
+    "new_cities_yr3": 3,
+    "price_discount": 1.1
+   },
+   "years": [
+    {
+     "year": 1,
+     "cities": {
+      "bengaluru": {
+       "active": false
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": false
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 1,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 1,
+         "events": 6,
+         "tickets": 61,
+         "avg_price": 879,
+         "gmv_cr": 0.005,
+         "revenue_lakh": 0.03,
+         "contribution_lakh": 0.03
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 510,
+         "avg_price": 2200,
+         "gmv_cr": 0.112,
+         "revenue_lakh": 0.67,
+         "contribution_lakh": 0.61
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 1,
+         "events": 6,
+         "tickets": 76,
+         "avg_price": 5500,
+         "gmv_cr": 0.042,
+         "revenue_lakh": 0.25,
+         "contribution_lakh": 0.23
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 153,
+         "avg_price": 660,
+         "gmv_cr": 0.01,
+         "revenue_lakh": 0.06,
+         "contribution_lakh": 0.05
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 1,
+         "events": 6,
+         "tickets": 51,
+         "avg_price": 1650,
+         "gmv_cr": 0.008,
+         "revenue_lakh": 0.05,
+         "contribution_lakh": 0.05
+        }
+       },
+       "gmv_cr": 0.18
+      }
+     },
+     "totals": {
+      "active_cities": 1,
+      "organisers_active": 7,
+      "total_tickets": 852,
+      "gmv_cr": 0.18,
+      "gross_revenue_lakh": 1.07,
+      "contribution_lakh": 0.96,
+      "fixed_costs_lakh": 17.5,
+      "marketing_lakh": 0.72,
+      "operating_profit_lakh": -17.26
+     }
+    },
+    {
+     "year": 2,
+     "cities": {
+      "bengaluru": {
+       "active": true,
+       "years_active": 1,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 35,
+         "events": 210,
+         "tickets": 2142,
+         "avg_price": 989,
+         "gmv_cr": 0.212,
+         "revenue_lakh": 1.27,
+         "contribution_lakh": 1.12
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 90,
+         "events": 540,
+         "tickets": 13770,
+         "avg_price": 3300,
+         "gmv_cr": 4.544,
+         "revenue_lakh": 27.26,
+         "contribution_lakh": 24.74
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 33,
+         "events": 198,
+         "tickets": 3366,
+         "avg_price": 11000,
+         "gmv_cr": 3.703,
+         "revenue_lakh": 22.22,
+         "contribution_lakh": 20.33
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 51,
+         "events": 306,
+         "tickets": 3902,
+         "avg_price": 1650,
+         "gmv_cr": 0.644,
+         "revenue_lakh": 3.86,
+         "contribution_lakh": 3.46
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 11,
+         "events": 66,
+         "tickets": 842,
+         "avg_price": 2200,
+         "gmv_cr": 0.185,
+         "revenue_lakh": 1.11,
+         "contribution_lakh": 1.0
+        }
+       },
+       "gmv_cr": 9.29
+      },
+      "mumbai": {
+       "active": false
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": true,
+       "years_active": 1,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 27,
+         "events": 162,
+         "tickets": 1377,
+         "avg_price": 879,
+         "gmv_cr": 0.121,
+         "revenue_lakh": 0.73,
+         "contribution_lakh": 0.64
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 48,
+         "events": 288,
+         "tickets": 6120,
+         "avg_price": 2750,
+         "gmv_cr": 1.683,
+         "revenue_lakh": 10.1,
+         "contribution_lakh": 9.14
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 25,
+         "events": 150,
+         "tickets": 2550,
+         "avg_price": 11000,
+         "gmv_cr": 2.805,
+         "revenue_lakh": 16.83,
+         "contribution_lakh": 15.4
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 29,
+         "events": 174,
+         "tickets": 1775,
+         "avg_price": 1320,
+         "gmv_cr": 0.234,
+         "revenue_lakh": 1.41,
+         "contribution_lakh": 1.25
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 10,
+         "events": 60,
+         "tickets": 765,
+         "avg_price": 2200,
+         "gmv_cr": 0.168,
+         "revenue_lakh": 1.01,
+         "contribution_lakh": 0.91
+        }
+       },
+       "gmv_cr": 5.01
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 122,
+         "avg_price": 879,
+         "gmv_cr": 0.011,
+         "revenue_lakh": 0.06,
+         "contribution_lakh": 0.06
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 4,
+         "events": 24,
+         "tickets": 1020,
+         "avg_price": 2200,
+         "gmv_cr": 0.224,
+         "revenue_lakh": 1.35,
+         "contribution_lakh": 1.21
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 153,
+         "avg_price": 5500,
+         "gmv_cr": 0.084,
+         "revenue_lakh": 0.5,
+         "contribution_lakh": 0.46
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 4,
+         "events": 24,
+         "tickets": 306,
+         "avg_price": 660,
+         "gmv_cr": 0.02,
+         "revenue_lakh": 0.12,
+         "contribution_lakh": 0.1
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 102,
+         "avg_price": 1650,
+         "gmv_cr": 0.017,
+         "revenue_lakh": 0.1,
+         "contribution_lakh": 0.09
+        }
+       },
+       "gmv_cr": 0.36
+      }
+     },
+     "totals": {
+      "active_cities": 3,
+      "organisers_active": 373,
+      "total_tickets": 38311,
+      "gmv_cr": 14.66,
+      "gross_revenue_lakh": 87.93,
+      "contribution_lakh": 79.92,
+      "fixed_costs_lakh": 37.5,
+      "marketing_lakh": 2.16,
+      "operating_profit_lakh": 40.26
+     }
+    },
+    {
+     "year": 3,
+     "cities": {
+      "bengaluru": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 61,
+         "events": 366,
+         "tickets": 3733,
+         "avg_price": 989,
+         "gmv_cr": 0.369,
+         "revenue_lakh": 2.21,
+         "contribution_lakh": 1.95
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 158,
+         "events": 948,
+         "tickets": 24174,
+         "avg_price": 3300,
+         "gmv_cr": 7.977,
+         "revenue_lakh": 47.86,
+         "contribution_lakh": 43.43
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 58,
+         "events": 348,
+         "tickets": 5916,
+         "avg_price": 11000,
+         "gmv_cr": 6.508,
+         "revenue_lakh": 39.05,
+         "contribution_lakh": 35.74
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 89,
+         "events": 534,
+         "tickets": 6808,
+         "avg_price": 1650,
+         "gmv_cr": 1.123,
+         "revenue_lakh": 6.74,
+         "contribution_lakh": 6.04
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 19,
+         "events": 114,
+         "tickets": 1454,
+         "avg_price": 2200,
+         "gmv_cr": 0.32,
+         "revenue_lakh": 1.92,
+         "contribution_lakh": 1.73
+        }
+       },
+       "gmv_cr": 16.3
+      },
+      "mumbai": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 103,
+         "events": 618,
+         "tickets": 6304,
+         "avg_price": 1099,
+         "gmv_cr": 0.693,
+         "revenue_lakh": 4.16,
+         "contribution_lakh": 3.68
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 152,
+         "events": 912,
+         "tickets": 19380,
+         "avg_price": 3850,
+         "gmv_cr": 7.461,
+         "revenue_lakh": 44.77,
+         "contribution_lakh": 40.69
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 38,
+         "events": 228,
+         "tickets": 3876,
+         "avg_price": 8800,
+         "gmv_cr": 3.411,
+         "revenue_lakh": 20.47,
+         "contribution_lakh": 18.71
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 102,
+         "events": 612,
+         "tickets": 7803,
+         "avg_price": 1980,
+         "gmv_cr": 1.545,
+         "revenue_lakh": 9.27,
+         "contribution_lakh": 8.34
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 24,
+         "events": 144,
+         "tickets": 1836,
+         "avg_price": 2750,
+         "gmv_cr": 0.505,
+         "revenue_lakh": 3.03,
+         "contribution_lakh": 2.74
+        }
+       },
+       "gmv_cr": 13.61
+      },
+      "delhi_ncr": {
+       "active": false
+      },
+      "hyderabad": {
+       "active": true,
+       "years_active": 2,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 47,
+         "events": 282,
+         "tickets": 2397,
+         "avg_price": 879,
+         "gmv_cr": 0.211,
+         "revenue_lakh": 1.26,
+         "contribution_lakh": 1.11
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 84,
+         "events": 504,
+         "tickets": 10710,
+         "avg_price": 2750,
+         "gmv_cr": 2.945,
+         "revenue_lakh": 17.67,
+         "contribution_lakh": 15.99
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 44,
+         "events": 264,
+         "tickets": 4488,
+         "avg_price": 11000,
+         "gmv_cr": 4.937,
+         "revenue_lakh": 29.62,
+         "contribution_lakh": 27.11
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 51,
+         "events": 306,
+         "tickets": 3121,
+         "avg_price": 1320,
+         "gmv_cr": 0.412,
+         "revenue_lakh": 2.47,
+         "contribution_lakh": 2.2
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 18,
+         "events": 108,
+         "tickets": 1377,
+         "avg_price": 2200,
+         "gmv_cr": 0.303,
+         "revenue_lakh": 1.82,
+         "contribution_lakh": 1.64
+        }
+       },
+       "gmv_cr": 8.81
+      },
+      "kochi": {
+       "active": true,
+       "years_active": 3,
+       "categories": {
+        "A": {
+         "name": "Arts, Crafts and Creative",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 122,
+         "avg_price": 879,
+         "gmv_cr": 0.011,
+         "revenue_lakh": 0.06,
+         "contribution_lakh": 0.06
+        },
+        "B": {
+         "name": "Professional Masterclasses",
+         "organisers_active": 5,
+         "events": 30,
+         "tickets": 1275,
+         "avg_price": 2200,
+         "gmv_cr": 0.281,
+         "revenue_lakh": 1.68,
+         "contribution_lakh": 1.52
+        },
+        "C": {
+         "name": "Software and Technical Training",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 153,
+         "avg_price": 5500,
+         "gmv_cr": 0.084,
+         "revenue_lakh": 0.5,
+         "contribution_lakh": 0.46
+        },
+        "D": {
+         "name": "Lifestyle and Personal Dev",
+         "organisers_active": 5,
+         "events": 30,
+         "tickets": 382,
+         "avg_price": 660,
+         "gmv_cr": 0.025,
+         "revenue_lakh": 0.15,
+         "contribution_lakh": 0.13
+        },
+        "E": {
+         "name": "Niche Skill-Based",
+         "organisers_active": 2,
+         "events": 12,
+         "tickets": 102,
+         "avg_price": 1650,
+         "gmv_cr": 0.017,
+         "revenue_lakh": 0.1,
+         "contribution_lakh": 0.09
+        }
+       },
+       "gmv_cr": 0.42
+      }
+     },
+     "totals": {
+      "active_cities": 4,
+      "organisers_active": 1064,
+      "total_tickets": 105412,
+      "gmv_cr": 39.14,
+      "gross_revenue_lakh": 234.82,
+      "contribution_lakh": 213.35,
+      "fixed_costs_lakh": 47.5,
+      "marketing_lakh": 2.88,
+      "operating_profit_lakh": 162.97
+     }
+    }
+   ],
+   "cumulative_profit_lakh": 185.97
+  }
+ },
+ "unit_economics": {
+  "pricing": {
+   "organiser_fee_pct": 3.0,
+   "buyer_fee_pct": 3.0,
+   "total_fee_pct": 6.0,
+   "gst_on_fees": 0.18,
+   "gst_inclusive": false
+  },
+  "costs": {
+   "blended_mdr_pct": 0.355,
+   "pa_cost_per_order": 1.0,
+   "tickets_per_order": 1.5,
+   "refund_rate_pct": 2.0,
+   "chargeback_rate_pct": 0.3,
+   "chargeback_cost": 300,
+   "card_share": 0.17,
+   "support_per_ticket": 1.5
+  },
+  "waterfalls": {
+   "rs_500": {
+    "price": 500,
+    "org_fee": 15.0,
+    "buyer_fee": 15.0,
+    "gross_rev": 30.0,
+    "processing": 1.84,
+    "pa": 0.67,
+    "refund_provision": 0.6,
+    "chargeback": 0.1,
+    "support": 1.5,
+    "contribution": 25.29,
+    "contribution_pct": 5.059,
+    "buyer_pays_total": 517.7,
+    "organiser_cost_incl_gst": 17.7,
+    "take_rate_pct": 6.0
+   },
+   "rs_1000": {
+    "price": 1000,
+    "org_fee": 30.0,
+    "buyer_fee": 30.0,
+    "gross_rev": 60.0,
+    "processing": 3.68,
+    "pa": 0.67,
+    "refund_provision": 1.2,
+    "chargeback": 0.1,
+    "support": 1.5,
+    "contribution": 52.86,
+    "contribution_pct": 5.286,
+    "buyer_pays_total": 1035.4,
+    "organiser_cost_incl_gst": 35.4,
+    "take_rate_pct": 6.0
+   },
+   "rs_2000": {
+    "price": 2000,
+    "org_fee": 60.0,
+    "buyer_fee": 60.0,
+    "gross_rev": 120.0,
+    "processing": 7.35,
+    "pa": 0.67,
+    "refund_provision": 2.4,
+    "chargeback": 0.1,
+    "support": 1.5,
+    "contribution": 107.98,
+    "contribution_pct": 5.399,
+    "buyer_pays_total": 2070.8,
+    "organiser_cost_incl_gst": 70.8,
+    "take_rate_pct": 6.0
+   },
+   "rs_5000": {
+    "price": 5000,
+    "org_fee": 150.0,
+    "buyer_fee": 150.0,
+    "gross_rev": 300.0,
+    "processing": 18.38,
+    "pa": 0.67,
+    "refund_provision": 6.0,
+    "chargeback": 0.1,
+    "support": 1.5,
+    "contribution": 273.35,
+    "contribution_pct": 5.467,
+    "buyer_pays_total": 5177.0,
+    "organiser_cost_incl_gst": 177.0,
+    "take_rate_pct": 6.0
+   },
+   "rs_10000": {
+    "price": 10000,
+    "org_fee": 300.0,
+    "buyer_fee": 300.0,
+    "gross_rev": 600.0,
+    "processing": 36.76,
+    "pa": 0.67,
+    "refund_provision": 12.0,
+    "chargeback": 0.1,
+    "support": 1.5,
+    "contribution": 548.97,
+    "contribution_pct": 5.49,
+    "buyer_pays_total": 10354.0,
+    "organiser_cost_incl_gst": 354.0,
+    "take_rate_pct": 6.0
+   }
+  }
+ },
+ "pricing_comparison": {
+  "cofee_6pct": {
+   "organiser_cost": 35.4,
+   "buyer_extra": 35.4,
+   "total_platform_take": 60.0,
+   "cofee_contribution": 52.86
+  },
+  "competitors": [
+   {
+    "name": "BookMyShow / District",
+    "organiser_cost_range": "Rs 94-142 (8-12% + GST)",
+    "buyer_fee": "Variable convenience fee (undisclosed)",
+    "total_take_est": "9-15%",
+    "source": "PF-01, PF-02"
+   },
+   {
+    "name": "KonfHub Lite (UPI only)",
+    "organiser_cost": "Rs 29.50 (2.5% + GST)",
+    "buyer_fee": "None",
+    "total_take": "2.95%",
+    "source": "PF-03"
+   },
+   {
+    "name": "KonfHub Silver",
+    "organiser_cost": "Rs 44.25 (3.75% + GST)",
+    "buyer_fee": "None",
+    "total_take": "4.43%",
+    "source": "PF-04"
+   },
+   {
+    "name": "TicketCookie (Kerala)",
+    "organiser_cost": "Unknown",
+    "buyer_fee": "Rs 30 (3%)",
+    "total_take": "3%+ (organiser fee unknown)",
+    "source": "PF-05"
+   },
+   {
+    "name": "Tikkl India",
+    "organiser_cost": "Rs 80 (8%) + Rs 23.60 PG (2%+GST)",
+    "buyer_fee": "None",
+    "total_take": "10.36%",
+    "source": "PF-06"
+   },
+   {
+    "name": "Cashfree pages (promo)",
+    "organiser_cost": "Rs 0 (until Mar 2027, first Rs 20L)",
+    "buyer_fee": "None",
+    "total_take": "0%",
+    "source": "PF-07"
+   },
+   {
+    "name": "Razorpay pages",
+    "organiser_cost": "Rs 23.60 (2% + GST)",
+    "buyer_fee": "None",
+    "total_take": "2.36%",
+    "source": "PF-08"
+   },
+   {
+    "name": "DIY: UPI + Google Form",
+    "organiser_cost": "Rs 0",
+    "buyer_fee": "None",
+    "total_take": "0%",
+    "source": "diy"
+   }
+  ],
+  "cofee_positioning": "COFEE's 6% total (3+3) is below BMS/District (9-15%) and Tikkl (10.4%), roughly in line with KonfHub Silver (4.4%), and above payment-link alternatives (0-2.4%). The buyer-side 3% fee matches TicketCookie's rate."
+ },
+ "fixed_costs": {
+  "single_city_lean": {
+   "label": "Single-city lean team",
+   "total_lakh": 17.5,
+   "breakdown": [
+    [
+     "Sales executive (1 dedicated)",
+     4.9
+    ],
+    [
+     "Support & ops (0.5 FTE shared)",
+     1.6
+    ],
+    [
+     "Marketing (0.3 FTE shared)",
+     2.6
+    ],
+    [
+     "Engineering maintenance (0.25 FTE)",
+     3.0
+    ],
+    [
+     "Tools, WhatsApp/SMS, infra",
+     2.0
+    ],
+    [
+     "Marketing budget",
+     2.0
+    ],
+    [
+     "Travel and misc",
+     1.4
+    ]
+   ]
+  },
+  "per_additional_city": {
+   "label": "Incremental cost per additional city",
+   "total_lakh": 10.0,
+   "breakdown": [
+    [
+     "Sales executive (1)",
+     4.9
+    ],
+    [
+     "Marketing budget (city)",
+     2.0
+    ],
+    [
+     "Support increment",
+     1.5
+    ],
+    [
+     "Travel",
+     1.6
+    ]
+   ]
+  },
+  "full_team": {
+   "label": "Full dedicated team (HQ + multi-city)",
+   "total_lakh": 55.0,
+   "breakdown": [
+    [
+     "Business lead / GM",
+     18.0
+    ],
+    [
+     "Sales executives (3)",
+     14.7
+    ],
+    [
+     "Key account manager",
+     6.6
+    ],
+    [
+     "Support & ops executive",
+     3.2
+    ],
+    [
+     "Marketing manager",
+     8.8
+    ],
+    [
+     "Engineering maintenance (0.5 FTE)",
+     6.0
+    ],
+    [
+     "Tools and infra",
+     3.0
+    ],
+    [
+     "Marketing budget",
+     12.0
+    ],
+    [
+     "Office, travel, misc",
+     3.0
+    ]
+   ]
+  }
+ },
+ "sensitivity": {
+  "base_price": 1200,
+  "base_be_cr": 3.42,
+  "rows": [
+   {
+    "name": "Total fee: 4% vs 8%",
+    "worse_be_cr": 5.41,
+    "better_be_cr": 2.5
+   },
+   {
+    "name": "Fixed costs: +50% vs -30%",
+    "worse_be_cr": 5.07,
+    "better_be_cr": 2.44
+   },
+   {
+    "name": "Refund rate: 5% vs 0.5%",
+    "worse_be_cr": 3.54,
+    "better_be_cr": 3.37
+   },
+   {
+    "name": "Average ticket: Rs 700 vs Rs 2,000",
+    "worse_be_cr": 3.51,
+    "better_be_cr": 3.37
+   },
+   {
+    "name": "UPI MDR 0.4% on >Rs 2K orders (on vs off)",
+    "worse_be_cr": 3.53,
+    "better_be_cr": 3.42
+   },
+   {
+    "name": "Organiser adoption: 10% vs 40%",
+    "worse_be_cr": 3.42,
+    "better_be_cr": 3.42
+   }
+  ]
+ },
+ "risks": [
+  {
+   "id": "R1",
+   "category": "Market accessibility",
+   "risk": "Most of the market is controlled by established platforms (District/BMS) or is invisible (Instagram/UPI)",
+   "likelihood": "High",
+   "impact": "High",
+   "mitigation": "Target independent/fragmented organisers, not platform-listed ones. Position as checkout tool, not marketplace."
+  },
+  {
+   "id": "R2",
+   "category": "Distribution",
+   "risk": "COFEE does not generate event discovery or audience traffic. Organisers must bring their own audience.",
+   "likelihood": "Certain",
+   "impact": "High",
+   "mitigation": "Price for tools value (registration, payments, check-in), not distribution value. Compete with Razorpay pages, not District."
+  },
+  {
+   "id": "R3",
+   "category": "Switching barriers",
+   "risk": "Organisers on District/BMS get meaningful discovery traffic and may not switch",
+   "likelihood": "High",
+   "impact": "Medium",
+   "mitigation": "Offer parallel use (list on BMS for discovery, use COFEE for own-channel sales). Do not require exclusive adoption."
+  },
+  {
+   "id": "R4",
+   "category": "Pricing",
+   "risk": "Combined 6% fee may face resistance from organisers used to 0% (UPI) or 2% (Razorpay pages)",
+   "likelihood": "Medium",
+   "impact": "High",
+   "mitigation": "Demonstrate value vs DIY (QR tickets, scanning, dashboard, WhatsApp delivery). Offer introductory pricing."
+  },
+  {
+   "id": "R5",
+   "category": "Pricing",
+   "risk": "Buyer-side 3% fee reduces conversion, especially on sub-Rs 500 tickets",
+   "likelihood": "Medium",
+   "impact": "Medium",
+   "mitigation": "A/B test buyer fee in pilot. Consider absorbing buyer fee for sub-Rs 500 events. Evidence: 2% base conversion loss (UE-03)."
+  },
+  {
+   "id": "R6",
+   "category": "Market quality",
+   "risk": "Many identified events are seasonal, one-off, or too small to generate meaningful revenue per organiser",
+   "likelihood": "High",
+   "impact": "Medium",
+   "mitigation": "Focus on recurring organisers (weekly/monthly classes). 10 high-frequency organisers matter more than 100 annual ones."
+  },
+  {
+   "id": "R7",
+   "category": "Competition",
+   "risk": "Cashfree offers 0% platform fee (until Mar 2027). Razorpay pages at 2% + GST. Free alternatives exist.",
+   "likelihood": "Certain",
+   "impact": "High",
+   "mitigation": "Compete on features (ticketing, check-in, attendee management), not price. Payment processing alone is not defensible."
+  },
+  {
+   "id": "R8",
+   "category": "Data reliability",
+   "risk": "TAM estimates rely on off-platform multipliers (2-3x) that are assumed, not measured",
+   "likelihood": "Certain",
+   "impact": "Medium",
+   "mitigation": "Label all multiplier-dependent numbers as estimates. Use SOM (bottom-up from organisers) not TAM for revenue planning."
+  }
+ ]
+}

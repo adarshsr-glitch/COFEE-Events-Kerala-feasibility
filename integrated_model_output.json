@@ -1,0 +1,1501 @@
+{
+  "scenarios": [
+    {
+      "label": "1. PDF Base Case (Kerala events)",
+      "breakeven": 12,
+      "money_back": null,
+      "max_capital_lakh": 14.9,
+      "years": {
+        "y1": {
+          "organisers": 43,
+          "tickets": 8463,
+          "gmv_lakh": 63.0,
+          "keeps_lakh": 3.4,
+          "costs_lakh": 11.4,
+          "profit_lakh": -8.0
+        },
+        "y2": {
+          "organisers": 40,
+          "tickets": 19418,
+          "gmv_lakh": 144.7,
+          "keeps_lakh": 7.8,
+          "costs_lakh": 9.0,
+          "profit_lakh": -1.1
+        },
+        "y3": {
+          "organisers": 37,
+          "tickets": 18524,
+          "gmv_lakh": 138.0,
+          "keeps_lakh": 7.5,
+          "costs_lakh": 8.9,
+          "profit_lakh": -1.4
+        },
+        "y4": {
+          "organisers": 34,
+          "tickets": 17104,
+          "gmv_lakh": 127.4,
+          "keeps_lakh": 6.9,
+          "costs_lakh": 8.8,
+          "profit_lakh": -1.9
+        },
+        "y5": {
+          "organisers": 32,
+          "tickets": 15793,
+          "gmv_lakh": 117.7,
+          "keeps_lakh": 6.4,
+          "costs_lakh": 8.8,
+          "profit_lakh": -2.4
+        }
+      },
+      "monthly": [
+        {
+          "m": 1,
+          "orgs": 0.0,
+          "tix": 0,
+          "keeps": 0,
+          "costs": 109500,
+          "profit": -109500,
+          "cum": -109500
+        },
+        {
+          "m": 2,
+          "orgs": 3.6,
+          "tix": 64,
+          "keeps": 2580,
+          "costs": 96350,
+          "profit": -93770,
+          "cum": -203270
+        },
+        {
+          "m": 3,
+          "orgs": 8.9,
+          "tix": 114,
+          "keeps": 4625,
+          "costs": 106400,
+          "profit": -101775,
+          "cum": -305045
+        },
+        {
+          "m": 4,
+          "orgs": 15.8,
+          "tix": 229,
+          "keeps": 9242,
+          "costs": 108200,
+          "profit": -98958,
+          "cum": -404003
+        },
+        {
+          "m": 5,
+          "orgs": 22.4,
+          "tix": 414,
+          "keeps": 16708,
+          "costs": 91700,
+          "profit": -74992,
+          "cum": -478996
+        },
+        {
+          "m": 6,
+          "orgs": 25.2,
+          "tix": 321,
+          "keeps": 12978,
+          "costs": 96350,
+          "profit": -83372,
+          "cum": -562368
+        },
+        {
+          "m": 7,
+          "orgs": 29.7,
+          "tix": 425,
+          "keeps": 17163,
+          "costs": 106400,
+          "profit": -89237,
+          "cum": -651605
+        },
+        {
+          "m": 8,
+          "orgs": 35.9,
+          "tix": 935,
+          "keeps": 37772,
+          "costs": 86771,
+          "profit": -48999,
+          "cum": -700604
+        },
+        {
+          "m": 9,
+          "orgs": 37.2,
+          "tix": 1250,
+          "keeps": 50515,
+          "costs": 74342,
+          "profit": -23827,
+          "cum": -724431
+        },
+        {
+          "m": 10,
+          "orgs": 36.7,
+          "tix": 1044,
+          "keeps": 42166,
+          "costs": 85333,
+          "profit": -43167,
+          "cum": -767597
+        },
+        {
+          "m": 11,
+          "orgs": 39.0,
+          "tix": 1344,
+          "keeps": 54297,
+          "costs": 96350,
+          "profit": -42053,
+          "cum": -809650
+        },
+        {
+          "m": 12,
+          "orgs": 43.1,
+          "tix": 2323,
+          "keeps": 93848,
+          "costs": 82905,
+          "profit": 10943,
+          "cum": -798707
+        },
+        {
+          "m": 13,
+          "orgs": 43.6,
+          "tix": 1941,
+          "keeps": 78435,
+          "costs": 75081,
+          "profit": 3353,
+          "cum": -795354
+        },
+        {
+          "m": 14,
+          "orgs": 43.2,
+          "tix": 1731,
+          "keeps": 69924,
+          "costs": 74618,
+          "profit": -4694,
+          "cum": -800048
+        },
+        {
+          "m": 15,
+          "orgs": 42.9,
+          "tix": 1310,
+          "keeps": 52939,
+          "costs": 74803,
+          "profit": -21864,
+          "cum": -821912
+        },
+        {
+          "m": 16,
+          "orgs": 42.6,
+          "tix": 1474,
+          "keeps": 59544,
+          "costs": 74763,
+          "profit": -15220,
+          "cum": -837132
+        },
+        {
+          "m": 17,
+          "orgs": 42.3,
+          "tix": 1647,
+          "keeps": 66534,
+          "costs": 74712,
+          "profit": -8178,
+          "cum": -845310
+        },
+        {
+          "m": 18,
+          "orgs": 42.0,
+          "tix": 1004,
+          "keeps": 40552,
+          "costs": 74668,
+          "profit": -34115,
+          "cum": -879425
+        },
+        {
+          "m": 19,
+          "orgs": 41.8,
+          "tix": 1002,
+          "keeps": 40464,
+          "costs": 74624,
+          "profit": -34159,
+          "cum": -913584
+        },
+        {
+          "m": 20,
+          "orgs": 41.5,
+          "tix": 1657,
+          "keeps": 66943,
+          "costs": 74580,
+          "profit": -7636,
+          "cum": -921221
+        },
+        {
+          "m": 21,
+          "orgs": 41.2,
+          "tix": 1975,
+          "keeps": 79791,
+          "costs": 74536,
+          "profit": 5255,
+          "cum": -915966
+        },
+        {
+          "m": 22,
+          "orgs": 40.9,
+          "tix": 1471,
+          "keeps": 59448,
+          "costs": 74493,
+          "profit": -15044,
+          "cum": -931010
+        },
+        {
+          "m": 23,
+          "orgs": 40.7,
+          "tix": 1624,
+          "keeps": 65616,
+          "costs": 74450,
+          "profit": -8833,
+          "cum": -939844
+        },
+        {
+          "m": 24,
+          "orgs": 40.4,
+          "tix": 2581,
+          "keeps": 104291,
+          "costs": 74407,
+          "profit": 29883,
+          "cum": -909960
+        },
+        {
+          "m": 25,
+          "orgs": 40.1,
+          "tix": 2084,
+          "keeps": 84175,
+          "costs": 74365,
+          "profit": 9810,
+          "cum": -900150
+        },
+        {
+          "m": 26,
+          "orgs": 39.9,
+          "tix": 1751,
+          "keeps": 70753,
+          "costs": 74322,
+          "profit": -3570,
+          "cum": -903720
+        },
+        {
+          "m": 27,
+          "orgs": 39.6,
+          "tix": 1265,
+          "keeps": 51116,
+          "costs": 74281,
+          "profit": -23165,
+          "cum": -926885
+        },
+        {
+          "m": 28,
+          "orgs": 39.3,
+          "tix": 1414,
+          "keeps": 57124,
+          "costs": 74239,
+          "profit": -17115,
+          "cum": -943999
+        },
+        {
+          "m": 29,
+          "orgs": 39.1,
+          "tix": 1561,
+          "keeps": 63051,
+          "costs": 74198,
+          "profit": -11147,
+          "cum": -955146
+        },
+        {
+          "m": 30,
+          "orgs": 38.8,
+          "tix": 930,
+          "keeps": 37580,
+          "costs": 74157,
+          "profit": -36577,
+          "cum": -991723
+        },
+        {
+          "m": 31,
+          "orgs": 38.6,
+          "tix": 924,
+          "keeps": 37331,
+          "costs": 74116,
+          "profit": -36785,
+          "cum": -1028508
+        },
+        {
+          "m": 32,
+          "orgs": 38.3,
+          "tix": 1530,
+          "keeps": 61806,
+          "costs": 74075,
+          "profit": -12269,
+          "cum": -1040777
+        },
+        {
+          "m": 33,
+          "orgs": 38.0,
+          "tix": 1824,
+          "keeps": 73676,
+          "costs": 74035,
+          "profit": -359,
+          "cum": -1041137
+        },
+        {
+          "m": 34,
+          "orgs": 37.8,
+          "tix": 1359,
+          "keeps": 54891,
+          "costs": 73995,
+          "profit": -19104,
+          "cum": -1060241
+        },
+        {
+          "m": 35,
+          "orgs": 37.5,
+          "tix": 1500,
+          "keeps": 60586,
+          "costs": 73955,
+          "profit": -13370,
+          "cum": -1073611
+        },
+        {
+          "m": 36,
+          "orgs": 37.3,
+          "tix": 2384,
+          "keeps": 96295,
+          "costs": 73916,
+          "profit": 22379,
+          "cum": -1051232
+        }
+      ]
+    },
+    {
+      "label": "2. Workshop-Weighted Kerala",
+      "breakeven": 12,
+      "money_back": 48,
+      "max_capital_lakh": 7.8,
+      "years": {
+        "y1": {
+          "organisers": 61,
+          "tickets": 11088,
+          "gmv_lakh": 90.9,
+          "keeps_lakh": 4.9,
+          "costs_lakh": 12.3,
+          "profit_lakh": -7.4
+        },
+        "y2": {
+          "organisers": 61,
+          "tickets": 26343,
+          "gmv_lakh": 216.0,
+          "keeps_lakh": 11.7,
+          "costs_lakh": 9.0,
+          "profit_lakh": 2.7
+        },
+        "y3": {
+          "organisers": 59,
+          "tickets": 26070,
+          "gmv_lakh": 213.8,
+          "keeps_lakh": 11.6,
+          "costs_lakh": 9.0,
+          "profit_lakh": 2.6
+        },
+        "y4": {
+          "organisers": 56,
+          "tickets": 24967,
+          "gmv_lakh": 204.7,
+          "keeps_lakh": 11.1,
+          "costs_lakh": 8.9,
+          "profit_lakh": 2.2
+        },
+        "y5": {
+          "organisers": 54,
+          "tickets": 23911,
+          "gmv_lakh": 196.1,
+          "keeps_lakh": 10.6,
+          "costs_lakh": 8.9,
+          "profit_lakh": 1.7
+        }
+      },
+      "monthly": [
+        {
+          "m": 1,
+          "orgs": 0.0,
+          "tix": 0,
+          "keeps": 0,
+          "costs": 112250,
+          "profit": -112250,
+          "cum": -112250
+        },
+        {
+          "m": 2,
+          "orgs": 4.5,
+          "tix": 90,
+          "keeps": 3984,
+          "costs": 101338,
+          "profit": -97353,
+          "cum": -209603
+        },
+        {
+          "m": 3,
+          "orgs": 11.0,
+          "tix": 161,
+          "keeps": 7172,
+          "costs": 113194,
+          "profit": -106022,
+          "cum": -315625
+        },
+        {
+          "m": 4,
+          "orgs": 19.7,
+          "tix": 323,
+          "keeps": 14386,
+          "costs": 115425,
+          "profit": -101039,
+          "cum": -416664
+        },
+        {
+          "m": 5,
+          "orgs": 28.1,
+          "tix": 563,
+          "keeps": 25068,
+          "costs": 96175,
+          "profit": -71107,
+          "cum": -487771
+        },
+        {
+          "m": 6,
+          "orgs": 31.9,
+          "tix": 424,
+          "keeps": 18852,
+          "costs": 101338,
+          "profit": -82485,
+          "cum": -570256
+        },
+        {
+          "m": 7,
+          "orgs": 37.8,
+          "tix": 547,
+          "keeps": 24327,
+          "costs": 113194,
+          "profit": -88867,
+          "cum": -659124
+        },
+        {
+          "m": 8,
+          "orgs": 45.8,
+          "tix": 1181,
+          "keeps": 52548,
+          "costs": 112236,
+          "profit": -59689,
+          "cum": -718812
+        },
+        {
+          "m": 9,
+          "orgs": 52.8,
+          "tix": 1674,
+          "keeps": 74473,
+          "costs": 79649,
+          "profit": -5176,
+          "cum": -723988
+        },
+        {
+          "m": 10,
+          "orgs": 52.3,
+          "tix": 1357,
+          "keeps": 60400,
+          "costs": 88053,
+          "profit": -27653,
+          "cum": -751641
+        },
+        {
+          "m": 11,
+          "orgs": 55.4,
+          "tix": 1711,
+          "keeps": 76125,
+          "costs": 101338,
+          "profit": -25212,
+          "cum": -776853
+        },
+        {
+          "m": 12,
+          "orgs": 60.8,
+          "tix": 3058,
+          "keeps": 136091,
+          "costs": 95397,
+          "profit": 40694,
+          "cum": -736159
+        },
+        {
+          "m": 13,
+          "orgs": 64.0,
+          "tix": 2605,
+          "keeps": 115926,
+          "costs": 77882,
+          "profit": 38044,
+          "cum": -698114
+        },
+        {
+          "m": 14,
+          "orgs": 63.6,
+          "tix": 2292,
+          "keeps": 102005,
+          "costs": 74747,
+          "profit": 27258,
+          "cum": -670856
+        },
+        {
+          "m": 15,
+          "orgs": 63.3,
+          "tix": 1747,
+          "keeps": 77758,
+          "costs": 75160,
+          "profit": 2597,
+          "cum": -668259
+        },
+        {
+          "m": 16,
+          "orgs": 63.1,
+          "tix": 1992,
+          "keeps": 88661,
+          "costs": 75191,
+          "profit": 13469,
+          "cum": -654790
+        },
+        {
+          "m": 17,
+          "orgs": 62.9,
+          "tix": 2225,
+          "keeps": 99033,
+          "costs": 75155,
+          "profit": 23879,
+          "cum": -630911
+        },
+        {
+          "m": 18,
+          "orgs": 62.6,
+          "tix": 1352,
+          "keeps": 60145,
+          "costs": 75128,
+          "profit": -14983,
+          "cum": -645894
+        },
+        {
+          "m": 19,
+          "orgs": 62.4,
+          "tix": 1360,
+          "keeps": 60540,
+          "costs": 75103,
+          "profit": -14562,
+          "cum": -660457
+        },
+        {
+          "m": 20,
+          "orgs": 62.2,
+          "tix": 2258,
+          "keeps": 100483,
+          "costs": 75077,
+          "profit": 25405,
+          "cum": -635052
+        },
+        {
+          "m": 21,
+          "orgs": 62.0,
+          "tix": 2699,
+          "keeps": 120121,
+          "costs": 75052,
+          "profit": 45069,
+          "cum": -589982
+        },
+        {
+          "m": 22,
+          "orgs": 61.7,
+          "tix": 2017,
+          "keeps": 89768,
+          "costs": 75027,
+          "profit": 14742,
+          "cum": -575241
+        },
+        {
+          "m": 23,
+          "orgs": 61.5,
+          "tix": 2233,
+          "keeps": 99384,
+          "costs": 75001,
+          "profit": 24383,
+          "cum": -550858
+        },
+        {
+          "m": 24,
+          "orgs": 61.3,
+          "tix": 3561,
+          "keeps": 158443,
+          "costs": 74976,
+          "profit": 83467,
+          "cum": -467391
+        },
+        {
+          "m": 25,
+          "orgs": 61.1,
+          "tix": 2883,
+          "keeps": 128272,
+          "costs": 74951,
+          "profit": 53321,
+          "cum": -414071
+        },
+        {
+          "m": 26,
+          "orgs": 60.9,
+          "tix": 2430,
+          "keeps": 108147,
+          "costs": 74926,
+          "profit": 33221,
+          "cum": -380850
+        },
+        {
+          "m": 27,
+          "orgs": 60.6,
+          "tix": 1761,
+          "keeps": 78370,
+          "costs": 74901,
+          "profit": 3469,
+          "cum": -377381
+        },
+        {
+          "m": 28,
+          "orgs": 60.4,
+          "tix": 1974,
+          "keeps": 87849,
+          "costs": 74876,
+          "profit": 12973,
+          "cum": -364408
+        },
+        {
+          "m": 29,
+          "orgs": 60.2,
+          "tix": 2186,
+          "keeps": 97259,
+          "costs": 74852,
+          "profit": 22407,
+          "cum": -342001
+        },
+        {
+          "m": 30,
+          "orgs": 60.0,
+          "tix": 1307,
+          "keeps": 58145,
+          "costs": 74827,
+          "profit": -16682,
+          "cum": -358683
+        },
+        {
+          "m": 31,
+          "orgs": 59.8,
+          "tix": 1302,
+          "keeps": 57936,
+          "costs": 74802,
+          "profit": -16866,
+          "cum": -375549
+        },
+        {
+          "m": 32,
+          "orgs": 59.6,
+          "tix": 2162,
+          "keeps": 96213,
+          "costs": 74778,
+          "profit": 21435,
+          "cum": -354113
+        },
+        {
+          "m": 33,
+          "orgs": 59.3,
+          "tix": 2585,
+          "keeps": 115041,
+          "costs": 74754,
+          "profit": 40287,
+          "cum": -313826
+        },
+        {
+          "m": 34,
+          "orgs": 59.1,
+          "tix": 1932,
+          "keeps": 85970,
+          "costs": 74729,
+          "profit": 11241,
+          "cum": -302585
+        },
+        {
+          "m": 35,
+          "orgs": 58.9,
+          "tix": 2139,
+          "keeps": 95179,
+          "costs": 74705,
+          "profit": 20474,
+          "cum": -282112
+        },
+        {
+          "m": 36,
+          "orgs": 58.7,
+          "tix": 3410,
+          "keeps": 151739,
+          "costs": 74681,
+          "profit": 77058,
+          "cum": -205054
+        }
+      ]
+    },
+    {
+      "label": "3. Kerala Events + Workshop Creators",
+      "breakeven": 12,
+      "money_back": 48,
+      "max_capital_lakh": 8.4,
+      "years": {
+        "y1": {
+          "organisers": 60,
+          "tickets": 10147,
+          "gmv_lakh": 79.1,
+          "keeps_lakh": 4.3,
+          "costs_lakh": 12.5,
+          "profit_lakh": -8.2
+        },
+        "y2": {
+          "organisers": 68,
+          "tickets": 29697,
+          "gmv_lakh": 231.6,
+          "keeps_lakh": 12.5,
+          "costs_lakh": 9.7,
+          "profit_lakh": 2.8
+        },
+        "y3": {
+          "organisers": 64,
+          "tickets": 29907,
+          "gmv_lakh": 233.3,
+          "keeps_lakh": 12.6,
+          "costs_lakh": 9.2,
+          "profit_lakh": 3.4
+        },
+        "y4": {
+          "organisers": 60,
+          "tickets": 28112,
+          "gmv_lakh": 219.3,
+          "keeps_lakh": 11.9,
+          "costs_lakh": 9.2,
+          "profit_lakh": 2.7
+        },
+        "y5": {
+          "organisers": 57,
+          "tickets": 26425,
+          "gmv_lakh": 206.1,
+          "keeps_lakh": 11.2,
+          "costs_lakh": 9.1,
+          "profit_lakh": 2.0
+        }
+      },
+      "monthly": [
+        {
+          "m": 1,
+          "orgs": 0.0,
+          "tix": 0,
+          "keeps": 0,
+          "costs": 110600,
+          "profit": -110600,
+          "cum": -110600
+        },
+        {
+          "m": 2,
+          "orgs": 3.9,
+          "tix": 74,
+          "keeps": 3135,
+          "costs": 98336,
+          "profit": -95201,
+          "cum": -205801
+        },
+        {
+          "m": 3,
+          "orgs": 9.7,
+          "tix": 133,
+          "keeps": 5632,
+          "costs": 109104,
+          "profit": -103472,
+          "cum": -309273
+        },
+        {
+          "m": 4,
+          "orgs": 17.3,
+          "tix": 267,
+          "keeps": 11277,
+          "costs": 111072,
+          "profit": -99795,
+          "cum": -409068
+        },
+        {
+          "m": 5,
+          "orgs": 24.7,
+          "tix": 474,
+          "keeps": 19982,
+          "costs": 93472,
+          "profit": -73490,
+          "cum": -482558
+        },
+        {
+          "m": 6,
+          "orgs": 27.9,
+          "tix": 362,
+          "keeps": 15256,
+          "costs": 98336,
+          "profit": -83080,
+          "cum": -565638
+        },
+        {
+          "m": 7,
+          "orgs": 32.9,
+          "tix": 472,
+          "keeps": 19917,
+          "costs": 109104,
+          "profit": -89187,
+          "cum": -654825
+        },
+        {
+          "m": 8,
+          "orgs": 39.8,
+          "tix": 1028,
+          "keeps": 43374,
+          "costs": 111072,
+          "profit": -67698,
+          "cum": -722523
+        },
+        {
+          "m": 9,
+          "orgs": 46.5,
+          "tix": 1471,
+          "keeps": 62074,
+          "costs": 111072,
+          "profit": -48998,
+          "cum": -771521
+        },
+        {
+          "m": 10,
+          "orgs": 53.0,
+          "tix": 1312,
+          "keeps": 55354,
+          "costs": 93472,
+          "profit": -38118,
+          "cum": -809639
+        },
+        {
+          "m": 11,
+          "orgs": 55.3,
+          "tix": 1640,
+          "keeps": 69201,
+          "costs": 98336,
+          "profit": -29135,
+          "cum": -838773
+        },
+        {
+          "m": 12,
+          "orgs": 59.6,
+          "tix": 2915,
+          "keeps": 123000,
+          "costs": 109104,
+          "profit": 13896,
+          "cum": -824877
+        },
+        {
+          "m": 13,
+          "orgs": 65.6,
+          "tix": 2660,
+          "keeps": 112258,
+          "costs": 115209,
+          "profit": -2951,
+          "cum": -827828
+        },
+        {
+          "m": 14,
+          "orgs": 72.5,
+          "tix": 2468,
+          "keeps": 104165,
+          "costs": 83348,
+          "profit": 20818,
+          "cum": -807010
+        },
+        {
+          "m": 15,
+          "orgs": 71.8,
+          "tix": 1868,
+          "keeps": 78835,
+          "costs": 76685,
+          "profit": 2150,
+          "cum": -804861
+        },
+        {
+          "m": 16,
+          "orgs": 71.2,
+          "tix": 2206,
+          "keeps": 93103,
+          "costs": 77586,
+          "profit": 15518,
+          "cum": -789343
+        },
+        {
+          "m": 17,
+          "orgs": 70.9,
+          "tix": 2550,
+          "keeps": 107610,
+          "costs": 77676,
+          "profit": 29934,
+          "cum": -759409
+        },
+        {
+          "m": 18,
+          "orgs": 70.5,
+          "tix": 1540,
+          "keeps": 64967,
+          "costs": 77599,
+          "profit": -12632,
+          "cum": -772041
+        },
+        {
+          "m": 19,
+          "orgs": 70.1,
+          "tix": 1558,
+          "keeps": 65764,
+          "costs": 77547,
+          "profit": -11783,
+          "cum": -783823
+        },
+        {
+          "m": 20,
+          "orgs": 69.8,
+          "tix": 2637,
+          "keeps": 111267,
+          "costs": 77499,
+          "profit": 33768,
+          "cum": -750055
+        },
+        {
+          "m": 21,
+          "orgs": 69.4,
+          "tix": 3145,
+          "keeps": 132711,
+          "costs": 77450,
+          "profit": 55261,
+          "cum": -694795
+        },
+        {
+          "m": 22,
+          "orgs": 69.1,
+          "tix": 2345,
+          "keeps": 98974,
+          "costs": 77401,
+          "profit": 21573,
+          "cum": -673222
+        },
+        {
+          "m": 23,
+          "orgs": 68.7,
+          "tix": 2593,
+          "keeps": 109409,
+          "costs": 77353,
+          "profit": 32056,
+          "cum": -641166
+        },
+        {
+          "m": 24,
+          "orgs": 68.4,
+          "tix": 4127,
+          "keeps": 174155,
+          "costs": 77305,
+          "profit": 96851,
+          "cum": -544315
+        },
+        {
+          "m": 25,
+          "orgs": 68.0,
+          "tix": 3336,
+          "keeps": 140773,
+          "costs": 77257,
+          "profit": 63516,
+          "cum": -480799
+        },
+        {
+          "m": 26,
+          "orgs": 67.7,
+          "tix": 2808,
+          "keeps": 118503,
+          "costs": 77209,
+          "profit": 41294,
+          "cum": -439505
+        },
+        {
+          "m": 27,
+          "orgs": 67.3,
+          "tix": 2032,
+          "keeps": 85740,
+          "costs": 77162,
+          "profit": 8579,
+          "cum": -430927
+        },
+        {
+          "m": 28,
+          "orgs": 67.0,
+          "tix": 2274,
+          "keeps": 95962,
+          "costs": 77115,
+          "profit": 18847,
+          "cum": -412080
+        },
+        {
+          "m": 29,
+          "orgs": 66.6,
+          "tix": 2514,
+          "keeps": 106076,
+          "costs": 77068,
+          "profit": 29008,
+          "cum": -383072
+        },
+        {
+          "m": 30,
+          "orgs": 66.3,
+          "tix": 1500,
+          "keeps": 63318,
+          "costs": 77021,
+          "profit": -13703,
+          "cum": -396775
+        },
+        {
+          "m": 31,
+          "orgs": 65.9,
+          "tix": 1493,
+          "keeps": 62992,
+          "costs": 76975,
+          "profit": -13983,
+          "cum": -410758
+        },
+        {
+          "m": 32,
+          "orgs": 65.6,
+          "tix": 2475,
+          "keeps": 104447,
+          "costs": 76929,
+          "profit": 27518,
+          "cum": -383239
+        },
+        {
+          "m": 33,
+          "orgs": 65.3,
+          "tix": 2955,
+          "keeps": 124691,
+          "costs": 76883,
+          "profit": 47809,
+          "cum": -335431
+        },
+        {
+          "m": 34,
+          "orgs": 64.9,
+          "tix": 2205,
+          "keeps": 93037,
+          "costs": 76837,
+          "profit": 16200,
+          "cum": -319230
+        },
+        {
+          "m": 35,
+          "orgs": 64.6,
+          "tix": 2437,
+          "keeps": 102843,
+          "costs": 76791,
+          "profit": 26052,
+          "cum": -293179
+        },
+        {
+          "m": 36,
+          "orgs": 64.3,
+          "tix": 3879,
+          "keeps": 163702,
+          "costs": 76746,
+          "profit": 86956,
+          "cum": -206223
+        }
+      ]
+    },
+    {
+      "label": "4. Kerala Workshops \u2192 Hyderabad",
+      "breakeven": 9,
+      "money_back": 32,
+      "max_capital_lakh": 10.9,
+      "years": {
+        "y1": {
+          "organisers": 61,
+          "tickets": 11672,
+          "gmv_lakh": 101.5,
+          "keeps_lakh": 5.5,
+          "costs_lakh": 12.7,
+          "profit_lakh": -7.2
+        },
+        "y2": {
+          "organisers": 125,
+          "tickets": 42787,
+          "gmv_lakh": 372.2,
+          "keeps_lakh": 20.1,
+          "costs_lakh": 18.2,
+          "profit_lakh": 1.9
+        },
+        "y3": {
+          "organisers": 120,
+          "tickets": 55876,
+          "gmv_lakh": 486.1,
+          "keeps_lakh": 26.3,
+          "costs_lakh": 15.0,
+          "profit_lakh": 11.3
+        },
+        "y4": {
+          "organisers": 115,
+          "tickets": 53547,
+          "gmv_lakh": 465.9,
+          "keeps_lakh": 25.2,
+          "costs_lakh": 14.9,
+          "profit_lakh": 10.3
+        },
+        "y5": {
+          "organisers": 110,
+          "tickets": 51281,
+          "gmv_lakh": 446.1,
+          "keeps_lakh": 24.1,
+          "costs_lakh": 14.8,
+          "profit_lakh": 9.3
+        }
+      },
+      "monthly": [
+        {
+          "m": 1,
+          "orgs": 0.0,
+          "tix": 0,
+          "keeps": 0,
+          "costs": 115250,
+          "profit": -115250,
+          "cum": -115250
+        },
+        {
+          "m": 2,
+          "orgs": 4.5,
+          "tix": 94,
+          "keeps": 4430,
+          "costs": 104338,
+          "profit": -99908,
+          "cum": -215158
+        },
+        {
+          "m": 3,
+          "orgs": 11.0,
+          "tix": 170,
+          "keeps": 7973,
+          "costs": 116194,
+          "profit": -108220,
+          "cum": -323378
+        },
+        {
+          "m": 4,
+          "orgs": 19.7,
+          "tix": 340,
+          "keeps": 15994,
+          "costs": 118425,
+          "profit": -102431,
+          "cum": -425809
+        },
+        {
+          "m": 5,
+          "orgs": 28.1,
+          "tix": 593,
+          "keeps": 27869,
+          "costs": 99175,
+          "profit": -71306,
+          "cum": -497114
+        },
+        {
+          "m": 6,
+          "orgs": 31.9,
+          "tix": 446,
+          "keeps": 20959,
+          "costs": 104338,
+          "profit": -83378,
+          "cum": -580493
+        },
+        {
+          "m": 7,
+          "orgs": 37.8,
+          "tix": 575,
+          "keeps": 27045,
+          "costs": 116194,
+          "profit": -89148,
+          "cum": -669641
+        },
+        {
+          "m": 8,
+          "orgs": 45.8,
+          "tix": 1243,
+          "keeps": 58421,
+          "costs": 115236,
+          "profit": -56815,
+          "cum": -726456
+        },
+        {
+          "m": 9,
+          "orgs": 52.8,
+          "tix": 1762,
+          "keeps": 82797,
+          "costs": 82649,
+          "profit": 148,
+          "cum": -726309
+        },
+        {
+          "m": 10,
+          "orgs": 52.3,
+          "tix": 1429,
+          "keeps": 67151,
+          "costs": 91053,
+          "profit": -23902,
+          "cum": -750210
+        },
+        {
+          "m": 11,
+          "orgs": 55.4,
+          "tix": 1801,
+          "keeps": 84633,
+          "costs": 104338,
+          "profit": -19704,
+          "cum": -769914
+        },
+        {
+          "m": 12,
+          "orgs": 60.8,
+          "tix": 3219,
+          "keeps": 151302,
+          "costs": 98397,
+          "profit": 52905,
+          "cum": -717009
+        },
+        {
+          "m": 13,
+          "orgs": 64.0,
+          "tix": 2742,
+          "keeps": 128883,
+          "costs": 145133,
+          "profit": -16250,
+          "cum": -733259
+        },
+        {
+          "m": 14,
+          "orgs": 69.2,
+          "tix": 2532,
+          "keeps": 118986,
+          "costs": 161800,
+          "profit": -42814,
+          "cum": -776073
+        },
+        {
+          "m": 15,
+          "orgs": 77.7,
+          "tix": 2060,
+          "keeps": 96837,
+          "costs": 179867,
+          "profit": -83030,
+          "cum": -859102
+        },
+        {
+          "m": 16,
+          "orgs": 89.4,
+          "tix": 2551,
+          "keeps": 119905,
+          "costs": 183267,
+          "profit": -63361,
+          "cum": -922464
+        },
+        {
+          "m": 17,
+          "orgs": 100.7,
+          "tix": 3136,
+          "keeps": 147403,
+          "costs": 183267,
+          "profit": -35863,
+          "cum": -958327
+        },
+        {
+          "m": 18,
+          "orgs": 111.8,
+          "tix": 2092,
+          "keeps": 98304,
+          "costs": 183267,
+          "profit": -84962,
+          "cum": -1043289
+        },
+        {
+          "m": 19,
+          "orgs": 122.6,
+          "tix": 2313,
+          "keeps": 108690,
+          "costs": 157346,
+          "profit": -48656,
+          "cum": -1091945
+        },
+        {
+          "m": 20,
+          "orgs": 127.1,
+          "tix": 4112,
+          "keeps": 193252,
+          "costs": 128840,
+          "profit": 64412,
+          "cum": -1027533
+        },
+        {
+          "m": 21,
+          "orgs": 126.3,
+          "tix": 5143,
+          "keeps": 241731,
+          "costs": 124615,
+          "profit": 117116,
+          "cum": -910417
+        },
+        {
+          "m": 22,
+          "orgs": 125.8,
+          "tix": 4035,
+          "keeps": 189661,
+          "costs": 125260,
+          "profit": 64401,
+          "cum": -846016
+        },
+        {
+          "m": 23,
+          "orgs": 125.3,
+          "tix": 4607,
+          "keeps": 216529,
+          "costs": 125282,
+          "profit": 91247,
+          "cum": -754768
+        },
+        {
+          "m": 24,
+          "orgs": 124.9,
+          "tix": 7464,
+          "keeps": 350810,
+          "costs": 125214,
+          "profit": 225596,
+          "cum": -529173
+        },
+        {
+          "m": 25,
+          "orgs": 124.4,
+          "tix": 6141,
+          "keeps": 288643,
+          "costs": 125162,
+          "profit": 163481,
+          "cum": -365692
+        },
+        {
+          "m": 26,
+          "orgs": 124.0,
+          "tix": 5215,
+          "keeps": 245128,
+          "costs": 125112,
+          "profit": 120017,
+          "cum": -245675
+        },
+        {
+          "m": 27,
+          "orgs": 123.5,
+          "tix": 3778,
+          "keeps": 177546,
+          "costs": 125061,
+          "profit": 52485,
+          "cum": -193191
+        },
+        {
+          "m": 28,
+          "orgs": 123.1,
+          "tix": 4234,
+          "keeps": 198992,
+          "costs": 125010,
+          "profit": 73981,
+          "cum": -119209
+        },
+        {
+          "m": 29,
+          "orgs": 122.7,
+          "tix": 4687,
+          "keeps": 220310,
+          "costs": 124960,
+          "profit": 95350,
+          "cum": -23859
+        },
+        {
+          "m": 30,
+          "orgs": 122.2,
+          "tix": 2802,
+          "keeps": 131711,
+          "costs": 124910,
+          "profit": 6801,
+          "cum": -17058
+        },
+        {
+          "m": 31,
+          "orgs": 121.8,
+          "tix": 2792,
+          "keeps": 131237,
+          "costs": 124860,
+          "profit": 6378,
+          "cum": -10680
+        },
+        {
+          "m": 32,
+          "orgs": 121.3,
+          "tix": 4637,
+          "keeps": 217942,
+          "costs": 124810,
+          "profit": 93132,
+          "cum": 82452
+        },
+        {
+          "m": 33,
+          "orgs": 120.9,
+          "tix": 5544,
+          "keeps": 260590,
+          "costs": 124760,
+          "profit": 135830,
+          "cum": 218281
+        },
+        {
+          "m": 34,
+          "orgs": 120.5,
+          "tix": 4143,
+          "keeps": 194739,
+          "costs": 124711,
+          "profit": 70029,
+          "cum": 288310
+        },
+        {
+          "m": 35,
+          "orgs": 120.0,
+          "tix": 4587,
+          "keeps": 215599,
+          "costs": 124661,
+          "profit": 90938,
+          "cum": 379248
+        },
+        {
+          "m": 36,
+          "orgs": 119.6,
+          "tix": 7313,
+          "keeps": 343718,
+          "costs": 124612,
+          "profit": 219106,
+          "cum": 598353
+        }
+      ]
+    }
+  ],
+  "generated": "2026-12-16"
+}

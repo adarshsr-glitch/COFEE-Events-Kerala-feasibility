@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COFEE Events: can it work in Kerala?</title>
+<meta name="claude:search" content="A scroll-driven, pitch-style website on whether an event-ticketing product can work in Kerala, India. Visitors scroll through animated stats, a district map, a ticket breakdown, option cards and a slider playground that recalculates profit and break-even live. It looks like a modern product launch page, with bold numbers on deep green and white sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a launch keynote: one claim per screen, the number is the sentence.
+   IDEA: a ticket being torn: each screen tears off one truth about the Rs1,000 ticket.
+   PICTURE: big animated figures, a district strip map, a rupee split bar, a live slider playground.
+   COLOUR and TYPE: deep Kerala green ground, lime-white signal for good, coral for trouble; Inter Tight display, Inter body.
+   LAYOUT: full-height snapping-free sections, centred column up to 1180px, progress rail on top, sources in a drawer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1412);--ink:light-dark(#0d1a17,#eaf3ef);--mute:light-dark(#5b6b66,#9fb3ad);--rule:light-dark(#e3ebe8,#22312d);--card:light-dark(#f4f8f6,#13201d);--g:#00463c;--g2:#0b5c4f;--lime:#e6f5c8;--limeD:#b9e27a;--coral:#ff6f59;--ok:light-dark(#1d7a4c,#7fe0a7);--warn:light-dark(#b7791f,#f6c25b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.stat b{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(40px,7vw,84px);line-height:1;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,4.8vw,56px);line-height:1.04;margin:0 0 10px;font-weight:800;text-wrap:balance;max-width:16ch}
+.sub{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:0 0 34px;max-width:46ch}
+.eyebrow{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 14px}
+section{min-height:100svh;display:flex;align-items:center;padding:clamp(64px,9vh,110px) max(5vw,18px);border-top:1px solid var(--rule)}
+.in{width:100%;max-width:1180px;margin:0 auto}
+.dark{background:var(--g);color:#fff;border-top:0}
+.dark .sub,.dark .eyebrow{color:#bfe0d6}
+#prog{position:fixed;top:0;left:0;height:4px;background:var(--limeD);width:0;z-index:50}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:40}
+#dots a{width:10px;height:10px;border-radius:50%;background:var(--rule);display:block;border:2px solid transparent}
+#dots a.on{background:var(--coral)}
+@media(max-width:700px){#dots{display:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.answer{font-size:clamp(22px,2.8vw,34px);font-weight:700;color:var(--lime);margin:22px 0 40px;max-width:28ch;line-height:1.2;font-family:"Inter Tight",sans-serif}
+.answer .yes{background:var(--limeD);color:var(--g);padding:0 10px;border-radius:8px;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:720px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px}
+.stat b{display:block;font-size:clamp(40px,5vw,60px);line-height:1;font-weight:800;color:#fff}
+.stat>span{color:#cfe7df;font-size:15px}
+.src{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:700 10px/1 Inter;cursor:pointer;vertical-align:middle;margin-left:6px;padding:0}
+.src:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--limeD);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* map */
+.map{display:grid;gap:6px}
+.dist{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;background:none;border:0;padding:4px 0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:40px}
+.dist .bar{height:30px;border-radius:8px;background:var(--g2);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1),background .2s}
+.dist[aria-pressed=true] .bar{background:var(--coral)}
+.dist small{color:var(--mute);font-size:13px}
+.dist .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.dist{grid-template-columns:110px minmax(0,1fr) 58px}}
+.dcard b{font-family:"Inter Tight";font-size:44px;display:block;line-height:1}
+/* treemap */
+.tree{position:relative;height:min(62vh,520px);border-radius:16px;overflow:hidden}
+.tile{position:absolute;border:2px solid var(--bg);border-radius:10px;padding:10px;color:#fff;overflow:hidden;font-size:13px;line-height:1.25;transition:filter .2s}
+.tile:hover{filter:brightness(1.12)}
+.tile b{display:block;font-family:"Inter Tight";font-size:20px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* ladder */
+.ladder{display:grid;gap:12px}
+.rung{display:grid;grid-template-columns:230px minmax(0,1fr) 110px;gap:14px;align-items:center}
+.rung .t{height:40px;background:var(--card);border-radius:10px;position:relative;overflow:hidden}
+.rung .f{position:absolute;inset:0 auto 0 0;width:100%;border-radius:10px;background:#9fb3ad;transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.rung.us .f{background:var(--coral)}.rung.inc .f{background:var(--g)}
+.rung .p{font-family:"Inter Tight";font-weight:800;font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
+.rung.us .n{font-weight:700}
+@media(max-width:620px){.rung{grid-template-columns:minmax(0,1fr) 90px}.rung .t{grid-column:1/-1;order:3;height:26px}}
+/* toggles */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:4px;margin-bottom:26px}
+.seg button{font:600 15px Inter;border:0;background:none;color:var(--ink);padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.dark .seg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}.dark .seg button{color:#fff}.dark .seg button[aria-pressed=true]{background:var(--limeD);color:var(--g)}
+/* split */
+.ticket{display:flex;align-items:stretch;gap:0;border-radius:16px;overflow:hidden;height:86px;margin:8px 0 20px;background:rgba(255,255,255,.1)}
+.ticket .org{flex:98;display:flex;align-items:center;padding:0 20px;font-weight:600;color:#cfe7df;border-right:2px dashed rgba(255,255,255,.4)}
+.ticket .fee{flex:5;min-width:86px;background:var(--limeD);color:var(--g);display:grid;place-items:center;font-weight:800;font-family:"Inter Tight";font-size:20px}
+.split{display:flex;height:74px;border-radius:14px;overflow:hidden;gap:3px}
+.split div{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;text-align:center;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);padding:0 4px;overflow:hidden;white-space:nowrap}
+.keep{font-family:"Inter Tight";font-size:clamp(56px,9vw,110px);font-weight:800;line-height:1;margin:26px 0 4px}
+.keep.neg{color:var(--coral)}
+.keys{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;color:#cfe7df}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* fix */
+.be{display:grid;gap:22px;margin-top:6px}
+.berow .lab{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.berow .t{height:56px;background:var(--card);border-radius:12px;position:relative}
+.berow .f{position:absolute;inset:0 auto 0 0;border-radius:12px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.mline{position:absolute;top:-14px;bottom:-14px;width:3px;background:var(--ink);border-radius:2px}
+.mline span{position:absolute;top:auto;bottom:-26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700}
+.verdictpill{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;margin-top:20px}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;flex-direction:column;gap:10px}
+.light{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-2px}
+.opt h3{margin:0;font-size:19px;font-family:"Inter Tight"}
+.opt .y3{font-family:"Inter Tight";font-size:34px;font-weight:800;line-height:1}
+.opt svg{width:100%;height:64px}
+.opt small{color:var(--mute)}
+.opt.best{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset}
+/* levers */
+.levers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.lever .imp{font-family:"Inter Tight";font-size:30px;font-weight:800}
+.lever details{margin-top:8px;font-size:14.5px;color:var(--mute)}
+.lever summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
+.combo{margin-top:24px;background:var(--g);color:#fff;border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.combo b{font-family:"Inter Tight";font-size:32px;display:block}
+.combo span{color:#cfe7df;font-size:14px}
+/* playground */
+.play{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;gap:6px;margin-bottom:16px}
+.sl .top{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.sl .top output{font-family:"Inter Tight";font-weight:800}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.more{margin-top:6px}.more summary{cursor:pointer;font-weight:600;min-height:40px}
+.more label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin:8px 0}
+.more input,.more select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.outs .card b{font-family:"Inter Tight";font-size:clamp(30px,4vw,46px);display:block;line-height:1.05}
+.outs .card span{color:var(--mute);font-size:14px}
+.gauge{margin-top:22px}
+.gauge .t{height:22px;border-radius:11px;background:linear-gradient(90deg,var(--card),var(--card));border:1px solid var(--rule);position:relative}
+.gauge .z{position:absolute;inset:0 auto 0 0;border-radius:11px;background:var(--g2);opacity:.25}
+.pin{position:absolute;top:-8px;width:4px;height:38px;border-radius:2px;transition:left .5s cubic-bezier(.2,.8,.2,1)}
+.pin span{position:absolute;top:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:700}
+.pin.up span{top:-22px}
+/* timeline */
+.tl{position:relative;margin:30px 0 10px;padding-top:10px}
+.tl .line{position:absolute;left:0;right:0;top:34px;height:4px;background:var(--rule);border-radius:2px}
+.tl .fillb{position:absolute;left:0;top:34px;height:4px;background:var(--g);border-radius:2px;width:0;transition:width 1.6s ease}
+.tl .ms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.tl .m{text-align:center;font-size:13px;color:var(--mute)}
+.tl .m i{display:block;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--g);margin:16px auto 8px}
+@media(max-width:600px){.tl .m{font-size:11px;line-height:1.25;overflow-wrap:anywhere;padding:0 1px}}
+.tl .m.gate i{width:24px;height:24px;margin-top:12px;background:var(--coral);border-color:var(--coral)}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:760px){.gates{grid-template-columns:minmax(0,1fr)}}
+.gate{border-radius:16px;padding:18px;color:#fff}
+.gate b{font-family:"Inter Tight";font-size:26px;display:block}
+.gate span{font-size:14.5px;opacity:.92}
+.pfacts{display:flex;flex-wrap:wrap;gap:26px;margin-top:10px}
+.pfacts div b{font-family:"Inter Tight";font-size:30px;display:block}
+.pfacts div span{color:var(--mute);font-size:14px}
+/* verdict */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(max-width:700px){.checks{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;cursor:pointer;font-size:16px}
+.chk input{width:22px;height:22px;accent-color:var(--limeD);margin:1px 0 0;flex:none}
+.goal{font-family:"Inter Tight";font-size:clamp(56px,10vw,120px);font-weight:800;line-height:.95;color:var(--limeD);margin:6px 0 18px}
+.ready{margin-top:18px;color:#cfe7df;font-weight:600}
+/* drawer */
+#srcBtn{position:fixed;left:16px;bottom:16px;z-index:45;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 18px;font:600 14px Inter;cursor:pointer;min-height:44px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--bg);border-left:1px solid var(--rule);z-index:60;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;visibility:hidden}
+#drawer.open{transform:none;visibility:visible;box-shadow:-20px 0 60px rgba(0,0,0,.18)}
+#drawer header{padding:18px 18px 12px;border-bottom:1px solid var(--rule);display:grid;gap:10px}
+#drawer header .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#drawer input,#drawer select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+#drawer .close{border:0;background:var(--card);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--ink)}
+#evlist{overflow:auto;padding:6px 18px 30px}
+.ev{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.ev .h{display:flex;gap:8px;align-items:center;font-weight:700}
+.ev .gr{font-size:11.5px;padding:1px 6px;border-radius:5px;border:1px solid var(--rule)}
+.ev .gr.V{color:var(--ok)}.ev .gr.A{color:var(--coral)}.ev .gr.E{color:var(--warn)}
+.ev a{color:inherit}
+.ev .m{color:var(--mute);font-size:13px;margin-top:3px}
+.ev.hit{background:var(--card);border-radius:10px;padding:12px}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.on{opacity:1;pointer-events:auto}
+.tip{position:fixed;z-index:70;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:13px;pointer-events:none;max-width:260px;opacity:0;transition:opacity .15s}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav id="dots" aria-label="Sections"></nav>
+<div class="tip" id="tip"></div>
+
+<!-- 1 HERO -->
+<section class="dark" id="s-hero" data-name="Answer"><div class="in">
+ <p class="eyebrow reveal">KeyValue leadership · Kerala market study · Dec 2026</p>
+ <h1 class="reveal">Can COFEE Events work in Kerala?</h1>
+ <p class="answer reveal"><span class="yes">Yes</span>as organiser-first ticketing at ~5%. Not as a BookMyShow rival.</p>
+ <div class="stats">
+  <div class="stat reveal"><b><span data-count="65" data-pre="₹" data-suf=" cr">₹65 cr</span></b><span>Kerala ticket sales a year <button class="src" data-ev="OBS-snapshot" aria-label="Source">i</button></span></div>
+  <div class="stat reveal"><b><span data-count="19" data-pre="₹" data-suf=" cr">₹19 cr</span></b><span>Open to COFEE <button class="src" data-ev="MOD-21" aria-label="Source">i</button></span></div>
+  <div class="stat reveal"><b>9–15%</b><span>What incumbents really take <button class="src" data-ev="CMP-11" aria-label="Source">i</button></span></div>
+ </div>
+</div></section>
+
+<!-- 2 MAP -->
+<section id="s-map" data-name="Market"><div class="in grid2">
+ <div>
+  <p class="eyebrow reveal">The market</p>
+  <h2 class="reveal">Kochi is half of Kerala</h2>
+  <p class="sub reveal">Districts north to south, sized by yearly ticket sales. Tap one.</p>
+  <div class="map" id="map"></div>
+ </div>
+ <div class="card dcard reveal" id="dcard" aria-live="polite"></div>
+</div></section>
+
+<!-- 3 TREEMAP -->
+<section id="s-tree" data-name="Categories"><div class="in">
+ <p class="eyebrow reveal">Where the money is</p>
+ <h2 class="reveal">Big events are mostly locked</h2>
+ <p class="sub reveal">Box size = yearly ticket sales. Hover for detail.</p>
+ <div class="tree reveal" id="tree"></div>
+ <div class="legend"><span><i style="background:#0b5c4f"></i>Open to COFEE</span><span><i style="background:#c98a1b"></i>Contestable at renewal</span><span><i style="background:#9aa9a5"></i>Locked or self-run</span></div>
+</div></section>
+
+<!-- 4 LADDER -->
+<section id="s-ladder" data-name="Competition"><div class="in">
+ <p class="eyebrow reveal">The competition</p>
+ <h2 class="reveal">2% is parity, not a discount</h2>
+ <p class="sub reveal">What an organiser pays on a ₹1,000 ticket.</p>
+ <div class="ladder" id="ladder"></div>
+</div></section>
+
+<!-- 5 SPLIT -->
+<section class="dark" id="s-split" data-name="The 2% problem"><div class="in">
+ <p class="eyebrow reveal">Why 2% alone fails</p>
+ <h2 class="reveal">₹20 in, ₹14 kept</h2>
+ <div class="seg" role="group" aria-label="Payment method" id="payseg"><button aria-pressed="true" data-v="blended">Typical mix</button><button aria-pressed="false" data-v="upi">UPI</button><button aria-pressed="false" data-v="credit">Credit card</button></div>
+ <div class="ticket reveal"><div class="org">₹980 → organiser</div><div class="fee">₹20 fee</div></div>
+ <div class="split" id="split"></div>
+ <div class="keys"><span><i style="background:#ff6f59"></i>Processing</span><span><i style="background:#c9734f"></i>Gateway</span><span><i style="background:#8a6a5a"></i>Refunds + chargebacks</span><span><i style="background:#5f8f84"></i>Support</span><span><i style="background:#b9e27a"></i>COFEE keeps</span></div>
+ <div class="keep" id="keep">₹13.79</div>
+ <p class="sub" id="keepnote" style="margin:0">kept per ticket</p>
+</div></section>
+
+<!-- 6 FIX -->
+<section id="s-fix" data-name="The fix"><div class="in">
+ <p class="eyebrow reveal">The fix</p>
+ <h2 class="reveal">Add a visible 3% buyer fee</h2>
+ <p class="sub reveal">Sales needed to break even, against the market open to us.</p>
+ <div class="seg" role="group" aria-label="Pricing" id="fixseg"><button aria-pressed="true" data-v="2">2% only</button><button aria-pressed="false" data-v="5">2% + 3% buyer fee</button></div>
+ <div class="be" id="be"></div>
+ <span class="verdictpill" id="fixpill"></span>
+</div></section>
+
+<!-- 7 OPTIONS -->
+<section id="s-opts" data-name="Options"><div class="in">
+ <p class="eyebrow reveal">Four ways to build it</p>
+ <h2 class="reveal">Only the lean, repriced add-on makes money</h2>
+ <p class="sub reveal">Year-3 operating profit, with the 3-year path.</p>
+ <div class="opts" id="opts"></div>
+</div></section>
+
+<!-- 8 LEVERS -->
+<section id="s-levers" data-name="Ways to win"><div class="in">
+ <p class="eyebrow reveal">Ways to win</p>
+ <h2 class="reveal">Five levers, stacked</h2>
+ <p class="sub reveal">What each lever adds by Year 3.</p>
+ <div class="levers" id="levers"></div>
+ <div class="combo reveal" id="combo"></div>
+</div></section>
+
+<!-- 9 PLAYGROUND -->
+<section id="s-play" data-name="Playground"><div class="in">
+ <p class="eyebrow reveal">Playground</p>
+ <h2 class="reveal">Try it yourself</h2>
+ <div class="seg" role="group" aria-label="Preset" id="preseg"><button aria-pressed="false" data-v="conservative">Cautious</button><button aria-pressed="true" data-v="base">2% only</button><button aria-pressed="false" data-v="reprice">Recommended</button><button aria-pressed="false" data-v="optimistic">Upside</button></div>
+ <div class="play">
+  <div id="sliders">
+   <div class="sl"><div class="top"><label for="fee_pct">Organiser fee</label><output id="o_fee_pct"></output></div><input type="range" id="fee_pct" min="0" max="10" step="0.25"></div>
+   <div class="sl"><div class="top"><label for="buyer_fee_pct">Buyer fee</label><output id="o_buyer_fee_pct"></output></div><input type="range" id="buyer_fee_pct" min="0" max="8" step="0.25"></div>
+   <div class="sl"><div class="top"><label for="price">Average ticket</label><output id="o_price"></output></div><input type="range" id="price" min="200" max="3000" step="50"></div>
+   <div class="sl"><div class="top"><label for="events">Events a year</label><output id="o_events"></output></div><input type="range" id="events" min="0" max="1200" step="10"></div>
+   <div class="sl"><div class="top"><label for="mix_upi">Paid by UPI</label><output id="o_mix_upi"></output></div><input type="range" id="mix_upi" min="40" max="100" step="1"></div>
+   <div class="sl"><div class="top"><label for="fixed_l">Team &amp; fixed cost / yr</label><output id="o_fixed_l"></output></div><input type="range" id="fixed_l" min="10" max="150" step="1"></div>
+   <details class="more"><summary>More settings</summary>
+    <label>Tickets per event<input type="number" id="tickets_per_event" min="1" step="10"></label>
+    <label>GST on the fee<select id="gst_inclusive"><option value="false">Charged on top</option><option value="true">Inside the fee</option></select></label>
+    <label>Processing paid by<select id="bearer"><option value="cofee">COFEE</option><option value="organiser">Organiser</option><option value="buyer">Buyer</option></select></label>
+    <label>UPI MDR on orders over ₹2,000<select id="upi_mdr_over2000"><option value="0">Off (today)</option><option value="0.4">0.4% (2027 scenario)</option></select></label>
+    <label>Refund rate %<input type="number" id="refund_rate" min="0" step="0.5"></label>
+    <label>Buyers bought with ads %<input type="number" id="paid_buyer_share" min="0" max="100" step="5"></label>
+   </details>
+  </div>
+  <div>
+   <div class="outs">
+    <div class="card"><b id="r_profit"></b><span>Yearly profit</span></div>
+    <div class="card"><b id="r_be"></b><span>Break-even ticket sales</span></div>
+    <div class="card"><b id="r_gtv"></b><span>Your ticket sales</span></div>
+    <div class="card"><b id="r_take"></b><span>Kept per ₹1,000 ticket</span></div>
+   </div>
+   <div class="gauge" aria-hidden="true"><div class="t" id="gt"><div class="z" id="gz"></div><div class="pin up" id="pinM" style="background:var(--ink)"><span>Open market ₹19 cr</span></div><div class="pin" id="pinB" style="background:var(--coral)"><span id="pinBl">Break-even</span></div><div class="pin up" id="pinY" style="background:var(--g2)"><span>You</span></div></div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 10 PILOT -->
+<section id="s-pilot" data-name="Pilot"><div class="in">
+ <p class="eyebrow reveal">The pilot</p>
+ <h2 class="reveal">Six months in Kochi, ₹14 lakh</h2>
+ <div class="pfacts reveal"><div><b>45</b><span>organisers signed</span></div><div><b>90</b><span>events</span></div><div><b>10,450</b><span>tickets</span></div><div><b>₹1 cr</b><span>ticket sales</span></div></div>
+ <div class="tl reveal" id="tl"><div class="line"></div><div class="fillb" id="tlf"></div><div class="ms">
+  <div class="m"><i></i>M0<br>Launch</div><div class="m"><i></i>M1<br>Price A/B</div><div class="m"><i></i>M2<br>Venue deal</div><div class="m gate"><i></i>M3<br>Review</div><div class="m"><i></i>M4<br>Academy</div><div class="m"><i></i>M5<br>Repeat</div><div class="m gate"><i></i>M6<br>Decide</div>
+ </div></div>
+ <div class="gates">
+  <div class="gate reveal" style="background:#1d7a4c"><b>≥ ₹15 L / month</b><span>Continue · add Thiruvananthapuram</span></div>
+  <div class="gate reveal" style="background:#b7791f"><b>₹7.5–15 L</b><span>Fix pricing or reposition</span></div>
+  <div class="gate reveal" style="background:#c0392b"><b>&lt; ₹7.5 L</b><span>Stop</span></div>
+ </div>
+</div></section>
+
+<!-- 11 VERDICT -->
+<section class="dark" id="s-verdict" data-name="Verdict"><div class="in">
+ <p class="eyebrow reveal">Verdict</p>
+ <div class="goal reveal">Conditional go</div>
+ <p class="sub reveal">Fund the Kochi pilot when all six are true.</p>
+ <div class="checks" id="checks"></div>
+ <p class="ready" id="ready" aria-live="polite"></p>
+</div></section>
+
+<button id="srcBtn" type="button">Sources</button>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Sources" aria-hidden="true">
+ <header>
+  <div class="row"><strong>Sources &amp; assumptions</strong><button class="close" id="dclose" aria-label="Close">×</button></div>
+  <input id="evq" type="search" placeholder="Search 471 entries">
+  <select id="evg"><option value="">All grades</option><option value="V">Verified</option><option value="E">Estimated</option><option value="A">Assumption</option></select>
+ </header>
+ <div id="evlist"></div>
+</aside>
+
+<script src="calculator.js"></script>
+<script>
+{
+const C=globalThis.CofeeCalc;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cr=v=>v==null?'Never':'₹'+(v/1e7).toLocaleString('en-IN',{maximumFractionDigits:1})+' cr';
+const lk=v=>(v<0?'−':'')+'₹'+Math.abs(v/1e5).toLocaleString('en-IN',{maximumFractionDigits:1})+' L';
+const r2=v=>(v<0?'−':'')+'₹'+Math.abs(v).toFixed(2);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tip=document.getElementById('tip');
+function showTip(e,t){tip.textContent=t;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-270,e.clientX+12)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)})}
+
+/* progress + dots + reveal */
+const secs=[...document.querySelectorAll('section')];
+const dots=document.getElementById('dots');
+dots.innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${esc(s.dataset.name)}" title="${esc(s.dataset.name)}"></a>`).join('');
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const onShow=new Map();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');const f=onShow.get(e.target);if(f){f();onShow.delete(e.target)}}}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dots.querySelectorAll('a').forEach((a,j)=>a.classList.toggle('on',j===i));const f=onShow.get(e.target);if(f){f();onShow.delete(e.target)}}}),{threshold:.45});
+secs.forEach(s=>so.observe(s));
+function countUp(el){const n=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM){el.textContent=pre+n+suf;return}let t0;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1100);el.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=(el.dataset.pre||'')+'0'+(el.dataset.suf||'');onShow.set(el.closest('.reveal'),()=>countUp(el))});
+
+/* sources drawer */
+let EV=[];const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),evq=document.getElementById('evq'),evg=document.getElementById('evg'),evl=document.getElementById('evlist');
+function openD(id){drawer.classList.add('open');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');if(id!=null){evq.value=id;evg.value=''}drawEv(id);setTimeout(()=>evq.focus(),50)}
+function closeD(){drawer.classList.remove('open');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true')}
+function drawEv(hit){const q=evq.value.trim().toLowerCase(),g=evg.value;const rows=EV.filter(r=>(!g||r.grade===g)&&(!q||(r.id+' '+r.claim+' '+r.value+' '+r.source_title).toLowerCase().includes(q))).slice(0,200);
+ evl.innerHTML=rows.length?rows.map(r=>{const u=/^https?:\/\//.test(r.url)?r.url:'';return `<div class="ev${r.id===hit?' hit':''}"><div class="h"><span>${esc(r.id)}</span><span class="gr ${esc(r.grade)}">${esc(r.grade==='V'?'Verified':r.grade==='E'?'Estimate':r.grade==='A'?'Assumption':r.grade)}</span></div><div>${esc(r.claim)}${r.value?' — <b>'+esc(r.value)+' '+esc(r.unit)+'</b>':''}</div><div class="m">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.source_title||'Source')}</a> · `:esc(r.source_title)+' · '}${esc(r.period)}${r.method_or_limits?' · '+esc(r.method_or_limits):''}</div></div>`}).join(''):'<p class="ev">No matches.</p>'}
+document.getElementById('srcBtn').onclick=()=>openD(null);document.getElementById('dclose').onclick=closeD;scrim.onclick=closeD;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+evq.addEventListener('input',()=>drawEv());evg.addEventListener('input',()=>drawEv());
+document.addEventListener('click',e=>{const b=e.target.closest('.src');if(b)openD(b.dataset.ev)});
+fetch('data/evidence.json').then(r=>r.json()).then(d=>{EV=d;evq.placeholder='Search '+d.length+' entries'}).catch(()=>{evl.textContent='Sources could not be loaded.'});
+
+fetch('data/model.json').then(r=>r.json()).then(M=>{
+ /* 2 map */
+ const DN=[['Kasaragod & Palakkad','North'],['Malappuram, Idukki, Pathanamthitta','Hills & north'],['Kottayam, Kollam, Kannur','Spread'],['Kozhikode','North coast'],['Thrissur','Central'],['Ernakulam (Kochi)','Central'],['Alappuzha & Wayanad','Coast & hills'],['Thiruvananthapuram','South']];
+ const D=M.market.districts, byN=Object.fromEntries(D.map(d=>[d.name,d])), order=['Kasaragod & Palakkad','Kozhikode','Malappuram, Idukki, Pathanamthitta','Kottayam, Kollam, Kannur','Thrissur','Ernakulam (Kochi)','Alappuzha & Wayanad','Thiruvananthapuram'];
+ const mx=Math.max(...D.map(d=>d.gtv_cr_base)), map=document.getElementById('map');
+ const notes={"Ernakulam (Kochi)":"34+ DJ venues, comedy circuit, LuLu Bolgatty & Adlux halls. Launch here.","Thiruvananthapuram":"Workshops, Tagore & Nishagandhi, IFFK and Huddle Global. City two.","Kozhikode":"Strong football crowds and District listings. City three.","Thrissur":"Occasional mall and hall shows; Lulu Convention Centre (5,000).","Kasaragod & Palakkad":"Rare but huge rap crowds; overselling incidents.","Kottayam, Kollam, Kannur":"Occasional shows; serve inbound only.","Alappuzha & Wayanad":"Boat race (self-run), retreats, New Year one-offs.","Malappuram, Idukki, Pathanamthitta":"Little evidence of paid events."};
+ map.innerHTML=order.map(n=>{const d=byN[n];return `<button class="dist" data-n="${esc(n)}" aria-pressed="${n==='Ernakulam (Kochi)'}"><span>${esc(n.replace(' (Kochi)',''))}<br><small>${esc(d.tier)}</small></span><span class="bar" style="transform:scaleX(0)" data-w="${d.gtv_cr_base/mx}"></span><span class="v">₹${d.gtv_cr_base.toFixed(1)} cr</span></button>`}).join('');
+ const dcard=document.getElementById('dcard');const tot=D.reduce((a,d)=>a+d.gtv_cr_base,0);
+ function showD(n){const d=byN[n];dcard.innerHTML=`<p class="eyebrow">${esc(n)}</p><b>${Math.round(d.gtv_cr_base/tot*100)}%</b><p style="color:var(--mute);margin:4px 0 14px">of non-anchor ticket sales · ₹${d.gtv_cr_base.toFixed(1)} cr a year</p><p style="margin:0;font-size:17px">${esc(notes[n]||'')}</p><button class="src" data-ev="${esc(d.ids[0])}" aria-label="Source" style="margin:12px 0 0">i</button>`;map.querySelectorAll('.dist').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))}
+ map.addEventListener('click',e=>{const b=e.target.closest('.dist');if(b)showD(b.dataset.n)});showD('Ernakulam (Kochi)');
+ onShow.set(document.getElementById('s-map'),()=>map.querySelectorAll('.bar').forEach((b,i)=>setTimeout(()=>b.style.transform=`scaleX(${b.dataset.w})`,RM?0:i*70)));
+
+ /* 3 treemap */
+ const A=M.market.anchors.by_controller;
+ const items=M.market.categories.map(c=>({n:c.name,v:c.base.gtv_cr,s:'open',d:`${c.base.events.toLocaleString('en-IN')} events × ${c.base.pax.toLocaleString('en-IN')} paid × ₹${c.base.price}`}))
+  .concat([{n:'Kerala Blasters (District)',v:A.incumbent_exclusive[1],s:'cont',d:'Incumbent today; contestable at renewal'},{n:'Super League Kerala, India matches',v:A.challenger_exclusive[1],s:'cont',d:'Challenger exclusives (SkillBox, TicketGenie)'},{n:'IFFK, Nehru Trophy, Biennale, KSUM',v:A.self_run[1],s:'lock',d:'Self-run: white-label target'},{n:'Marathons',v:A.open_multi[1],s:'open',d:'Open, multi-platform'}])
+  .map(x=>({...x,n:x.n.replace(/ \(.*\)$/,x.n.startsWith('Kerala')?' (District)':'')}));
+ items.forEach(x=>{if(/Large concerts|New Year/.test(x.n))x.s='cont'});
+ items.sort((a,b)=>b.v-a.v);
+ const COL={open:'#0b5c4f',cont:'#c98a1b',lock:'#9aa9a5'};
+ const tree=document.getElementById('tree');
+ function layout(list,x,y,w,h,out){if(!list.length)return;if(list.length===1){out.push({...list[0],x,y,w,h});return}const tot=list.reduce((a,b)=>a+b.v,0);let acc=0,i=0;while(i<list.length-1&&acc+list[i].v<tot/2){acc+=list[i].v;i++}if(i===0){acc=list[0].v;i=1}const f=acc/tot;if(w>=h){layout(list.slice(0,i),x,y,w*f,h,out);layout(list.slice(i),x+w*f,y,w*(1-f),h,out)}else{layout(list.slice(0,i),x,y,w,h*f,out);layout(list.slice(i),x,y+h*f,w,h*(1-f),out)}}
+ function drawTree(){const W=tree.clientWidth,H=tree.clientHeight,o=[];layout(items,0,0,W,H,o);tree.innerHTML=o.map(t=>`<div class="tile" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${COL[t.s]}" data-t="${esc(t.n+' · ₹'+t.v.toFixed(1)+' cr · '+t.d)}">${t.w>90&&t.h>46?`<b>₹${t.v.toFixed(1)} cr</b>${esc(t.n)}`:''}</div>`).join('')}
+ const ro=new ResizeObserver(drawTree);ro.observe(tree);
+ tree.addEventListener('mousemove',e=>{const t=e.target.closest('.tile');t?showTip(e,t.dataset.t):hideTip()});tree.addEventListener('mouseleave',hideTip);
+
+ /* 4 ladder */
+ const comps=M.unit.comparators;
+ const L=[{n:'Personal UPI QR',v:0,t:'₹0'},{n:'Cashfree',v:23.01},{n:'Razorpay / PayU link',v:23.6},{n:'COFEE at 2%',v:23.6,c:'us'},{n:'Instamojo link',v:27.14},{n:'KonfHub Lite',v:29.5},{n:'KonfHub Silver',v:44.25},{n:'BookMyShow / District',v:141.6,t:'₹94–142',c:'inc',lo:94.4}];
+ const lad=document.getElementById('ladder');
+ lad.innerHTML=L.map(r=>`<div class="rung ${r.c||''}"><span class="n">${esc(r.n)}</span><div class="t"><div class="f" style="transform:scaleX(0)" data-w="${r.v/150}"></div></div><span class="p">${esc(r.t||'₹'+r.v.toFixed(2))}</span></div>`).join('')+`<p style="color:var(--mute);font-size:14px;margin:8px 0 0">Incumbent commissions aren't public: implied take and reports <button class="src" data-ev="CMP-40" aria-label="Source">i</button> · tool and link prices <button class="src" data-ev="SEC-29" aria-label="Source">i</button></p>`;
+ onShow.set(document.getElementById('s-ladder'),()=>lad.querySelectorAll('.f').forEach((f,i)=>setTimeout(()=>f.style.transform=`scaleX(${Math.max(.004,f.dataset.w)})`,RM?0:i*90)));
+
+ /* 5 split */
+ const WF=M.unit.waterfalls, split=document.getElementById('split');
+ function drawSplit(k){const w=WF[k];const parts=[['Processing',w.proc_cost,'#ff6f59'],['Gateway',w.pa,'#c9734f'],['Refunds',w.refund+w.cb,'#8a6a5a'],['Support',w.support,'#5f8f84'],['Kept',Math.max(0,w.contrib),'#b9e27a']];
+  split.innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(.0001,p[1])};flex-basis:0;background:${p[2]};color:${p[0]==='Kept'?'#00463c':'#fff'}" title="${p[0]}: ₹${p[1].toFixed(2)}">${p[1]>=5?p[0]+' ₹'+p[1].toFixed(1):''}</div>`).join('');
+  const keep=document.getElementById('keep');keep.textContent=r2(w.contrib);keep.classList.toggle('neg',w.contrib<0);
+  document.getElementById('keepnote').textContent=w.contrib<0?'lost on every credit-card ticket':k==='upi'?'kept per ticket (UPI costs nothing to accept)':'kept per ticket, typical payment mix'}
+ drawSplit('blended');seg('payseg',drawSplit);
+
+ /* 6 fix */
+ const SAM=M.market.sam_kerala_cr.base, O=M.options, be=document.getElementById('be');
+ const maxBE=20;
+ be.innerHTML=`<div class="berow"><div class="keep" id="bev" style="margin:0 0 4px;font-size:clamp(48px,7vw,88px)"></div><div class="lab"><span>Break-even ticket sales a year</span></div><div class="t"><div class="f" id="bef"></div><div class="mline" style="left:${SAM/maxBE*100}%"><span class="mlab">Open market ₹${SAM.toFixed(0)} cr</span></div></div></div>`;
+ function drawFix(v){const val=v==='2'?O.B_lean.breakeven_gtv_cr:O.D.breakeven_gtv_cr;const f=document.getElementById('bef');f.style.width=(val/maxBE*100)+'%';f.style.background=v==='2'?'var(--coral)':'var(--g)';const bv=document.getElementById('bev');bv.textContent='₹'+val.toFixed(1)+' cr';bv.style.color=v==='2'?'var(--coral)':'var(--ok)';
+  const p=document.getElementById('fixpill');p.textContent=v==='2'?Math.round(val/SAM*100)+'% of the whole open market: not realistic':Math.round(val/SAM*100)+'% of the open market: reachable by Year 3';p.style.background=v==='2'?'rgba(255,111,89,.15)':'rgba(29,122,76,.15)';p.style.color=v==='2'?'var(--coral)':'var(--ok)'}
+ drawFix('2');seg('fixseg',drawFix);
+ onShow.set(document.getElementById('s-fix'),()=>{if(!RM)setTimeout(()=>{document.querySelector('#fixseg [data-v="5"]').click()},1600)});
+
+ /* 7 options */
+ const OP=[['A','Consumer marketplace','#c0392b','Don\'t build'],['B','Organiser-first, own team','#b7791f','Too costly'],['B_lean','Lean add-on at 2%','#b7791f','Close, not there'],['D','Lean add-on, 2% + 3%','#1d7a4c','Start here']];
+  document.getElementById('opts').innerHTML=OP.map(([k,n,c,v])=>{const ys=O[k].years.map(y=>y.op_profit_lakh);const mn=Math.min(...ys,0),mxv=Math.max(...ys,0)+(Math.max(...ys,0)-Math.min(...ys,0))*.1+1;const W=200,H=64,px=i=>10+i*(W-20)/2,py=x=>6+(mxv-x)/(mxv-mn)*(H-12);const zero=py(0);
+  return `<div class="card opt reveal${k==='D'?' best':''}"><div><span class="light" style="background:${c}"></span><b>${esc(v)}</b></div><h3>${esc(n)}</h3><div class="y3" style="color:${ys[2]<0?'var(--coral)':'var(--ok)'}">${lk(ys[2]*1e5)}</div><small>Year-3 profit · 3-yr total ${lk(O[k].years[2].cum_cash_lakh*1e5)}</small><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Profit Years 1 to 3"><line x1="0" x2="${W}" y1="${zero}" y2="${zero}" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/><polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${ys.map((y,i)=>px(i)+','+py(y)).join(' ')}"/>${ys.map((y,i)=>`<circle cx="${px(i)}" cy="${py(y)}" r="4" fill="${c}"><title>Year ${i+1}: ${lk(y*1e5)}</title></circle>`).join('')}</svg><small>Fixed cost ${lk(O[k].fixed_lakh*1e5)} / yr · break-even ${O[k].breakeven_gtv_cr==null?'never':'₹'+O[k].breakeven_gtv_cr.toFixed(1)+' cr'}</small></div>`}).join('');
+ document.querySelectorAll('#opts .reveal').forEach(el=>io.observe(el));
+
+ /* 8 levers */
+ const P=M.paths.rows, LV={reprice:['Reprice','2% organiser + 3% buyer'],whitelabel:['White-label','Run IFFK-type events under their brand'],anchor:['Anchor contract','Bid for Super League Kerala or Blasters'],townscript:['Townscript refugees','Win organisers left stranded'],academy:['Academy channel','Cheaper organiser sign-ups via CoFee']};
+ document.getElementById('levers').innerHTML=P.filter(p=>LV[p.key]).map(p=>`<div class="card lever reveal"><p class="eyebrow" style="margin:0 0 6px">${esc(LV[p.key][0])}</p><div class="imp">${p.key==='reprice'?'3× margin':p.gtv_cr?'+₹'+p.gtv_cr.toFixed(1)+' cr':'Lower CAC'}</div><div style="color:var(--mute);font-size:14.5px">${esc(LV[p.key][1])}${p.key==='reprice'?' · ₹14 → ₹43 kept per ₹1,000 ticket':p.gtv_cr?' · ticket sales · '+lk(p.contribution_lakh*1e5)+' contribution':''}</div><details><summary>What must be true</summary>${esc(p.must_be_true)}<br><br>${esc(p.mechanism)} <button class="src" data-ev="${esc(p.ids[0])}" aria-label="Source">i</button></details></div>`).join('');
+ document.querySelectorAll('#levers .reveal').forEach(el=>io.observe(el));
+ const cb=M.paths.combo;
+ document.getElementById('combo').innerHTML=`<div><b>₹${cb.gtv_cr.toFixed(1)} cr</b><span>Year-3 ticket sales (reprice + white-label + Townscript)</span></div><div><b>${lk(cb.contribution_lakh*1e5)}</b><span>contribution</span></div><div><b>+${lk(cb.op_profit_lakh*1e5)}</b><span>profit · +${lk(cb.with_anchor_op_profit_lakh*1e5)} with one anchor</span></div>`;
+
+ /* 10 timeline */
+ onShow.set(document.getElementById('s-pilot'),()=>{document.getElementById('tlf').style.width='100%'});
+}).catch(()=>{document.getElementById('dcard').textContent='Model data could not be loaded.'});
+
+/* 9 playground */
+const PRE={"conservative":{"fee_pct":2.0,"gst_inclusive":false,"bearer":"cofee","buyer_fee_pct":0.0,"flat_fee":0.0,"mix_upi":68,"mix_credit":20,"mix_debit":4,"mix_nb":4,"mix_other":4,"mdr_upi":0.0,"mdr_credit":1.9,"mdr_debit":0.9,"mdr_nb":1.0,"mdr_other":1.1,"upi_mdr_over2000":0.0,"share_orders_over2000":35,"pa_cost_per_order":1.0,"tickets_per_order":1.8,"price":750,"tickets_per_event":200,"events":136,"refund_rate":4,"cb_rate":0.3,"cb_cost":300,"promo_pct":0.0,"support_per_ticket":2.5,"organisers_acquired":72,"organiser_cac":2000,"organisers_active":40,"paid_buyer_share":0,"consumer_cac":500,"tickets_per_buyer":1.5,"fixed":2533800},"base":{"fee_pct":2.0,"gst_inclusive":false,"bearer":"cofee","buyer_fee_pct":0.0,"flat_fee":0.0,"mix_upi":75,"mix_credit":13,"mix_debit":4,"mix_nb":4,"mix_other":4,"mdr_upi":0.0,"mdr_credit":1.9,"mdr_debit":0.9,"mdr_nb":1.0,"mdr_other":1.1,"upi_mdr_over2000":0.0,"share_orders_over2000":35,"pa_cost_per_order":1.0,"tickets_per_order":1.8,"price":957,"tickets_per_event":305,"events":227,"refund_rate":2.0,"cb_rate":0.3,"cb_cost":300,"promo_pct":0.0,"support_per_ticket":1.5,"organisers_acquired":72,"organiser_cac":1000,"organisers_active":57,"paid_buyer_share":0,"consumer_cac":500,"tickets_per_buyer":1.5,"fixed":2111500},"optimistic":{"fee_pct":2.0,"gst_inclusive":false,"bearer":"cofee","buyer_fee_pct":0.0,"flat_fee":0.0,"mix_upi":82,"mix_credit":9,"mix_debit":4,"mix_nb":4,"mix_other":4,"mdr_upi":0.0,"mdr_credit":1.9,"mdr_debit":0.9,"mdr_nb":1.0,"mdr_other":1.1,"upi_mdr_over2000":0.0,"share_orders_over2000":35,"pa_cost_per_order":1.0,"tickets_per_order":1.8,"price":1100,"tickets_per_event":360,"events":318,"refund_rate":1,"cb_rate":0.3,"cb_cost":300,"promo_pct":0.0,"support_per_ticket":1.0,"organisers_acquired":72,"organiser_cac":500,"organisers_active":74,"paid_buyer_share":0,"consumer_cac":500,"tickets_per_buyer":1.5,"fixed":1900350}};
+PRE.reprice=Object.assign({},PRE.base,{buyer_fee_pct:3});
+let cur=Object.assign({},PRE.base);
+const SL=['fee_pct','buyer_fee_pct','price','events','mix_upi','fixed_l'],MO=['tickets_per_event','gst_inclusive','bearer','upi_mdr_over2000','refund_rate','paid_buyer_share'];
+const fmt={fee_pct:v=>v+'%',buyer_fee_pct:v=>v+'%',price:v=>'₹'+(+v).toLocaleString('en-IN'),events:v=>(+v).toLocaleString('en-IN'),mix_upi:v=>v+'%',fixed_l:v=>'₹'+v+' L'};
+function fill(){SL.forEach(f=>{const el=document.getElementById(f);el.value=f==='fixed_l'?Math.round(cur.fixed/1e5):cur[f];document.getElementById('o_'+f).textContent=fmt[f](el.value)});MO.forEach(f=>{document.getElementById(f).value=String(cur[f])})}
+function read(){SL.forEach(f=>{const v=parseFloat(document.getElementById(f).value)||0;if(f==='fixed_l')cur.fixed=v*1e5;else cur[f]=v;document.getElementById('o_'+f).textContent=fmt[f](document.getElementById(f).value)});
+ MO.forEach(f=>{const v=document.getElementById(f).value;if(f==='gst_inclusive')cur[f]=v==='true';else if(f==='bearer')cur[f]=v;else cur[f]=parseFloat(v)||0});
+ const rest=100-cur.mix_upi;cur.mix_credit=rest*.52;cur.mix_debit=cur.mix_nb=cur.mix_other=rest*.16}
+function run(){read();const r=C.compute(cur);
+ const p=document.getElementById('r_profit');p.textContent=lk(r.operating_profit);p.style.color=r.operating_profit<0?'var(--coral)':'var(--ok)';
+ document.getElementById('r_be').textContent=cr(r.breakeven_gtv);document.getElementById('r_gtv').textContent=cr(r.gtv);
+ const k=r.waterfall_1000.contrib;const t=document.getElementById('r_take');t.textContent=r2(k);t.style.color=k<0?'var(--coral)':'';
+ const MAXG=30e7,pos=v=>Math.min(100,Math.max(0,v/MAXG*100))+'%';
+ document.getElementById('pinM').style.left=pos(18.94e7);document.getElementById('pinY').style.left=pos(r.gtv);
+ const pb=document.getElementById('pinB');pb.style.left=r.breakeven_gtv==null?'100%':pos(r.breakeven_gtv);document.getElementById('pinBl').textContent=r.breakeven_gtv==null?'Break-even: never':'Break-even '+cr(r.breakeven_gtv);
+ document.getElementById('gz').style.width=pos(r.gtv)}
+fill();run();
+document.getElementById('sliders').addEventListener('input',()=>{document.querySelectorAll('#preseg button').forEach(b=>b.setAttribute('aria-pressed','false'));run()});
+seg('preseg',v=>{cur=Object.assign({},PRE[v]);fill();run()});
+
+/* 11 verdict */
+const CONDS=['RBI payment-aggregator licence and PCI DSS confirmed','QR check-in, WhatsApp tickets, refunds and T+1 settlement ready','Price: organiser 2% + up to 3% buyer fee, shown upfront','Lean shared team, about ₹21 L a year','No paid ads for buyers','Pilot gates agreed before launch'];
+const ch=document.getElementById('checks');ch.innerHTML=CONDS.map((c,i)=>`<label class="chk reveal"><input type="checkbox" id="c${i}"><span>${esc(c)}</span></label>`).join('');
+document.querySelectorAll('#checks .reveal').forEach(el=>io.observe(el));
+function ready(){const n=[...ch.querySelectorAll('input')].filter(x=>x.checked).length;document.getElementById('ready').textContent=n===6?'All six met: fund the Kochi pilot.':`${n} of 6 conditions met`}
+ch.addEventListener('change',ready);ready();
+}
+</script>
+</body>
+</html>

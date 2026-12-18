@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COFEE Events: can it work in Kerala?</title>
+<meta name="claude:search" content="COFEE Events Kerala event ticketing study: BookMyShow, District, roadblocks, workarounds, roadmap, pilot gates, market size, sources">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --paper:light-dark(#f4f1ea,#141518);--paper2:light-dark(#e9e5da,#1d1f23);--card:light-dark(#fbfaf6,#1a1c20);
+ --ink:light-dark(#141518,#ecebe6);--mute:light-dark(#5a5c63,#a2a3aa);--rule:light-dark(#d3cdbf,#33353b);
+ --or:#e4570f;--orT:light-dark(#b2410a,#ff8b4d);--orS:light-dark(#fbe1d0,#3b2417);
+ --hatch:repeating-linear-gradient(135deg,light-dark(rgba(20,21,24,.38),rgba(236,235,230,.35)) 0 1.5px,transparent 1.5px 7px);
+ --hatchO:repeating-linear-gradient(135deg,rgba(228,87,15,.75) 0 1.5px,transparent 1.5px 7px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-stretch:80%;font-weight:800;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6.4vw,78px);line-height:.98;max-width:15ch}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1;max-width:20ch}
+h3{font-size:24px;line-height:1.1;font-stretch:88%}
+.q{color:var(--mute);font-size:18px;margin:0 0 12px}
+.lede{font-size:clamp(19px,1.7vw,22px);max-width:62ch;margin:18px 0 0;color:var(--ink)}
+.small{font-size:15px;color:var(--mute)}
+b,strong{font-weight:700}
+.o{color:var(--orT)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:85%;font-size:17px;white-space:nowrap;text-decoration:none}
+.brand i{width:14px;height:14px;background:var(--or);display:block}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:18px 12px 15px;font-size:15px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--or)}
+@media(max-width:820px){header .w{flex-wrap:wrap;gap:0}.brand{padding-top:12px;width:100%}nav{flex:1 1 100%}nav a{padding:12px 10px}}
+/* sections */
+section.ch{padding:96px 0 40px;border-top:1px solid var(--rule)}
+section.ch:first-of-type{border-top:0;padding-top:64px}
+.fig{margin:40px 0 0}
+.fig-note{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}
+.fig-note p{margin:0;max-width:44ch;font-size:16px;color:var(--mute)}
+.fig-note p b{color:var(--ink)}
+/* evidence chip */
+.ev{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);background:none;border:0;padding:2px 0 2px 3px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;vertical-align:1px;min-height:0}
+.ev:hover,.ev:focus-visible{color:var(--orT)}
+#pop{position:fixed;z-index:50;max-width:380px;background:var(--card);border:1.5px solid var(--ink);padding:16px 18px;font-size:15px;line-height:1.45;box-shadow:6px 6px 0 var(--ink);display:none}
+#pop .g{font:600 12px ui-monospace,Menlo,monospace;color:var(--mute);margin-bottom:6px}
+#pop .v{font-weight:800;font-size:20px;margin:6px 0}
+#pop a{color:var(--orT);word-break:break-word}
+/* ---------- hero stack ---------- */
+.stack{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(4,minmax(64px,1fr)) minmax(170px,1.4fr);border-top:2px solid var(--ink);margin-top:44px}
+.stack>div{padding:12px 10px;border-bottom:1px solid var(--rule);display:flex;align-items:center}
+.stack .hd{font-weight:700;font-size:15px;justify-content:center;text-align:center;border-bottom:2px solid var(--ink);padding:14px 6px;line-height:1.2}
+.stack .hd.us{color:var(--orT)}
+.stack .lay{font-size:16px;line-height:1.25}
+.stack .c{justify-content:center}
+.stack .us{background:color-mix(in srgb,var(--orS) 55%,transparent)}
+.mk{width:22px;height:22px;border:2px solid var(--ink);display:block}
+.mk.full{background:var(--ink)}.mk.half{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.us .mk{border-color:var(--or)}.us .mk.full{background:var(--or)}.us .mk.half{background:linear-gradient(90deg,var(--or) 50%,transparent 50%)}
+.stack .br{grid-row:span 3;border-left:3px solid var(--ink);padding:10px 0 10px 16px;font-size:15px;line-height:1.35;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.stack .br.b2{grid-row:span 5;border-left-color:var(--or)}
+.stack .br b{font-size:19px;font-stretch:85%;font-weight:800}
+.stack .grp{grid-column:1/6;font-weight:800;font-stretch:85%;font-size:15px;padding:18px 10px 6px;border-bottom:1px solid var(--ink)}
+.leg{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:14px;align-items:center}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg .mk{width:16px;height:16px}
+@media(max-width:820px){.stack{grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr))}.stack>div{padding:10px 4px}.stack .br{display:none}.stack .grp{grid-column:1/-1}.stack .lay{font-size:14px}.stack .hd{font-size:12px}.mk{width:18px;height:18px}}
+.answer{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:2px solid var(--ink)}
+.answer>div{padding:18px 24px 6px 0}
+.answer>div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.answer h3{margin-bottom:8px}
+.answer p{margin:0;font-size:16px}
+@media(max-width:820px){.answer{grid-template-columns:1fr}.answer>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+/* ---------- map ---------- */
+.mapwrap{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start}
+#map svg{width:100%;height:auto;display:block}
+#map .d{cursor:pointer}
+#map .d circle{fill:var(--or);fill-opacity:.85;stroke:var(--paper);stroke-width:2}
+#map .d.dim circle{fill:var(--ink);fill-opacity:.35}
+#map .d.sel circle{stroke:var(--ink);stroke-width:3}
+#map text{font:600 12px Archivo,sans-serif;fill:var(--ink)}
+#map text.t2{font-weight:400;fill:var(--mute)}
+.dpanel{border-top:2px solid var(--ink);padding-top:18px}
+.dpanel .big{font-size:clamp(48px,6vw,72px);font-weight:800;font-stretch:80%;line-height:1;color:var(--orT)}
+.dlist{margin-top:28px}
+.drow{display:grid;grid-template-columns:1fr 110px 70px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit;min-height:44px}
+.drow:hover .dn{text-decoration:underline}
+.drow.sel .dn{font-weight:700}
+.drow .bar{height:10px;background:var(--rule);position:relative}
+.drow .bar i{position:absolute;inset:0 auto 0 0;background:var(--or)}
+.drow .pc{text-align:right;font-size:15px}
+.drow .dn{font-size:16px}
+.drow .dn small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}#map{max-width:300px;margin:0 auto}}
+/* treemap */
+#tree{position:relative;height:440px;margin-top:20px}
+.tile{position:absolute;overflow:hidden;border:2px solid var(--paper);background:var(--paper2);display:flex;flex-direction:column;justify-content:flex-start;padding:8px 10px;font-size:13px;line-height:1.2;cursor:default}
+.tile .fill{position:absolute;left:0;right:0;bottom:0;background:var(--or);opacity:.9}
+.tile .tx{position:relative;z-index:1}
+.tile b{display:block;font-size:17px;font-stretch:85%}
+.tile.locked{background:var(--hatch),var(--paper2)}
+.tile.renew{background:var(--hatchO),var(--paper2)}
+.tile.white{background:var(--paper2);box-shadow:inset 0 0 0 3px var(--or)}
+.tile.open .fill{top:0}
+.tile.open .tx,.tile:not(.locked):not(.renew) .tx{text-shadow:0 0 6px var(--paper2)}
+.sw{width:18px;height:14px;display:inline-block;vertical-align:-2px}
+@media(max-width:600px){#tree{height:520px}}
+.funnel{margin-top:40px;border-top:2px solid var(--ink)}
+.fr{display:grid;grid-template-columns:200px 1fr 260px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.fr .v{font-size:30px;font-weight:800;font-stretch:80%}
+.fr .tr{height:30px;position:relative}
+.fr .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.fr.o2 .tr i{background:var(--or)}
+.fr.o3 .tr i{background:var(--or);opacity:.55}
+.fr p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.fr{grid-template-columns:1fr;gap:6px}}
+.guard{margin-top:28px;padding:16px 0 0;border-top:1px dashed var(--rule);font-size:15px;color:var(--mute);max-width:80ch}
+/* positioning */
+#pos svg{display:block;width:100%}
+#pos text{font-family:Archivo,sans-serif}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:32px;margin-top:28px}
+.cases>div{padding:16px 0 14px;border-top:2px solid var(--ink)}
+.cases .gl{height:26px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.cases .gl i{width:18px;height:18px;display:block}
+.gl .win{background:var(--or)}
+.gl .lose{background:var(--hatch);border:2px solid var(--ink)}
+.cases h4{margin:8px 0 4px;font-size:18px;font-stretch:85%;font-weight:800}
+.cases p{margin:0;font-size:14px;line-height:1.35;color:var(--mute)}
+
+/* roadblocks */
+.rbkey{display:flex;gap:30px;flex-wrap:wrap;margin:36px 0 0;font-size:15px}
+.rbkey span{display:flex;gap:10px;align-items:center}
+.tm{width:10px;height:38px;display:block;flex:none}
+.tm.S{background:var(--ink)}
+.tm.E{border:2px solid var(--ink);background:transparent}
+.tm.R{background:var(--hatch);border:2px solid var(--ink)}
+.rbhead{display:grid;grid-template-columns:1fr 70px 1fr 150px;gap:16px;margin-top:30px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-weight:700;font-size:15px}
+.rb{border-bottom:1px solid var(--rule)}
+.rb>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr 70px 1fr 150px;gap:16px;align-items:center;width:100%;padding:18px 0;cursor:pointer;min-height:44px}
+.rb>button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.rb .blk{display:flex;gap:14px;align-items:flex-start}
+.rb .blk .tm{height:auto;align-self:stretch;min-height:44px}
+.rb h4{margin:0;font-size:20px;font-stretch:85%;font-weight:800;line-height:1.15}
+.rb .sub{font-size:15px;color:var(--mute);margin-top:4px;line-height:1.35}
+.rb .arr svg{display:block;width:70px;height:40px}
+.rb .wk h4{color:var(--orT)}
+.eff{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.eff .m{display:flex;gap:3px}
+.eff .m i{width:30px;height:10px;border:1.5px solid var(--ink);display:block}
+.eff .m i.f{background:var(--or);border-color:var(--or)}
+.rb .more{display:none;grid-template-columns:1fr 1fr 1fr;gap:28px;padding:4px 0 26px 24px}
+.rb.open .more{display:grid}
+.rb .more h5{margin:0 0 6px;font-size:15px;font-weight:700}
+.rb .more p,.rb .more li{font-size:15px;margin:0 0 6px;line-height:1.45}
+.rb .more ul{margin:0;padding-left:18px}
+.rb .tog{font-size:13px;color:var(--mute);margin-top:6px}
+.rb.open .tog::after{content:" (close)"}
+@media(max-width:860px){.rbhead{display:none}.rb>button{grid-template-columns:1fr;gap:10px}.rb .arr{display:none}.rb .wk{padding-left:24px;border-left:3px solid var(--or)}.rb .eff{padding-left:24px}.rb .more{grid-template-columns:1fr;padding-left:0}}
+/* ways in */
+.routes{margin-top:44px;border-top:2px solid var(--ink)}
+.route{display:grid;grid-template-columns:230px 1fr 260px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule)}
+.route h4{margin:0;font-size:21px;font-stretch:85%;font-weight:800;line-height:1.1}
+.route .sub{font-size:14px;color:var(--mute);margin-top:4px}
+.track{position:relative;height:56px}
+.track .ln{position:absolute;left:0;right:0;top:27px;height:4px;background:var(--ink)}
+.track.b .ln{background:var(--or);height:6px;top:26px}
+.track.c .ln{background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 18px)}
+.track .head{position:absolute;right:-2px;top:19px;width:0;height:0;border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.track.b .head{border-left-color:var(--or)}
+.track .wall{position:absolute;left:52%;top:4px;width:18px;height:48px;background:var(--hatch),var(--paper);border:2.5px solid var(--ink)}
+.track .gate{position:absolute;left:45%;top:15px;width:26px;height:26px;transform:rotate(45deg);background:var(--paper);border:2.5px solid var(--ink)}
+.track .lab{position:absolute;top:-2px;font-size:13px;line-height:1.2;color:var(--mute);max-width:46%;background:var(--paper);padding-right:6px}
+.track .lab.r{left:calc(52% + 28px)}
+.track .lab.l{left:0;top:36px;font-size:13px}
+.route .out{font-size:16px;line-height:1.35}
+.route .out b{display:block;font-size:22px;font-stretch:82%}
+.route.dead .track .ln{opacity:.9}
+.route.dead .track .ln.after{left:calc(52% + 18px);background:transparent;border-top:3px dotted var(--rule)}
+@media(max-width:860px){.route{grid-template-columns:1fr;gap:8px}.track{height:auto;min-height:56px;padding-top:62px}.track .lab,.track .lab.r,.track .lab.l{position:static;display:block;max-width:none;background:none;padding:0}.track .ln,.track .head,.track .wall,.track .gate{margin:0}.route.dead .track .ln.after{left:calc(52% + 18px)}}
+.be{margin-top:70px}
+.berow{display:grid;grid-template-columns:240px 1fr 90px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.berow .bt{position:relative;height:26px}
+.berow .bt i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.berow.us .bt i{background:var(--or)}
+.berow.never .bt i{background:var(--hatch);border:1.5px solid var(--ink);right:0}
+.berow .vv{text-align:right;font-weight:800;font-stretch:85%;font-size:18px}
+.berow .nm{font-size:15px;line-height:1.25}
+.bescale{position:relative;margin-left:256px;margin-right:106px;height:0}
+.vline{position:absolute;top:-8px;width:0;border-left:2px dashed var(--ink);z-index:2}
+.vline span{position:absolute;top:-22px;left:6px;font-size:13px;white-space:nowrap;font-weight:600}
+.vline.o span{top:-42px!important;bottom:auto!important}
+.berow .nm{position:relative;z-index:3;background:var(--paper);justify-self:start;padding-right:6px}
+.vline.o{border-left-color:var(--or)}
+.vline.o span{color:var(--orT)}
+@media(max-width:860px){.berow{grid-template-columns:1fr 70px}.berow .nm{grid-column:1/-1}.bescale{margin-left:0;margin-right:86px}}
+/* roadmap */
+.rmwrap{overflow-x:auto;margin-top:40px;padding-bottom:8px}
+.rm{min-width:1000px;display:grid;grid-template-columns:130px 1.5fr repeat(7,1fr);position:relative}
+.rm .th{font-size:14px;font-weight:700;padding:10px 6px;border-bottom:2px solid var(--ink);text-align:left;line-height:1.2}
+.rm .th small{display:block;font-weight:400;color:var(--mute)}
+.rm .lane{grid-column:1;font-weight:800;font-stretch:85%;font-size:16px;padding:12px 8px 12px 0;border-bottom:1px solid var(--rule);line-height:1.15}
+.rm .cell{border-bottom:1px solid var(--rule);border-left:1px dashed var(--rule)}
+.rm .bar{margin:6px 3px;padding:7px 9px;font-size:13px;line-height:1.25;background:var(--ink);color:var(--paper);z-index:1;align-self:center}
+.rm .bar.o{background:var(--or);color:#fff}
+.rm .bar.l{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.rm .bar.lo{background:var(--orS);color:var(--ink);border:2px solid var(--or)}
+.rm .gaterow{display:contents}
+.gates{position:relative;height:96px;grid-column:2/-1}
+.gbtn{position:absolute;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0;min-width:44px}
+.gbtn i{width:22px;height:22px;transform:rotate(45deg);border:2.5px solid var(--ink);background:var(--paper);display:block}
+.gbtn span{font-size:12px;font-weight:700;white-space:nowrap}
+.gbtn.on i{background:var(--or);border-color:var(--or)}
+.gdetail{margin-top:24px;border-top:2px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:280px 1fr;gap:36px}
+.gdetail h3{font-size:28px}
+.glist{margin:0;padding:0;list-style:none}
+.glist li{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4}
+.glist li b{font-stretch:85%}
+.glist li.stop b{color:var(--orT)}
+@media(max-width:820px){.gdetail{grid-template-columns:1fr;gap:14px}.glist li{grid-template-columns:1fr;gap:2px}}
+.y3{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:2px solid var(--ink)}
+.y3>div{padding:16px 20px 4px 0}
+.y3>div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.y3 .n{font-size:clamp(34px,4vw,48px);font-weight:800;font-stretch:80%;line-height:1}
+.y3 p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.y3{grid-template-columns:1fr 1fr}.y3>div:nth-child(3){padding-left:0;border-left:0}}
+.scrollhint{font-size:13px;color:var(--mute);display:none}
+@media(max-width:1040px){.scrollhint{display:block;margin-top:8px}}
+/* call */
+.call{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border-top:2px solid var(--ink)}
+.call>div{padding:22px 28px 10px 0}
+.call>div+div{padding-left:28px;border-left:1px solid var(--rule)}
+.call .tag{font-weight:800;font-stretch:85%;font-size:22px;display:flex;align-items:center;gap:10px}
+.call .tag i{width:18px;height:18px;display:block}
+.call p{font-size:17px}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.4}
+.checks li i{width:20px;height:20px;border:2px solid var(--ink);display:block;margin-top:2px}
+.unk{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.unk>div{padding:16px 22px 6px 0}
+.unk>div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.unk h4{margin:0 0 6px;font-size:19px;font-stretch:85%;font-weight:800}
+.unk p{margin:0 0 6px;font-size:15px}
+@media(max-width:820px){.call,.unk{grid-template-columns:1fr}.call>div+div,.unk>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+/* sources */
+details.src{margin-top:36px;border-top:2px solid var(--ink)}
+details.src>summary{cursor:pointer;padding:16px 0;font-weight:800;font-stretch:85%;font-size:22px;list-style:none;min-height:44px}
+details.src>summary::before{content:"+ ";color:var(--orT)}
+details.src[open]>summary::before{content:"− "}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.filters input,.filters select{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);min-height:44px;border-radius:0}
+.filters input{flex:1;min-width:220px}
+.ltab{width:100%;border-collapse:collapse;font-size:14px}
+.ltab th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 8px 8px 0;font-size:13px}
+.ltab td{border-bottom:1px solid var(--rule);padding:9px 8px 9px 0;vertical-align:top;line-height:1.4}
+.ltab td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap}
+.gr{display:inline-block;width:20px;height:20px;line-height:17px;text-align:center;font:700 11px ui-monospace,Menlo,monospace;border:1.5px solid var(--ink)}
+.gr.V{background:var(--ink);color:var(--paper)}
+.gr.A{border-style:dashed}
+@media(max-width:700px){.ltab thead{display:none}.ltab tr{display:block;border-bottom:1px solid var(--rule);padding:10px 0}.ltab td{display:block;border:0;padding:2px 0}}
+.limits{columns:2;column-gap:40px;font-size:15px;color:var(--mute);margin-top:24px}
+.limits p{margin:0 0 10px;break-inside:avoid}
+@media(max-width:700px){.limits{columns:1}}
+footer{padding:40px 0 70px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:60px}
+.tip{position:fixed;z-index:40;pointer-events:none;background:var(--card);border:1.5px solid var(--ink);padding:10px 12px;font-size:14px;line-height:1.35;max-width:300px;display:none;box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:600px){.w{padding:0 18px}body{font-size:17px}section.ch{padding-top:72px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="brand" href="#idea"><i></i>COFEE Events · Kerala</a>
+ <nav id="nav" aria-label="Chapters">
+  <a href="#idea">The idea</a><a href="#kerala">Kerala today</a><a href="#rivals">Who we're up against</a><a href="#blocks">Roadblocks and workarounds</a><a href="#wayin">The way in</a><a href="#roadmap">Roadmap</a><a href="#call">The call</a><a href="#sources">Sources</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- ============ THE IDEA ============ -->
+<section class="ch" id="idea"><div class="w">
+ <p class="q">Can COFEE take a share of Kerala's event ticketing from BookMyShow and District?</p>
+ <h1>Not by copying them. By being the ticketing for organisers who already have fans.</h1>
+ <p class="lede">BookMyShow and District charge organisers 9–15% because they <b>bring buyers</b>. COFEE brings none yet. What COFEE already owns is the part underneath: moving the money, settling the next day, letting people in at the gate, and giving organisers their buyer list.</p>
+
+ <div class="stack" id="stack" role="table" aria-label="What each player owns in event ticketing"></div>
+ <div class="leg"><span><i class="mk full"></i>Strong</span><span><i class="mk half"></i>Partly</span><span><i class="mk"></i>None</span><span>Sources: District's take rate <button class="ev" data-ev="CMP-11">CMP-11</button>, BookMyShow reports <button class="ev" data-ev="CMP-40">CMP-40</button>, link pricing <button class="ev" data-ev="SEC-29">SEC-29</button></span></div>
+
+ <div class="answer">
+  <div><h3>The market is real, but small</h3><p>Kerala sells about <b>₹65 cr</b> of event tickets a year. About <b>₹19 cr</b> of it is open to a newcomer. Kochi is half.</p></div>
+  <div><h3>2% on its own doesn't pay</h3><p>COFEE keeps <b>₹14</b> of each ₹1,000 ticket. Adding a visible <b>3% buyer fee</b> lifts that to <b>₹43</b>, which is still half of what incumbents take.</p></div>
+  <div><h3>Growth can't be bought</h3><p>One ticket buyer from ads costs about <b>₹500</b>. Buyers have to arrive through organisers' own links, so COFEE wins organisers, not shoppers.</p></div>
+ </div>
+</div></section>
+
+<!-- ============ KERALA TODAY ============ -->
+<section class="ch" id="kerala"><div class="w">
+ <p class="q">Where is the money, and how much of it can we reach?</p>
+ <h2>Half of Kerala's ticket sales happen in Kochi. The big events are mostly locked up.</h2>
+ <div class="mapwrap fig">
+  <div id="map" aria-label="Map of Kerala, circles sized by yearly ticket sales"></div>
+  <div>
+   <div class="dpanel" id="dpanel" aria-live="polite"></div>
+   <div class="dlist" id="dlist"></div>
+   <p class="small" style="margin-top:12px">Ticket sales outside the big anchor events, base case. Split from Allevents listings <button class="ev" data-ev="SUP-60">SUP-60</button> and our live BookMyShow and District scan <button class="ev" data-ev="OBS-snapshot">OBS</button>.</p>
+  </div>
+ </div>
+
+ <h3 style="margin-top:80px;font-size:30px">What gets sold, and what's open to COFEE</h3>
+ <p class="small" style="max-width:70ch;margin:8px 0 0">Box size is yearly ticket sales. The orange part of each box is what a newcomer could realistically serve: sold online, and by organisers who could switch.</p>
+ <div id="tree"></div>
+ <div class="leg"><span><i class="sw" style="background:var(--or)"></i>Open to COFEE</span><span><i class="sw" style="background:var(--paper2);box-shadow:inset 0 0 0 3px var(--or)"></i>Self-run: only as white-label</span><span><i class="sw" style="background:var(--hatchO),var(--paper2)"></i>Exclusive, can switch at renewal</span><span><i class="sw" style="background:var(--hatch),var(--paper2)"></i>Locked to an incumbent</span></div>
+
+ <div class="funnel" id="funnel"></div>
+ <p class="guard"><b style="color:var(--ink)">Not counted anywhere above:</b> COFEE's existing 2,000+ institutes and 6 lakh students. The site's claims are unverified, and fee-paying parents aren't ticket buyers. They count only as a possibly cheaper way to sign academies that stage recitals and tournaments. The pilot tests that.</p>
+</div></section>
+
+<!-- ============ RIVALS ============ -->
+<section class="ch" id="rivals"><div class="w">
+ <p class="q">Who are we actually up against?</p>
+ <h2>At 2%, COFEE isn't a cheaper BookMyShow. It's priced like a payment link.</h2>
+ <p class="lede">Organisers choose by two things: what it costs, and whether the platform sells tickets for them. Marketplaces sit top right. Payment links sit bottom left. The corner everyone wants, cheap <i>and</i> bringing buyers, can't be afforded at Kerala's margins.</p>
+ <div class="fig" id="pos"></div>
+ <p class="small">Incumbent commissions aren't published. The range comes from District's implied take <button class="ev" data-ev="CMP-11">CMP-11</button>, Paytm's 14.9% <button class="ev" data-ev="CMP-24">CMP-24</button> and organiser reports <button class="ev" data-ev="CMP-40">CMP-40</button>. Cost of a paid buyer <button class="ev" data-ev="GTM-02">GTM-02</button>.</p>
+
+ <h3 style="margin-top:72px;font-size:30px">Nobody has won this market on a low fee</h3>
+ <div class="cases" id="cases"></div>
+</div></section>
+
+<!-- ============ ROADBLOCKS ============ -->
+<section class="ch" id="blocks"><div class="w">
+ <p class="q">What will get in the way, and what do we do about each?</p>
+ <h2>Nine roadblocks. Four of them never go away; we design around them.</h2>
+ <p class="lede">Each row shows a roadblock, the workaround, and how much of the problem it actually removes. Tap a row for the evidence and what's left over afterwards.</p>
+ <div class="rbkey">
+  <span><i class="tm S"></i><span><b>Structural</b><br><span class="small">Can't be removed. Design around it.</span></span></span>
+  <span><i class="tm E"></i><span><b>Execution</b><br><span class="small">Can be cleared with work.</span></span></span>
+  <span><i class="tm R"></i><span><b>Regulatory</b><br><span class="small">Must be cleared before launch.</span></span></span>
+  <span><span class="eff"><span class="m"><i class="f"></i><i class="f"></i><i></i></span></span><span><b>How much the workaround removes</b><br><span class="small">3 = gone · 2 = smaller · 1 = we live with it</span></span></span>
+ </div>
+ <div class="rbhead"><span>Roadblock</span><span></span><span>Workaround</span><span>Removes</span></div>
+ <div id="rbs"></div>
+</div></section>
+
+<!-- ============ WAY IN ============ -->
+<section class="ch" id="wayin"><div class="w">
+ <p class="q">So which way in?</p>
+ <h2>Three routes into the market. Only one gets through today.</h2>
+ <div class="routes">
+  <div class="route dead">
+   <div><h4>A. Consumer events app</h4><div class="sub">A BookMyShow-style destination at 2%</div></div>
+   <div class="track"><div class="ln" style="right:48%"></div><div class="ln after"></div><div class="wall" title="Blocked"></div><span class="lab r">Wall: buying a buyer costs ₹500. A ticket earns COFEE ₹14–43.</span></div>
+   <div class="out"><b>Never breaks even</b>Loses about ₹2.5 cr a year by Year 3, roughly ₹6 cr over three years.</div>
+  </div>
+  <div class="route">
+   <div><h4 class="o">B. Organiser ticketing</h4><div class="sub">Organisers bring their own fans via a COFEE link</div></div>
+   <div class="track b"><div class="ln"></div><i class="head"></i><span class="lab l">Shared CoFee team · 2% + 3% buyer fee · features at link prices</span></div>
+   <div class="out"><b class="o">Breaks even at ₹5.1 cr</b>27% of the open market, reachable by Year 3. At 2% alone it needs ₹15.9 cr.</div>
+  </div>
+  <div class="route">
+   <div><h4>C. B, then discovery</h4><div class="sub">Add city pages and "follow an organiser" later</div></div>
+   <div class="track c"><div class="ln"></div><i class="head"></i><div class="gate"></div><span class="lab r" style="left:calc(45% + 34px)">Gate: Kochi carries 30–40 live COFEE events at once</span></div>
+   <div class="out"><b>Year 2 onwards</b>Only after B works. Discovery is a feature on top, not a funded app.</div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:72px;font-size:30px">Sales COFEE needs to break even, against what Kerala can give</h3>
+ <p class="small" style="margin:8px 0 26px">Yearly ticket sales, ₹ cr. Dashed lines: the whole market open to COFEE, and what's realistic by Year 3.</p>
+ <div class="be" id="be"></div>
+</div></section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="ch" id="roadmap"><div class="w">
+ <p class="q">What happens, in what order, and when do we stop?</p>
+ <h2>Three years, one city at a time, with a stop/go gate before every step up.</h2>
+ <p class="lede">Nothing grows on hope. Each diamond is a gate with numbers set in advance. Miss the stop line and the spending ends. Tap a diamond to see its numbers.</p>
+ <div class="rmwrap"><div class="rm" id="rm"></div></div>
+ <p class="scrollhint">Scroll sideways to see the whole timeline.</p>
+ <div class="gdetail" id="gdetail" aria-live="polite"></div>
+ <div class="y3" id="y3"></div>
+</div></section>
+
+<!-- ============ CALL ============ -->
+<section class="ch" id="call"><div class="w">
+ <p class="q">What should leadership decide?</p>
+ <h2>Conditional go. Fund a six-month Kochi pilot, not a consumer app.</h2>
+ <div class="call">
+  <div><div class="tag"><i style="background:var(--or)"></i>Fund this</div><p><b>Organiser-first ticketing</b>, run as an add-on by the CoFee team in Kochi for six months, at about <b>₹14 lakh</b>. The target is 45 organisers, 90 events and ₹1 cr of ticket sales, with the gates above enforced.</p></div>
+  <div><div class="tag"><i style="background:var(--hatch);border:2px solid var(--ink)"></i>Don't fund this</div><p><b>A consumer events app</b> to take on BookMyShow and District. On the evidence it loses about <b>₹6 cr</b> over three years. It isn't a path to BookMyShow scale, and it isn't a venture-style marketplace bet.</p></div>
+ </div>
+ <h3 style="margin-top:56px;font-size:28px">Proceed only if all six hold</h3>
+ <ul class="checks" id="checks" style="margin-top:14px"></ul>
+ <h3 style="margin-top:56px;font-size:28px">What we still don't know, and how the pilot finds out</h3>
+ <div class="unk">
+  <div><h4>What incumbents really charge</h4><p>Commissions aren't public. Our 9–15% comes from implied take rates and reports.</p><p class="small">15–20 organiser interviews in Kochi, asking what they actually pay and get.</p></div>
+  <div><h4>Whether organisers will switch</h4><p>There's no Kerala evidence either way. The best-matched low-fee player, Townscript, shut down.</p><p class="small">Pilot target: 45 signed, 30 active, at least half running a second event.</p></div>
+  <div><h4>Whether buyers accept a 3% fee</h4><p>The whole business case rests on it, and it's untested.</p><p class="small">A/B test: half the organisers on 2%, half on 2% + 3%. Compare conversion. Plus a survey of 300 or more buyers.</p></div>
+ </div>
+</div></section>
+
+<!-- ============ SOURCES ============ -->
+<section class="ch" id="sources"><div class="w">
+ <p class="q">Where does every number come from?</p>
+ <h2>471 sourced facts behind this page.</h2>
+ <p class="lede">Every grey code on this page (like <button class="ev" data-ev="CMP-11">CMP-11</button>) opens its source. The full list is below. <span class="gr V">V</span> verified, <span class="gr E">E</span> estimated with a stated method, <span class="gr A">A</span> assumption.</p>
+ <details class="src" id="ledger"><summary>Open the full evidence list</summary>
+  <div class="filters"><input id="lq" type="search" placeholder="Search claims, sources, ids" aria-label="Search evidence"><select id="lg" aria-label="Grade"><option value="">All grades</option><option value="V">Verified</option><option value="E">Estimated</option><option value="A">Assumption</option></select><select id="lw" aria-label="Topic"><option value="">All topics</option></select></div>
+  <p class="small" id="lcount"></p>
+  <table class="ltab"><thead><tr><th>Id</th><th>Claim</th><th>Value</th><th>Grade</th><th>Source</th></tr></thead><tbody id="lbody"></tbody></table>
+ </details>
+ <div class="limits">
+  <p><b style="color:var(--ink)">How it was done.</b> Desk research plus a live scan of BookMyShow and District listings, 11–13 December 2026. December is peak season, so listing counts were scaled down by seasonal weights.</p>
+  <p><b style="color:var(--ink)">Incumbent fees</b> are implied take rates and reports, not contract terms. Organiser interviews must confirm them.</p>
+  <p><b style="color:var(--ink)">Payment costs</b> are public benchmarks, not COFEE's actual rates. Replace them first.</p>
+  <p><b style="color:var(--ink)">Market ranges</b> (₹31–221 cr) are outer bounds with every input low or every input high, not confidence intervals.</p>
+  <p><b style="color:var(--ink)">Guardrail.</b> No COFEE subscriber, institute or fee-volume figure is used in market size or volume forecasts.</p>
+ </div>
+</div></section>
+</main>
+<footer><div class="w">Prepared for KeyValue leadership · COFEE Events Kerala study · Figures in ₹; 1 crore = 100 lakh · Model run 13 Dec 2026</div></footer>
+<div id="pop" role="dialog" aria-label="Source"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ev=id=>`<button class="ev" data-ev="${esc(id)}">${esc(id==='OBS-snapshot'?'OBS':id)}</button>`;
+const cr=v=>'₹'+(v>=10?v.toFixed(0):v.toFixed(1))+' cr';
+let M,E;
+try{[M,E]=await Promise.all([fetch('data/model.json').then(r=>r.json()),fetch('data/evidence.json').then(r=>r.json())])}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Data failed to load.</p>');return}
+const EV=new Map(E.map(r=>[r.id,r]));
+
+/* ---------- source popover ---------- */
+const pop=$('pop');
+document.addEventListener('click',e=>{const b=e.target.closest('.ev');
+ if(b){e.preventDefault();e.stopPropagation();const r=EV.get(b.dataset.ev);if(!r)return;
+  const G={V:'Verified',E:'Estimated',A:'Assumption'}[r.grade]||r.grade;
+  pop.innerHTML=`<div class="g">${esc(r.id)} · ${esc(G)}</div><div>${esc(r.claim)}</div>${r.value!==''&&r.value!=null?`<div class="v">${esc(r.value)} ${esc(r.unit||'')}</div>`:''}<div class="small">${esc(r.period||'')}</div><div style="margin-top:8px">${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source_title||r.url)}</a>`:esc(r.source_title||r.method_or_limits||'')}</div>`;
+  pop.style.display='block';const bb=b.getBoundingClientRect(),pw=Math.min(380,innerWidth-24);pop.style.maxWidth=pw+'px';
+  let x=Math.min(bb.left,innerWidth-pw-12),y=bb.bottom+8;pop.style.left=Math.max(12,x)+'px';pop.style.top=y+'px';
+  const ph=pop.offsetHeight;if(y+ph>innerHeight-10)pop.style.top=Math.max(10,bb.top-ph-8)+'px';return}
+ if(!e.target.closest('#pop'))pop.style.display='none'});
+addEventListener('keydown',e=>{if(e.key==='Escape')pop.style.display='none'});
+addEventListener('scroll',()=>{pop.style.display='none'},{passive:true});
+const tip=$('tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-10)+'px';tip.style.top=(e.clientY+16)+'px'};
+const hideTip=()=>tip.style.display='none';
+
+/* ---------- nav scrollspy ---------- */
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.ch').forEach(s=>io.observe(s));
+
+/* ---------- 1. stack ---------- */
+const COLS=['BookMyShow','District','Payment links','COFEE today'];
+const S=[
+ {g:'Bringing buyers: what organisers pay 9–15% for'},
+ {n:'Audience and discovery',v:[2,2,0,0]},
+ {n:'Exclusive big events',v:[2,2,0,0]},
+ {n:'A brand ticket buyers trust',v:[2,2,1,1]},
+ {g:'Running the sale: worth about 2%, the price of a payment link'},
+ {n:'Event page and checkout',v:[2,2,1,1]},
+ {n:'Payments processed in-house (free UPI)',v:[1,1,2,2]},
+ {n:'Next-day settlement to organiser',v:[0,1,2,2]},
+ {n:'QR entry at the gate',v:[2,2,0,1]},
+ {n:'Buyer list goes to the organiser',v:[0,0,2,2]},
+];
+const MK=['','half','full'];
+let sh=`<div class="hd" role="columnheader" style="justify-content:flex-start;text-align:left">What it takes</div>`+COLS.map((c,i)=>`<div class="hd${i===3?' us':''}" role="columnheader">${esc(c)}</div>`).join('')+`<div class="hd br-h" role="columnheader" style="border-bottom:2px solid var(--ink)"></div>`;
+let first=true,second=true;
+S.forEach(r=>{
+ if(r.g){sh+=`<div class="grp">${esc(r.g)}</div>`+(r.g.startsWith('Bring')?'<div class="grp-sp" style="border-bottom:1px solid var(--ink)"></div>':'<div class="grp-sp" style="border-bottom:1px solid var(--ink)"></div>');return}
+ sh+=`<div class="lay" role="cell">${esc(r.n)}</div>`+r.v.map((v,i)=>`<div class="c${i===3?' us':''}" role="cell" aria-label="${esc(COLS[i])}: ${['none','partly','strong'][v]}"><i class="mk ${MK[v]}"></i></div>`).join('');
+ if(first&&S.indexOf(r)===1){sh+=`<div class="br"><b>The incumbents' moat</b>This is demand. COFEE has none of it, and buying it costs ₹500 a buyer.</div>`;first=false}
+ else if(second&&S.indexOf(r)===5){sh+=`<div class="br b2"><b class="o">COFEE's head start</b>The plumbing is already built and paid for: in-house UPI, T+1 settlement, an events module with check-in.</div>`;second=false}
+});
+$('stack').innerHTML=sh;
+if(matchMedia('(max-width:820px)').matches)document.querySelectorAll('.grp-sp,.br-h').forEach(e=>e.remove());
+
+/* ---------- 2. map ---------- */
+const D=M.market.districts;
+const NOTE=[
+ ['34+ DJ venues, a comedy circuit, LuLu Bolgatty (3,000) and Adlux halls, 12,000-person festivals, and most BookMyShow and District listings.','Pilot city, months 0–6'],
+ ['Workshops dominate the listings. Tagore Theatre (905) and Nishagandhi. IFFK, Huddle Global and Greenfield cricket are white-label targets.','Second city, from month 7 if Kochi passes'],
+ ['District lists 24 events here. Super League Kerala crowds are strongest in the north.','Third city, from month 9'],
+ ['Occasional mall and hotel shows. Lulu Thrissur holds 5,000.','Serve organisers who come to us'],
+ ['Rare but huge rap crowds, with overselling incidents. A use case for capacity-capped tickets.','Opportunistic'],
+ ['Occasional shows in malls and hotels.','Serve organisers who come to us'],
+ ['The boat race (self-run), retreats and one-off New Year events.','White-label only'],
+ ['No paid-event evidence found.','Not targeted']];
+const PTS=[['Kasaragod',12.5,75.0,4],['Kannur',11.87,75.37,5],['Wayanad',11.6,76.08,6],['Kozhikode',11.25,75.78,2],['Malappuram',11.07,76.07,7],['Palakkad',10.78,76.65,4],['Thrissur',10.52,76.21,3],['Ernakulam',9.98,76.28,0],['Idukki',9.85,76.97,7],['Kottayam',9.59,76.52,5],['Alappuzha',9.5,76.34,6],['Pathanamthitta',9.26,76.78,7],['Kollam',8.89,76.61,5],['Thiruvananthapuram',8.52,76.94,1]];
+const OUT=[[12.78,74.87],[12.45,74.99],[12.1,75.18],[11.85,75.37],[11.55,75.6],[11.25,75.77],[10.95,75.88],[10.6,75.98],[10.3,76.1],[10.0,76.22],[9.7,76.29],[9.35,76.38],[9.0,76.5],[8.75,76.65],[8.5,76.9],[8.28,77.08],[8.33,77.22],[8.65,77.17],[9.05,77.2],[9.4,77.18],[9.75,77.25],[10.05,77.25],[10.3,77.22],[10.45,76.95],[10.65,76.85],[10.85,76.85],[11.1,76.75],[11.35,76.5],[11.6,76.4],[11.85,76.05],[12.1,75.85],[12.35,75.55],[12.6,75.3],[12.78,75.05]];
+const mx=lon=>20+(lon-74.6)/(77.6-74.6)*300, my=lat=>16+(12.9-lat)/(12.9-8.1)*520;
+const cnt=PTS.reduce((a,p)=>(a[p[3]]=(a[p[3]]||0)+1,a),{});
+let sel=0;
+function drawMap(){
+ let h=`<svg viewBox="0 0 340 560" role="img" aria-label="Kerala districts sized by ticket sales"><path d="M${OUT.map(p=>mx(p[1]).toFixed(1)+','+my(p[0]).toFixed(1)).join('L')}Z" fill="var(--paper2)" stroke="var(--ink)" stroke-width="1.5"/>`;
+ h+=`<text x="${mx(74.75)}" y="${my(9.6)}" class="t2" transform="rotate(-62 ${mx(74.75)} ${my(9.6)})">Arabian Sea</text>`;
+ PTS.forEach(p=>{const g=D[p[3]];const r=Math.max(4,Math.sqrt(g.gtv_cr_base/cnt[p[3]])*7.2);
+  h+=`<g class="d${p[3]===sel?' sel':''}${D[p[3]].share<.03?' dim':''}" data-i="${p[3]}" tabindex="0" role="button" aria-label="${esc(p[0])}"><circle cx="${mx(p[2])}" cy="${my(p[1])}" r="${r}"/></g>`});
+ [[7,'Kochi ₹23 cr','pilot city',10],[13,'Thiruvananthapuram ₹9 cr','month 7+',-150],[3,'Kozhikode ₹5 cr','month 9+',-100]].forEach(([k,a,b,dx])=>{const p=PTS[k];const rr=Math.max(4,Math.sqrt(D[p[3]].gtv_cr_base/cnt[p[3]])*7.2);const x=mx(p[2])+(dx>0?rr+8:-rr-2),y=my(p[1]);
+  h+=`<text x="${dx>0?x:x-4}" y="${y-2}" text-anchor="${dx>0?'start':'end'}">${esc(a)}</text><text class="t2" x="${dx>0?x:x-4}" y="${y+13}" text-anchor="${dx>0?'start':'end'}">${esc(b)}</text>`});
+ $('map').innerHTML=h+'</svg>';
+}
+function selD(i){sel=i;drawMap();const d=D[i];
+ $('dpanel').innerHTML=`<div class="small">${esc(d.name)} · ${esc(d.tier)}</div><div class="big">${cr(d.gtv_cr_base)} <span style="font-size:.4em;color:var(--mute);font-weight:600">${Math.round(d.share*100)}% of Kerala</span></div><p style="margin:12px 0 4px;font-size:17px">${esc(NOTE[i][0])}</p><p style="margin:0;font-weight:700">${esc(NOTE[i][1])} ${d.ids.slice(0,2).map(ev).join('')}</p>`;
+ document.querySelectorAll('.drow').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));}
+$('dlist').innerHTML=D.map((d,i)=>`<button class="drow" data-i="${i}"><span class="dn">${esc(d.name)}<small>${esc(NOTE[i][1])}</small></span><span class="bar"><i style="width:${d.share*200}%"></i></span><span class="pc">${cr(d.gtv_cr_base)}</span></button>`).join('');
+$('dlist').addEventListener('click',e=>{const b=e.target.closest('.drow');if(b)selD(+b.dataset.i)});
+$('map').addEventListener('click',e=>{const g=e.target.closest('.d');if(g)selD(+g.dataset.i)});
+$('map').addEventListener('keydown',e=>{const g=e.target.closest('.d');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selD(+g.dataset.i)}});
+selD(0);
+
+/* treemap */
+const A=M.market.anchors.by_controller;
+const items=M.market.categories.map(c=>({n:c.name.replace(/ \(.*\)/,''),v:c.base.gtv_cr,f:c.online*c.switch,k:'cat',note:c.note}))
+ .concat([{n:'League football & cricket (exclusive deals)',v:A.challenger_exclusive[1],k:'renew',note:'Super League Kerala on SkillBox, India matches on TicketGenie. Proves Kerala anchors do switch, at renewal.'},
+  {n:'Self-run institutions',v:A.self_run[1],k:'white',note:'Nehru Trophy, IFFK (~12,000 delegates), Biennale, Huddle Global. Open as white-label ticketing.'},
+  {n:'Kerala Blasters home games',v:A.incumbent_exclusive[1],k:'locked',note:'On District. Crowds fell from 27,518 to 15,894. Contestable only at renewal.'},
+  {n:'Big marathons',v:A.open_multi[1],k:'open',f:1,note:'UST Trivandrum 14,000+, Kochi 8,000+. Multi-platform: open today.'}]).sort((a,b)=>b.v-a.v);
+function squarify(arr,x,y,w,h){const tot=arr.reduce((s,a)=>s+a.v,0),sc=w*h/tot,rest=arr.map(a=>({...a,a:a.v*sc})),out=[];
+ const worst=(row,side)=>{const s=row.reduce((t,r)=>t+r.a,0),mxx=Math.max(...row.map(r=>r.a)),mn=Math.min(...row.map(r=>r.a));return Math.max(side*side*mxx/(s*s),s*s/(side*side*mn))};
+ while(rest.length){const side=Math.min(w,h),row=[rest.shift()];while(rest.length&&worst(row.concat(rest[0]),side)<=worst(row,side))row.push(rest.shift());
+  const s=row.reduce((t,r)=>t+r.a,0);
+  if(w>=h){const cw=s/h;let yy=y;row.forEach(r=>{const hh=r.a/cw;out.push({...r,x,y:yy,w:cw,h:hh});yy+=hh});x+=cw;w-=cw}
+  else{const rh=s/w;let xx=x;row.forEach(r=>{const ww=r.a/rh;out.push({...r,x:xx,y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}}
+ return out}
+const tree=$('tree');
+function drawTree(){const W=tree.clientWidth,H=tree.clientHeight;if(!W)return;
+ tree.innerHTML=squarify(items,0,0,W,H).map(t=>{const cls=t.k==='cat'?'':t.k;const big=t.w>96&&t.h>54;
+  const open=t.k==='cat'?t.v*t.f:(t.k==='open'?t.v:0);
+  const tipH=`<b>${esc(t.n)}</b><br>₹${t.v.toFixed(1)} cr a year${t.k==='cat'?` · ₹${open.toFixed(1)} cr open to COFEE (${Math.round(t.f*100)}%)`:''}<br><span style="color:var(--mute)">${esc(t.note)}</span>`;
+  return `<div class="tile ${cls}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px" data-tip="${esc(tipH)}">${t.k==='cat'||t.k==='open'?`<i class="fill" style="height:${(t.f||0)*100}%"></i>`:''}${big?`<span class="tx"><b>₹${t.v.toFixed(1)} cr</b>${esc(t.n)}</span>`:(t.w>50&&t.h>28?`<span class="tx"><b style="font-size:14px">₹${t.v.toFixed(1)}</b></span>`:'')}</div>`}).join('')}
+new ResizeObserver(drawTree).observe(tree);
+tree.addEventListener('mousemove',e=>{const t=e.target.closest('.tile');t?showTip(e,t.dataset.tip):hideTip()});
+tree.addEventListener('mouseleave',hideTip);
+tree.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t&&matchMedia('(hover:none)').matches){showTip(e,t.dataset.tip);setTimeout(hideTip,3500)}});
+
+const T=M.market, F=[
+ [T.tam_cr.base,'All of Kerala','Every paid event ticket sold in a year. Three methods agree: listings ₹60 cr, venue capacity ₹66 cr, categories ₹70 cr.',['OBS-snapshot','DEM-17']],
+ [T.sam_kerala_cr.base,'Open to COFEE',"Minus what's sold offline, organisers who depend on a marketplace for buyers, and locked or exclusive big events.",['MOD-21']],
+ [M.som.rows[2].som_gtv_cr,'Realistic by Year 3',"About 35% of what's open. Kerala supports roughly 57 active COFEE organisers.",['MOD-21']]];
+$('funnel').innerHTML=F.map((f,i)=>`<div class="fr${i?' o'+(i+1):''}"><div><div class="v${i?' o':''}">${i===0?'₹65 cr':cr(f[0])}</div><div class="small" style="color:var(--ink);font-weight:700">${esc(f[1])}</div></div><div class="tr"><i style="width:${f[0]/T.tam_cr.base*100}%"></i></div><p>${esc(f[2])} ${f[3].map(ev).join('')}</p></div>`).join('');
+
+/* ---------- 3. positioning ---------- */
+const pos=$('pos');
+function drawPos(){const W=pos.clientWidth;if(!W)return;const nar=W<640,H=nar?440:500,l=nar?40:66,r=nar?12:24,t=20,b=nar?64:58;
+ const X=v=>l+v/150*(W-l-r),Y=v=>H-b-v/4*(H-b-t),fs=nar?11:13;
+ let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Map of ticketing players by fee and buyers brought"><defs><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="7" style="fill:var(--ink)" opacity=".35"/></pattern><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--or)"/></marker></defs>`;
+ // zones
+ s+=`<rect x="${X(0)}" y="${Y(4)}" width="${X(nar?62:80)-X(0)}" height="${Y(2.3)-Y(4)}" fill="url(#hp)" style="stroke:var(--ink)" stroke-width="1.5"/>`;
+ const zx=X(0)+10;
+ s+=`<rect x="${zx-4}" y="${Y(4)+8}" width="${X(nar?62:80)-X(0)-12}" height="${nar?78:66}" style="fill:var(--paper)"/>`;
+ s+=nar?`<text x="${zx}" y="${Y(4)+24}" font-size="${fs+1}" font-weight="800" style="fill:var(--ink)"><tspan x="${zx}">Cheap and</tspan><tspan x="${zx}" dy="15">brings buyers:</tspan></text><text x="${zx}" y="${Y(4)+56}" font-size="${fs}" style="fill:var(--ink)"><tspan x="${zx}">no one can</tspan><tspan x="${zx}" dy="14">afford it</tspan></text>`:`<text x="${zx}" y="${Y(4)+28}" font-size="${fs+2}" font-weight="800" style="fill:var(--ink)">Cheap AND brings buyers</text><text x="${zx}" y="${Y(4)+46}" font-size="${fs}" style="fill:var(--ink)">Nobody can afford this corner.</text><text x="${zx}" y="${Y(4)+62}" font-size="${fs}" style="fill:var(--mute)">A buyer from ads costs ₹500. A ticket earns ₹14–43.</text>`;
+ s+=`<rect x="${X(36)}" y="${Y(1.85)}" width="${X(88)-X(36)}" height="${Y(.62)-Y(1.85)}" style="fill:var(--orS);stroke:var(--or)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ s+=`<text x="${X(88)-8}" y="${Y(1.85)+18}" text-anchor="end" font-size="${fs}" font-weight="800" style="fill:var(--orT)">The opening</text><text x="${X(88)-8}" y="${Y(1.85)+34}" text-anchor="end" font-size="${fs-1}" style="fill:var(--ink)">${nar?'':'link prices + ticketing features + trust'}</text>`;
+ // axes
+ s+=`<line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" style="stroke:var(--ink)" stroke-width="2"/><line x1="${l}" y1="${t}" x2="${l}" y2="${H-b}" style="stroke:var(--ink)" stroke-width="2"/>`;
+ [0,25,50,75,100,125,150].forEach(v=>{if(nar&&v%50)return;s+=`<line x1="${X(v)}" y1="${H-b}" x2="${X(v)}" y2="${H-b+6}" style="stroke:var(--ink)"/><text x="${X(v)}" y="${H-b+20}" text-anchor="middle" font-size="${fs}" style="fill:var(--mute)">₹${v}</text>`});
+ s+=`<text x="${l}" y="${H-8}" font-size="${fs}" font-weight="700" style="fill:var(--ink)">${nar?'Fee on a ₹1,000 ticket (organiser + buyer) →':'What organiser and buyer pay together on a ₹1,000 ticket →'}</text>`;
+ (nar?[[0,'None'],[4,'Most']]:[[0,'None'],[2,'Some'],[4,'Most']]).forEach(([v,lab])=>{s+=`<text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="${fs-1}" style="fill:var(--mute)">${lab}</text>`});
+ s+=`<text transform="translate(${nar?11:16} ${Y(2)}) rotate(-90)" text-anchor="middle" font-size="${fs}" font-weight="700" style="fill:var(--ink)">Buyers the platform brings →</text>`;
+ // incumbents
+ [['BookMyShow',3.7],['District',3.15]].forEach(([n,yv])=>{s+=`<line x1="${X(94.4)}" y1="${Y(yv)}" x2="${X(141.6)}" y2="${Y(yv)}" style="stroke:var(--ink)" stroke-width="12"/><text x="${X(141.6)}" y="${Y(yv)-12}" text-anchor="end" font-size="${fs+1}" font-weight="800" style="fill:var(--ink)">${n}</text>`});
+ s+=`<text x="${X(141.6)}" y="${Y(3.15)+26}" text-anchor="end" font-size="${fs-1}" style="fill:var(--mute)">₹94–142 to organisers, plus buyer fees</text>`;
+ // link cluster
+ [[0,.12,'Personal UPI QR ₹0'],[23.01,.12,'Cashfree ₹23.01'],[23.6,.12,'Razorpay / PayU link ₹23.60'],[27.14,.12,'Instamojo ₹27.14'],[29.5,.28,'KonfHub Lite ₹29.50'],[44.25,.28,'KonfHub Silver ₹44.25']].forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" style="fill:var(--ink)"><title>${esc(p[2])}</title></circle>`});
+ s+=nar?`<text x="${X(46)+10}" y="${Y(.22)+4}" font-size="${fs}" font-weight="800" style="fill:var(--ink)">Payment links ₹0–44</text>`:`<text x="${X(46)+10}" y="${Y(.2)+4}" font-size="${fs}" style="fill:var(--ink)"><tspan font-weight="800">Payment links and tools</tspan><tspan x="${X(46)+10}" dy="15" style="fill:var(--mute)">₹0–44 · sell no tickets for you</tspan></text>`;
+ // cofee
+ const tx=X(23.6),ty=Y(.72),px=X(59),py=Y(1.22);
+ s+=`<path d="M${tx+9},${ty-4} Q${(tx+px)/2},${ty-34} ${px-14},${py+4}" fill="none" style="stroke:var(--or)" stroke-width="2.5" marker-end="url(#ah)"/>`;
+ s+=`<circle cx="${tx}" cy="${ty}" r="8" style="fill:var(--or)"/><text x="${nar?l+6:tx-12}" y="${nar?ty+22:ty+4}" text-anchor="${nar?'start':'end'}" font-size="${fs}" font-weight="800" style="fill:var(--orT)">COFEE today, 2%</text>`;
+ s+=`<circle cx="${px}" cy="${py}" r="11" style="fill:var(--paper);stroke:var(--or)" stroke-width="4"/><text x="${px+18}" y="${py-2}" font-size="${fs+1}" font-weight="800" style="fill:var(--orT)">COFEE plan: ₹59</text><text x="${px+18}" y="${py+14}" font-size="${fs-1}" style="fill:var(--ink)">${nar?'2% + 3% buyer fee':"2% + 3% buyer fee · organisers' fans"}</text>`;
+ pos.innerHTML=s+'</svg>'}
+new ResizeObserver(drawPos).observe(pos);
+
+const CASES=[
+ ['win','Won by a niche','TicketNew','Won the cinemas BookMyShow neglected, starting in Chennai.',null],
+ ['win','Won by own content','Insider','Ticketed its parent company\'s own festivals.',null],
+ ['win','Won by anchors','MeraEvents','Charged about 2%, but grew through anchor deals, not the low fee.','GTM-57'],
+ ['win','Won an anchor','SkillBox','Took Super League Kerala exclusive. Kerala anchors do switch.','LRG-24'],
+ ['lose','Shut down','Townscript','The closest low-fee model. Sold to BookMyShow\'s parent, now no longer operating.','GTM-58'],
+ ['lose','Gave up low fees','DICE','Dropped its "no booking fees" promise to win top shows.','GTM-60'],
+ ['lose','Failed at the gate','Kyazoonga','Its site crashed during the 2011 World Cup ticket sale.','GTM-59']];
+$('cases').innerHTML=CASES.map(c=>`<div><div class="gl"><i class="${c[0]}"></i>${esc(c[1])}</div><h4>${esc(c[2])}</h4><p>${esc(c[3])} ${c[4]?ev(c[4]):''}</p></div>`).join('');
+
+/* ---------- 4. roadblocks ---------- */
+const RB=[
+ {t:'S',n:'No audience of our own',s:'BookMyShow sells in 700+ cities; District has ~2 mn monthly buyers. Ads cost ~₹500 per buyer.',w:'Don\'t buy buyers. Sell to organisers who bring their own fans.',ws:'Every ticket sold through the organiser\'s own link. SEO event pages, no ads.',e:2,
+  ev:['A paid ticket buyer costs about ₹500 (₹63–2,150 range); a ticket earns COFEE ₹14–43. Lifetime value to cost: 0.05×.','51% of fans attend because they\'ve followed the artist for years; only 4% cite FOMO. Trust flows from artist to link.'],ids:['GTM-02','GTM-46'],
+  must:'At least 80% of tickets sold through organisers\' own channels.',left:'Organisers who need a platform to sell for them stay on BookMyShow. If more than half of pilot organisers say they need buyers, reposition.'},
+ {t:'E',n:'Organisers don\'t switch for a lower fee',s:'Townscript shut down. DICE dropped its no-fee promise. No Kerala switching evidence.',w:'Features at link prices, plus a reason to move now',ws:'T+1 settlement, QR check-in, WhatsApp tickets, refunds, buyer data, an "official link". Field sales and a Townscript migration offer.',e:2,
+  ev:['Townscript, the closest low-fee model, is no longer operating.','Field-sold organiser costs about ₹6,100 and earns COFEE ₹16,000–50,000 a year.','Kerala police warn of Instagram → WhatsApp → UPI ticket scams and tell buyers to use official platforms.'],ids:['GTM-58','GTM-60','GTM-38','DEM-21'],
+  must:'45 organisers signed and 30 active in six months; half run a second event.',left:'Unproven until the pilot. Fees alone have never moved organisers anywhere.'},
+ {t:'S',n:'2% barely pays',s:'COFEE keeps ₹13.79 of a ₹1,000 ticket. A credit-card sale loses money.',w:'Add a visible 3% buyer fee',ws:'Shown upfront, capped at ₹30. COFEE keeps ₹43.06; break-even falls from ₹15.9 cr to ₹5.1 cr.',e:3,
+  ev:['UPI costs nothing to accept; credit cards cost about 1.9%, which turns a 2% card sale into a loss.','A buyer fee must be shown upfront under the consumer authority\'s drip-pricing rules.','Total ₹59 on a ₹1,000 ticket, against ₹94–142 plus buyer fees on incumbents.'],ids:['PAY-01','PAY-18','PAY-61'],
+  must:'Buyers accept a visible fee: the fee group converts no more than 10% worse than the 2%-only group.',left:'Buyer reaction is untested. If it fails, fall back to passing card costs through.'},
+ {t:'S',n:'The market is small',s:'₹65 cr a year in all of Kerala; ₹19 cr open to a newcomer; half of it in Kochi.',w:'Run lean, then add sources the market forgets',ws:'Shared CoFee team at ~₹21 L a year. White-label for self-run institutions. Chennai and Coimbatore later.',e:1,
+  ev:['Three independent methods agree on ₹60–70 cr.','Kerala supports about 57 active COFEE organisers by Year 3.'],ids:['OBS-snapshot','DEM-17','MOD-21'],
+  must:'Fixed cost stays near ₹21 L a year until sales justify more.',left:'A ceiling of roughly ₹10 cr of sales by Year 3. This is a small, profitable add-on, not a BookMyShow-scale business.'},
+ {t:'S',n:'Big events are locked',s:'Kerala Blasters on District; Super League Kerala on SkillBox. ₹20–27 cr sits in these deals.',w:'Take what\'s open now, bid at renewal',ws:'Marathons are open today. White-label IFFK, Nehru Trophy, Biennale. Bid for a league at renewal once the gates work.',e:2,
+  ev:['Kerala Blasters home games sell on District; crowds fell from 27,518 to 15,894.','Super League Kerala moved to SkillBox: Kerala anchors do switch.'],ids:['LRG-14','LRG-01','LRG-24'],
+  must:'Win 2 of the ~5 self-run anchors within 18 months.',left:'Renewal dates are outside our control.'},
+ {t:'E',n:'Only Kochi has enough events',s:'A city needs 30–40 live events at once to feel worth browsing. Only Kochi has it.',w:'One city at a time',ws:'Kochi only for six months. A second city only after Kochi passes its gate twice.',e:3,
+  ev:['Allevents lists Kochi 92, Thiruvananthapuram 43, Kozhikode 24.'],ids:['SUP-60','OBS-snapshot'],
+  must:'Kochi passes "continue" for two months in a row.',left:'Growth is slower than a state-wide launch, by design.'},
+ {t:'E',n:'Others already offer 0%',s:'Yano, HighApe and Cashfree\'s first-₹20-lakh offer charge nothing.',w:'Don\'t match 0%. Compete on features and trust.',ws:'Price is not the moat. The floor is set by what the product does.',e:1,
+  ev:['Cashfree waives fees on a new merchant\'s first ₹20 lakh.'],ids:['SEC-34','SEC-04'],
+  must:'Organisers value check-in, settlement and data enough to pay ₹24 a ticket.',left:'Some price-only organisers will always pick free.'},
+ {t:'R',n:'Licence and rules',s:'No public RBI aggregator or PCI DSS claim. UPI fee from 2027. Entertainment tax unclear.',w:'Clear them before the first ticket',ws:'Confirm the licence against RBI\'s list. Show the buyer fee upfront. Get a legal opinion on local tax.',e:3,
+  ev:['A 0.4% UPI fee on orders over ₹2,000 is notified but postponed. It would raise break-even by about 8%.','Kerala local bodies may levy 24–48% entertainment tax; unresolved after GST. It falls on the organiser.','Ticket GST: exempt to ₹500, 18% above, also the organiser\'s.'],ids:['PAY-06','PAY-44','PAY-61'],
+  must:'RBI payment-aggregator authorisation and PCI DSS confirmed for CoFee Fintech.',left:"The 2027 UPI fee may still arrive. It's already in the numbers."},
+ {t:'E',n:'One bad night at a big gate',s:'Kyazoonga\'s 2011 crash. CUSAT 2023. Overselling at Kasaragod.',w:'Prove scale on runs before stadiums',ws:'Marathons first (14,000+ runners). Capacity-capped tickets as a safety feature.',e:2,
+  ev:['Kyazoonga\'s site failed during the 2011 World Cup sale.','Rap shows in Kasaragod and Palakkad drew crowds beyond capacity.'],ids:['GTM-59','SUP-14'],
+  must:'Gate operations proven at marathon scale without failure.',left:'One public failure can end the brand in events.'}];
+const TNAME={S:'Structural',E:'Execution',R:'Regulatory'},ENAME=['','We live with it','Makes it smaller','Removes it'];
+const arrow=`<svg viewBox="0 0 70 40" aria-hidden="true"><path d="M4 20 C 24 20, 24 6, 40 6 S 56 20, 62 20" fill="none" style="stroke:var(--or)" stroke-width="2.5"/><path d="M56 14 L64 20 L56 26" fill="none" style="stroke:var(--or)" stroke-width="2.5"/><rect x="26" y="22" width="12" height="14" fill="url(#hp2)" style="stroke:var(--ink)" stroke-width="2"/></svg>`;
+$('rbs').innerHTML=`<svg width="0" height="0" style="position:absolute"><defs><pattern id="hp2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="5" style="fill:var(--ink)"/></pattern></defs></svg>`+RB.map((r,i)=>`<div class="rb" id="rb${i}"><button aria-expanded="false" aria-controls="rbm${i}">
+ <div class="blk"><i class="tm ${r.t}" title="${TNAME[r.t]}"></i><div><h4>${esc(r.n)}</h4><div class="sub">${esc(r.s)}</div><div class="tog">${TNAME[r.t]} · evidence</div></div></div>
+ <div class="arr">${arrow}</div>
+ <div class="wk"><h4>${esc(r.w)}</h4><div class="sub">${esc(r.ws)}</div></div>
+ <div class="eff"><span class="m">${[1,2,3].map(k=>`<i class="${k<=r.e?'f':''}"></i>`).join('')}</span>${ENAME[r.e]}</div>
+</button><div class="more" id="rbm${i}"><div><h5>Evidence</h5><ul>${r.ev.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${r.ids.map(ev).join(' ')}</p></div><div><h5>What must be true</h5><p>${esc(r.must)}</p></div><div><h5>What's left over</h5><p>${esc(r.left)}</p></div></div></div>`).join('');
+$('rbs').addEventListener('click',e=>{if(e.target.closest('.ev'))return;const b=e.target.closest('.rb>button');if(!b)return;const rb=b.parentElement;const o=rb.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+/* ---------- 5. break-even ---------- */
+const O=M.options,SAM=T.sam_kerala_cr.base,Y3=M.som.rows[2].som_gtv_cr,MAX=60;
+const BE=[['A. Consumer app at 2%',null,'never'],['B. Organiser ticketing, own team, 2%',O.B.breakeven_gtv_cr,''],['B. Shared CoFee team, 2%',O.B_lean.breakeven_gtv_cr,''],['B. Shared team, 2% + 3% buyer fee',O.D.breakeven_gtv_cr,'us']];
+$('be').innerHTML=`<div class="bescale"><div class="vline" style="left:${SAM/MAX*100}%;height:${BE.length*48+10}px"><span>Open to COFEE ₹${SAM.toFixed(1)} cr</span></div><div class="vline o" style="left:${Y3/MAX*100}%;height:${BE.length*48+10}px"><span style="top:auto;bottom:-22px">Year 3 reach ₹${Y3.toFixed(1)} cr</span></div></div>`+
+ BE.map(b=>`<div class="berow ${b[2]}"><div class="nm">${esc(b[0])}</div><div class="bt"><i style="${b[1]?`width:${Math.min(100,b[1]/MAX*100)}%`:''}"></i></div><div class="vv${b[2]==='us'?' o':''}">${b[1]?'₹'+b[1].toFixed(1)+' cr':'Never'}</div></div>`).join('')+`<p class="small" style="margin-top:30px">Option A can never break even because buying buyers costs more per ticket than the fee earns. The dedicated team needs nearly three times the open market.</p>`;
+
+/* ---------- 6. roadmap ---------- */
+const HDR=[['Before launch','~2 months'],['Months 1–3','Kochi pilot'],['Months 4–6','Kochi pilot'],['Months 7–9',''],['Months 10–12',''],['Months 13–18',''],['Months 19–24',''],['Year 3','']];
+const LANES=[
+ ['Clearances',[[1,1,'Confirm RBI licence and PCI DSS','l'],[1,1,'Legal view on entertainment tax','l'],[1,2,'Interview 15–20 organisers; survey 300 buyers','lo']]],
+ ['Product',[[1,1,'Ship QR check-in, WhatsApp tickets, refunds, T+1, data export',''],[7,8,'Light discovery: city pages, follow an organiser','l']]],
+ ['Cities',[[2,3,'Kochi only','o'],[4,8,'Kochi','lo'],[4,8,'+ Thiruvananthapuram, 1 rep',''],[5,8,'+ Kozhikode',''],[7,8,'Size Chennai, Coimbatore','l']]],
+ ['Organisers',[[2,3,'Sign 45 organisers: workshops, comedy, indie gigs, runs','o'],[2,4,'Townscript migration offer: first 3 events at 1%',''],[3,3,'One venue partner','']]],
+ ['Pricing',[[2,3,'A/B: 2% vs 2% + 3% buyer fee','o'],[4,8,'Roll out the winning price','lo']]],
+ ['Big events',[[4,6,'White-label pitches: IFFK, KSUM, Akademi',''],[5,6,'Marathons: prove the gates',''],[6,8,'Bid for a league at renewal','l']]]];
+let rh='<div class="th"></div>'+HDR.map(h=>`<div class="th">${esc(h[0])}<small>${esc(h[1])||'&nbsp;'}</small></div>`).join('');
+let row=2;
+LANES.forEach(([name,bars0])=>{const rowsUsed=[];const bars=bars0.map(b=>{let k=0;while((rowsUsed[k]||[]).some(o=>!(b[1]<o[0]||b[0]>o[1])))k++;(rowsUsed[k]=rowsUsed[k]||[]).push(b);return [...b,k]});const n=rowsUsed.length;rh+=`<div class="lane" style="grid-row:${row}/span ${n}">${esc(name)}</div>`;
+ for(let k=0;k<n;k++)for(let c=2;c<=9;c++)rh+=`<div class="cell" style="grid-row:${row+k};grid-column:${c}"></div>`;
+ bars.forEach(b=>{const k=b[4];rh+=`<div class="bar ${b[3]}" style="grid-row:${row+k};grid-column:${b[0]+1}/${b[1]+2}">${esc(b[2])}</div>`});row+=n});
+const GATES=[
+ {at:3,n:'Month 6: go / no-go',why:'The main decision. Numbers come from the model: ₹15 lakh a month is the ramp to ₹5.1 cr break-even by month 36.',rows:[['Continue','Monthly ticket sales ≥ ₹15 lakh, and ≥ 50% of organisers run a second event'],['Spend more','Cost to sign an organiser ≤ ₹16,000, and sales ≥ ₹22 lakh a month'],['Change price','Buyer-fee group converts ≥ 10% worse, or card share above 25%'],['Reposition','More than half of organisers say they need COFEE to bring buyers'],['Stop','Monthly sales under ₹7.5 lakh, or cost to sign an organiser over ₹32,000','stop']]},
+ {at:3.5,n:'Second city',why:'A second city adds about ₹10 lakh a year of fixed cost and needs about ₹2.3 cr of yearly sales to pay for itself.',rows:[['Go','Kochi passes "continue" two months in a row, and one venue or institution is signed'],['Wait','Otherwise, stay in Kochi','stop']]},
+ {at:5,n:'Big-event bid',why:'Kyazoonga\'s 2011 crash shows what a public failure at scale does to a ticketing brand.',rows:[['Go','Gate operations proven at marathon scale (14,000+ runners) without failure'],['Wait','Any check-in failure at scale','stop']]},
+ {at:6,n:'Discovery layer',why:'Discovery only helps when there\'s enough to browse, and only pays when a ticket earns more than a buyer costs.',rows:[['Go','Kochi sustains 30–40 live COFEE events at once'],['Spend on buyers','Only when earnings per ticket exceed the cost of a buyer'],['Wait','Below that, discovery stays a free feature, never a funded app','stop']]}];
+rh+=`<div class="lane" style="grid-row:${row};border-bottom:0">Gates</div><div class="gates" style="grid-row:${row}">`+GATES.map((g,i)=>`<button class="gbtn" data-g="${i}" style="left:${(g.at<=1?g.at*1.5:1.5+(g.at-1))/8.5*100}%;${i===1?'top:46px':''}"><i></i><span>${esc(g.n)}</span></button>`).join('')+'</div>';
+$('rm').innerHTML=rh;
+function selG(i){document.querySelectorAll('.gbtn').forEach(b=>b.classList.toggle('on',+b.dataset.g===i));const g=GATES[i];
+ $('gdetail').innerHTML=`<div><div class="small">Gate</div><h3>${esc(g.n)}</h3><p class="small" style="margin-top:10px">${esc(g.why)}</p></div><ul class="glist">${g.rows.map(r=>`<li class="${r[2]||''}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('')}</ul>`}
+$('rm').addEventListener('click',e=>{const b=e.target.closest('.gbtn');if(b)selG(+b.dataset.g)});selG(0);
+const C=M.paths.combo;
+$('y3').innerHTML=[[cr(C.gtv_cr),'ticket sales a year by Year 3, from repricing, white-label and Townscript organisers'],['₹'+C.op_profit_lakh.toFixed(1)+' L','operating profit in Year 3. ₹'+C.with_anchor_op_profit_lakh.toFixed(1)+' L if one big event is won'],['₹16–20 L','cash needed over three years before it pays back'],['₹14 L','the pilot: six months, Kochi, before any larger commitment']].map(x=>`<div><div class="n">${esc(x[0])}</div><p>${esc(x[1])}</p></div>`).join('');
+
+/* ---------- 7. checks ---------- */
+['RBI payment-aggregator authorisation and PCI DSS are confirmed for CoFee Fintech.','Organiser essentials ship before launch: QR check-in, WhatsApp tickets, refunds, T+1 settlement and buyer-data export.','Pricing is 2% to the organiser (GST on top) plus a buyer fee of up to 3% shown upfront, or card costs passed through.','The team stays lean and shared: one dedicated sales rep plus part-time CoFee support and marketing, about ₹21 lakh a year.','No paid consumer ads until a ticket earns more than a buyer costs.','The pilot gates are agreed in advance and enforced, including the stop line.'].forEach(t=>$('checks').insertAdjacentHTML('beforeend',`<li><i></i><span>${esc(t)}</span></li>`));
+
+/* ---------- 8. ledger ---------- */
+const ws=[...new Set(E.map(r=>r.workstream).filter(Boolean))].sort();
+$('lw').insertAdjacentHTML('beforeend',ws.map(w=>`<option>${esc(w)}</option>`).join(''));
+function drawL(){const q=$('lq').value.trim().toLowerCase(),g=$('lg').value,w=$('lw').value;
+ const f=E.filter(r=>(!g||r.grade===g)&&(!w||r.workstream===w)&&(!q||[r.id,r.claim,r.source_title,r.value].join(' ').toLowerCase().includes(q)));
+ $('lcount').textContent=`${f.length} of ${E.length} facts${f.length>250?' · showing the first 250':''}`;
+ $('lbody').innerHTML=f.slice(0,250).map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.claim)}</td><td>${esc(r.value)} ${esc(r.unit||'')}</td><td><span class="gr ${esc(r.grade)}">${esc(r.grade)}</span></td><td>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source_title||'link')}</a>`:esc(r.source_title||r.method_or_limits||'')}</td></tr>`).join('')}
+['lq','lg','lw'].forEach(id=>$(id).addEventListener('input',drawL));
+$('ledger').addEventListener('toggle',()=>{if($('ledger').open&&!$('lbody').children.length)drawL()},{once:false});
+})();
+</script>
+</body>
+</html>

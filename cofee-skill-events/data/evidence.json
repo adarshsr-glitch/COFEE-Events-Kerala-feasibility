@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "COFEE Skill Events: Unified Evidence Ledger",
+    "compiled": "2026-12-16",
+    "grades": {
+      "F": "Sourced fact — read directly from a primary source",
+      "R": "Reported — published by a named source; read or from search snippet",
+      "E": "Estimate — derived by the analyst; method shown",
+      "A": "Assumption — no benchmark exists; value is a judgement call"
+    },
+    "confidence": {
+      "High": "Multiple corroborating sources or primary data",
+      "Med": "Single credible source or reasonable derivation",
+      "Low": "Sparse data, wide range, or cross-applied from a different context"
+    }
+  },
+
+  "market_sizing": [
+    {"id": "E-01", "item": "India creator economy market", "value": "~$15B (2026)", "source": "Grand View Research; Coherent Market Insights", "date": "Jun-Mar 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-02", "item": "India creator base", "value": "4.12M (2025)", "source": "ISB/Hashfame report", "date": "Jul 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-03", "item": "Non-metro creator share", "value": "66%", "source": "ISB/Hashfame", "date": "Jul 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-04", "item": "Creator share by state: KA 8%, TN 7%, AP 4%", "value": "KA 8%, TN 7%, AP 4%", "source": "ISB/Hashfame (Qoruz data)", "date": "2025", "grade": "R", "confidence": "Med", "cities": ["bengaluru", "hyderabad"], "categories": ["all"]},
+    {"id": "E-06", "item": "TagMango FY26 creator earnings", "value": "Rs 500+ crore", "source": "Mint, 4 Nov 2026", "date": "Nov 2026", "grade": "F", "confidence": "High", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-07", "item": "TagMango cumulative GMV", "value": "Rs 1,000+ crore", "source": "TOI, 23 Aug 2026; LinkedIn (Damani)", "date": "Aug/May 2026", "grade": "R", "confidence": "High", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-08", "item": "TagMango creators and learners", "value": "10,000+ creators; 200K paid learners/month", "source": "TagMango founder podcast (Offline Network)", "date": "Oct 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-09", "item": "Topmate experts and orders", "value": "27,194 proven experts; 584,596 paid orders in 12 months", "source": "topmate.io/experts; topmate.io/reports", "date": "Dec/Nov 2026", "grade": "F", "confidence": "High", "cities": ["all"], "categories": ["B", "E"]},
+    {"id": "E-15", "item": "India corporate training market", "value": "$13.8B (2026), 13% CAGR", "source": "ViralSocialTrends (citing IMARC)", "date": "Sep 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["B"]},
+    {"id": "E-17", "item": "Simplilearn live learning surge", "value": "+65% YoY to Rs 565 crore (FY25)", "source": "ViralSocialTrends (citing filings)", "date": "Sep 2026", "grade": "R", "confidence": "High", "cities": ["all"], "categories": ["B", "C"]},
+    {"id": "E-18", "item": "India yoga market", "value": "$5.06B (2025), 10.2% CAGR", "source": "Grand View Research", "date": "2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["D"]},
+    {"id": "E-19", "item": "India fitness facility market", "value": "Rs 16,200 crore (2024)", "source": "Deloitte India Fitness Report", "date": "2025", "grade": "R", "confidence": "High", "cities": ["all"], "categories": ["D"]},
+    {"id": "E-22", "item": "TRAI internet subscribers South India", "value": "KA 70.2M, TN 67.7M, AP 39.5M, TS 37.7M, KL 35.6M", "source": "TRAI Mar 2026", "date": "Jun 2026", "grade": "F", "confidence": "High", "cities": ["bengaluru", "hyderabad", "kochi"], "categories": ["all"]},
+    {"id": "E-23", "item": "Per-capita GSDP FY25-26", "value": "KA Rs 4.77L, TS Rs 4.62L, TN Rs 4.56L, KL Rs 3.46L, AP Rs 3.29L", "source": "MoSPI / StatisticsTimes", "date": "Oct 2026", "grade": "F", "confidence": "High", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-25", "item": "Digital products and courses segment India", "value": "~Rs 1,500 crore", "source": "FluxNote", "date": "Mar 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-26", "item": "Deepa R Bakes Coimbatore", "value": "5,000+ students, 200+ masterclasses, from Rs 499", "source": "deeparbakes.com", "date": "Dec 2026", "grade": "F", "confidence": "High", "cities": [], "categories": ["A", "D"]},
+    {"id": "E-27", "item": "Upgrow Academy Kerala/TN", "value": "382 batches, 4,000+ students, Rs 4,000-5,999", "source": "upgrowacademy.com", "date": "Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"], "categories": ["B"]},
+    {"id": "E-28", "item": "India craft workshop market", "value": "Rs 1,100 crore", "source": "InternetLifestyleHub", "date": "2026", "grade": "R", "confidence": "Low", "cities": ["all"], "categories": ["A"]},
+    {"id": "E-29", "item": "India experience economy", "value": "$32.2B (2024)", "source": "EEMA, via Mint", "date": "Dec 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]},
+    {"id": "E-30", "item": "Alive spending growth 90x YoY", "value": "90x", "source": "Alive Experience Economy Report 2025, via BusinessToday", "date": "Mar 2026", "grade": "R", "confidence": "Med", "cities": ["bengaluru", "mumbai", "hyderabad"], "categories": ["A", "D"]},
+    {"id": "E-31", "item": "55% of experience users spend on learning", "value": "55%", "source": "Alive report, via ET TravelWorld", "date": "Feb 2026", "grade": "R", "confidence": "Med", "cities": ["all"], "categories": ["all"]}
+  ],
+
+  "metro_observations": [
+    {"id": "M-01", "item": "Mumbai total events/week", "value": 2340, "source": "mumbai2go.in", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": ["mumbai"]},
+    {"id": "M-02", "item": "Mumbai workshop events (weekend)", "value": 590, "source": "mumbai2go.in/events/workshop/this-weekend", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": ["mumbai"]},
+    {"id": "M-03", "item": "The Corrner Room Mumbai upcoming events", "value": "145 listings", "source": "mumbai2go.in/venue/the-corrner-room", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": ["mumbai"]},
+    {"id": "M-04", "item": "Delhi NCR total events/week", "value": 1125, "source": "delhi2go.in/this-week", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": ["delhi_ncr"]},
+    {"id": "M-05", "item": "Delhi NCR workshop events/week", "value": 266, "source": "delhi2go.in/events/workshop/this-week", "date": "14 Dec 2026", "grade": "F", "confidence": "High", "cities": ["delhi_ncr"]},
+    {"id": "M-06", "item": "Chennai total events/week (416 workshops)", "value": 566, "source": "chennai2go.in/this-week", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": []},
+    {"id": "M-08", "item": "Hyderabad total events/week (507 workshops)", "value": 782, "source": "hyderabad2go.in/this-week", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": ["hyderabad"]},
+    {"id": "M-09", "item": "Bengaluru total events/week (644 workshops)", "value": 2655, "source": "bengaluru2go.in/this-week", "date": "15 Dec 2026", "grade": "F", "confidence": "High", "cities": ["bengaluru"]},
+    {"id": "M-10", "item": "Alive App FY25 revenue", "value": "Rs 44.2 lakh", "source": "Inc42/DataLabs", "date": "FY25", "grade": "R", "confidence": "High", "cities": ["bengaluru"], "categories": ["all"]},
+    {"id": "M-13", "item": "Alive ARR target", "value": "Rs 100 crore by Mar 2027", "source": "Alive PRNewswire", "date": "Nov 2025", "grade": "R", "confidence": "Med", "cities": ["all"]},
+    {"id": "M-14", "item": "Alive first profitable quarter in Bengaluru", "value": "Q2 2026", "source": "Alive PRNewswire, StartupFox", "date": "Sep 2026", "grade": "R", "confidence": "Med", "cities": ["bengaluru"]},
+    {"id": "M-15", "item": "Alive spending growth", "value": "90x YoY in 2025", "source": "Alive Experience Economy Report 2025, via BusinessToday", "date": "Mar 2026", "grade": "R", "confidence": "Med", "cities": ["all"]},
+    {"id": "M-17", "item": "RAYY Delhi NCR activities and partners", "value": "2,500+ activities, 1,500+ partners", "source": "EverythingExperiential", "date": "Nov 2026", "grade": "R", "confidence": "Med", "cities": ["delhi_ncr"]},
+    {"id": "M-19", "item": "Lyfskills activity centres mapped", "value": "26,582 across 9 cities; BLR ~7K, MUM ~8.5K, DEL ~11K", "source": "Lyfskills report, Apr 2026", "date": "Apr 2026", "grade": "R", "confidence": "Med", "cities": ["bengaluru", "mumbai", "delhi_ncr"]},
+    {"id": "M-20", "item": "Lyfskills density", "value": "BLR 8.7/sq km, Gurugram 3.2/sq km", "source": "Lyfskills report", "date": "Apr 2026", "grade": "R", "confidence": "Med", "cities": ["bengaluru", "delhi_ncr"]},
+    {"id": "M-21", "item": "Lyfskills metro signatures", "value": "BLR non-traditional, DEL fitness-first, MUM performing arts", "source": "Lyfskills report", "date": "Apr 2026", "grade": "R", "confidence": "Med", "cities": ["bengaluru", "delhi_ncr", "mumbai"]},
+    {"id": "M-22", "item": "Lyfskills independent operators", "value": "96% independently run", "source": "Lyfskills report", "date": "Apr 2026", "grade": "R", "confidence": "Med", "cities": ["all"]},
+    {"id": "M-23", "item": "District FY26 NOV", "value": "Rs 9,399 crore (42% YoY)", "source": "Eternal Annual Report FY26", "date": "FY26", "grade": "F", "confidence": "High", "cities": ["all"]},
+    {"id": "M-24", "item": "District FY26 revenue", "value": "Rs 973 crore (32% YoY)", "source": "Eternal Annual Report FY26", "date": "FY26", "grade": "F", "confidence": "High", "cities": ["all"]},
+    {"id": "M-25", "item": "District FY26 transactions", "value": "56 million (61% YoY)", "source": "Eternal Annual Report FY26", "date": "FY26", "grade": "F", "confidence": "High", "cities": ["all"]},
+    {"id": "M-35", "item": "Alive impulse booking AOV", "value": "Rs 4,000-5,000 (same-day)", "source": "Alive report, via BusinessToday", "date": "Mar 2026", "grade": "R", "confidence": "Med", "cities": ["bengaluru"]}
+  ],
+
+  "kerala_specific": [
+    {"id": "CAT-23", "item": "Kerala workshop prices on BMS", "value": "n=87, median Rs 799, mean Rs 931, range Rs 499-1,999", "source": "events_snapshot.csv (BMS)", "date": "11 Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"], "categories": ["A"]},
+    {"id": "CAT-24", "item": "Workshop organiser concentration", "value": "Loa Cafe 67 listings, Relish 8, Nihshreyasa 5, Chai Sutta Bar 3", "source": "events_snapshot.csv", "date": "11 Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"], "categories": ["A"]},
+    {"id": "CAT-26", "item": "Kerala dated races in 2026", "value": "32 (49 incl. 2027/TBA)", "source": "fatmarathoner.com", "date": "Jul 2026 update", "grade": "R", "confidence": "Med", "cities": ["kochi"], "categories": ["D"]},
+    {"id": "CAT-29", "item": "Townscript no longer operational", "value": "Shut down", "source": "townscript.com", "date": "Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"], "categories": ["all"]},
+    {"id": "CAT-44", "item": "Dhanam Business Summit pricing", "value": "Rs 2,999-3,999 + 18% GST", "source": "indiaeve.com", "date": "2026", "grade": "R", "confidence": "High", "cities": ["kochi"], "categories": ["B"]}
+  ],
+
+  "pricing_and_fees": [
+    {"id": "PF-01", "item": "BMS organiser commission (anecdotal)", "value": "~12%", "source": "Delhi comedian Abinash Mohapatra, Outlook Business", "date": "Nov 2024", "grade": "R", "confidence": "Low", "note": "Single quote; not a published rate card"},
+    {"id": "PF-02", "item": "District take rate range", "value": "9.2-12.3% per quarter", "source": "Derived from Eternal financials (revenue/NOV)", "date": "FY26", "grade": "E", "confidence": "Med"},
+    {"id": "PF-03", "item": "KonfHub Lite pricing", "value": "2.5% + 18% GST (UPI only)", "source": "konfhub.com/pricing", "date": "14 Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "PF-04", "item": "KonfHub Silver pricing", "value": "3.75% + 18% GST (all methods)", "source": "konfhub.com/pricing", "date": "14 Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "PF-05", "item": "TicketCookie convenience fee", "value": "3% + GST above Rs 500 tickets", "source": "Observed at checkout, 14 Dec 2026", "date": "14 Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "PF-06", "item": "Tikkl India pricing", "value": "8% per ticket (min Rs 25,000/event) + 2% card PG", "source": "tikkl.com/corp/pricing-india", "date": "14 Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "PF-07", "item": "Cashfree standard PG rate", "value": "1.95% + GST; 0% promo until 31 Mar 2027 (first Rs 20L GMV)", "source": "cashfree.com/payment-gateway-charges/", "date": "14 Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "PF-08", "item": "Razorpay PG rate", "value": "2% + GST", "source": "razorpay.com/pricing/", "date": "Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "PF-09", "item": "StubHub fee experiment: upfront disclosure costs ~14% conversions", "value": "14% more likely to buy when fees hidden vs shown upfront", "source": "Berkeley Haas / NBER w25186", "date": "Feb 2021", "grade": "R", "confidence": "Med", "note": "US data; 15% fee level; not directly transferable to 3% fee in India"},
+    {"id": "PF-10", "item": "LocalCircles: 83% pay convenience fees disapprovingly", "value": "83%", "source": "Outlook Business, 25 Oct 2023", "date": "Oct 2023", "grade": "R", "confidence": "Med", "note": "32,000+ responses. Only 5% prefer queuing."},
+    {"id": "PF-11", "item": "Bombay HC upheld convenience fees", "value": "Legal", "source": "Bar & Bench (PVR Ltd v. State of Maharashtra)", "date": "10 Jul 2025", "grade": "F", "confidence": "High"},
+    {"id": "PF-12", "item": "CCPA Dark Patterns Guidelines ban drip pricing", "value": "Prohibited", "source": "PIB 30 Nov 2023; afaqs", "date": "Nov 2023", "grade": "F", "confidence": "High"}
+  ],
+
+  "cofee_capabilities": [
+    {"id": "COF-08", "item": "Events module on homepage", "value": "Ready-To-Go Events, One-Click Registration, Smart Ticket Scanning, Powerful Analytics", "source": "cofee.life homepage", "date": "Dec 2026", "grade": "F", "confidence": "High"},
+    {"id": "COF-09", "item": "Events features", "value": "Multiple ticket types, custom forms, QR check-in, live dashboard, WhatsApp/SMS delivery", "source": "CoFee Events blog (18 Mar 2025)", "date": "Mar 2025", "grade": "F", "confidence": "Med", "note": "Blog claims; current state not verified"},
+    {"id": "COF-10", "item": "No automated refunds", "value": "Manual only", "source": "CoFee Events blog FAQ", "date": "Mar 2025", "grade": "F", "confidence": "Med"},
+    {"id": "COF-14", "item": "Fees collected", "value": "Rs 500 Cr+ cumulative", "source": "cofee.life homepage", "date": "Dec 2026", "grade": "F", "confidence": "Med", "note": "Company-reported, unaudited"},
+    {"id": "COF-15", "item": "Institutes", "value": "2,000+", "source": "cofee.life homepage", "date": "Dec 2026", "grade": "F", "confidence": "Med"},
+    {"id": "COF-18", "item": "Geographic distribution of customers", "value": "Kerala 62% (29 of 47 city-tagged logos); Bengaluru 9; Coimbatore 3; Hyderabad 3; Chennai 2", "source": "cofee.life homepage logo wall", "date": "Dec 2026", "grade": "E", "confidence": "Low", "note": "Marketing sample, not customer base"},
+    {"id": "RBI-07", "item": "COFEE is not a Payment Aggregator", "value": "Operates via Cashfree and Omniware (both RBI-authorised PAs)", "source": "RBI PA status list + CoFee T&C", "date": "Dec 2026", "grade": "E", "confidence": "High"}
+  ],
+
+  "organiser_behaviour": [
+    {"id": "OB-01", "item": "Switching signals: 9 Kerala organisers changed platform between editions", "value": "9 documented switches", "source": "organisers.md Section 3", "date": "Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"]},
+    {"id": "OB-02", "item": "Multi-homing: 5 Kerala organisers sell on multiple platforms simultaneously", "value": "5 documented", "source": "organisers.md Section 3", "date": "Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"]},
+    {"id": "OB-03", "item": "Townscript shutdown orphans organisers", "value": "6+ Kerala organisers with Townscript history need new tool", "source": "organisers.md Section 3", "date": "Dec 2026", "grade": "F", "confidence": "High", "cities": ["kochi"]},
+    {"id": "OB-04", "item": "Kerala fake ticket scams on Instagram/WhatsApp", "value": "Police advisory", "source": "Onmanorama, 25 Sep 2026", "date": "Sep 2026", "grade": "F", "confidence": "High", "cities": ["kochi"], "note": "Buyer-side trust problem; supports case for verified checkout links"},
+    {"id": "OB-05", "item": "No organiser complaints about fees found publicly", "value": "None found", "source": "organisers.md research (Reddit not searchable)", "date": "Dec 2026", "grade": "A", "confidence": "Low", "note": "Absence of evidence is not evidence of absence"}
+  ],
+
+  "unit_economics": [
+    {"id": "UE-01", "item": "Blended PG processing cost", "value": "0.355% of buyer gross", "source": "revenue_costs.md (PAY inputs)", "date": "Dec 2026", "grade": "E", "confidence": "Med"},
+    {"id": "UE-02", "item": "UPI P2M MDR on orders >Rs 2,000", "value": "0% (Dec 2026); 0.4% from 2027 (deferred)", "source": "NPCI circular 15 Sep 2026", "date": "Sep 2026", "grade": "R", "confidence": "Med"},
+    {"id": "UE-03", "item": "Buyer fee conversion loss estimate", "value": "0-5%, base 2%", "source": "StubHub experiment scaled + market comparison", "date": "Dec 2026", "grade": "E", "confidence": "Low-Med"},
+    {"id": "UE-04", "item": "Salesperson cost (Kochi, fully loaded)", "value": "Rs 33,000-45,000/month, base Rs 38,000", "source": "revenue_costs.md", "date": "Dec 2026", "grade": "E", "confidence": "Med"},
+    {"id": "UE-05", "item": "Organisers signed per rep per month", "value": "3/6/10", "source": "Paytm and Petpooja analogues", "date": "Dec 2026", "grade": "A", "confidence": "Low"},
+    {"id": "UE-06", "item": "Organiser CAC (field sales)", "value": "Rs 3,300-15,000, base Rs 6,300", "source": "Loaded rep cost / productivity", "date": "Dec 2026", "grade": "E", "confidence": "Low"},
+    {"id": "UE-07", "item": "Support cost per ticket", "value": "Rs 0.25-6.50 per order", "source": "Vendor benchmarks (chat Rs 25-45, voice Rs 55-130)", "date": "Dec 2026", "grade": "E", "confidence": "Low"},
+    {"id": "UE-08", "item": "Event cancellation rate", "value": "1-2% historical (industry); 5% high for Kerala", "source": "Billboard (Ticketmaster/Live Nation)", "date": "Dec 2026", "grade": "R", "confidence": "Med"},
+    {"id": "UE-09", "item": "Chargeback rate (cards)", "value": "0.1-1.0%, base 0.3%", "source": "revenue_costs.md (PAY)", "date": "Dec 2026", "grade": "E", "confidence": "Low"}
+  ]
+}

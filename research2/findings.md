@@ -1,10 +1,11 @@
-# Creator workshops: week-1 desk research findings
+# Creator workshops: desk research findings (updated 18 Dec 2026)
 
 **Scope:**
-- **Kochi and Bengaluru:** deep dive.
-- **Delhi, Mumbai and Hyderabad:** sample only.
+- **Kochi:** deep dive, with capture-recapture organiser count (pending manual Instagram count).
+- **Bengaluru:** desk sample, projected with the same model; its organiser pool is flagged "not yet counted".
+- **Delhi, Mumbai and Hyderabad:** sample only, no sizing.
 - **Acquisition:** no sales team; digital only.
-- **Method:** follows `../research-framework.md`.
+- **Method:** follows `../research-framework.md`. The single model is `model_v4.py` (builds on v3); it also feeds the dashboard in `../cofee-skill-events/dashboard.html`.
 
 **Status of the evidence:**
 - **Desk research only.** No interviews, ad test or pilot have been run yet.
@@ -14,164 +15,219 @@
 
 ## 1. Headline
 
-On desk evidence, a creator-workshop business run without a sales team looks **too small to pay back**, unless the fieldwork measures conversion near the high end of the published benchmarks.
+**Pilot in Kochi to measure conversion; scale to Bengaluru only if it passes. On today's evidence, year 1 does not pay for itself in either city in the conservative or base case.** Each city costs about ₹1.4–1.5 L a year to run (₹10k a month for support and admin, plus the cost of winning organisers).
 
-| Case | Organisers selling at month 24 | Fee income, year 2 | Cumulative result at month 24 |
+Revenue is built bottom-up: organisers targeted × conversion → organisers selling × events each month (with the month's seasonal factor) × tickets per event × median ticket price × what COFEE keeps. The organiser pool and price stay at their middle values in every case. Only the unmeasured inputs (conversion, events, seats sold, drop-out, cost to win an organiser) move, so the conservative case is not every worst value stacked at once.
+
+### Year 1 at 3% + 3% (COFEE keeps 3.99% after 1.95% payment cost)
+
+| Case | Kochi: onboarded / tickets | Kochi: year-1 revenue | Kochi: year-1 P&L | Bengaluru: onboarded / tickets | Bengaluru: year-1 revenue | Bengaluru: year-1 P&L |
+|---|---|---|---|---|---|---|
+| Conservative | 4.8 / 118 | ₹5.2k | −₹1.39 L | 8.4 / 203 | ₹11.3k | −₹1.50 L |
+| Base | 9.1 / 630 | ₹27.7k | −₹1.10 L | 15.7 / 1,088 | ₹60.8k | −₹90.6k |
+| Best case (unlikely) | 15.1 / 2,041 | ₹89.6k | −₹45.5k | 26.2 / 3,525 | ₹1.97 L | ₹50.7k |
+
+The best case puts every unmeasured input at its favourable end at once. It is a ceiling, not an expectation.
+
+### How the base case is built (Kochi / Bengaluru)
+
+| Step | Kochi | Bengaluru | Label |
 |---|---|---|---|
-| Low (all ranges at the low end) | <1 | ~₹1k | −₹2.4 L |
-| Mid | ~6 | ₹0.7 L | −₹1.6 L |
-| High (all ranges at the high end) | ~63 | ₹14.2 L | +₹17.1 L |
+| Organisers in the city | 110 (range 55–220) | 190 (range 100–350) | Estimate, not yet counted |
+| × share who bring their own buyers | 55% | 55% | Assumption |
+| = organisers targeted in year 1 | 60.5 | 104.5 | Assumption |
+| × conversion → onboarded in year 1 | 15% → 9.1 | 15% → 15.7 | Assumption |
+| Events per organiser a month (× seasonal factor) | 1.0 | 1.0 | Assumption; listings show a median of 1.0 event per 90 days (a floor) |
+| Tickets per event | 12 (15 seats × 80% sold) | 12 | Assumption |
+| Median ticket price | ₹1,100 (n=6, IQR ₹565–2337) | ₹1,399 (n=45, IQR ₹774–2100) | Observed (listings) |
+| Ticket value per organiser a month | ₹13.2k | ₹16.8k | Derived |
+| COFEE keeps per organiser a month | ₹527 | ₹670 | Derived (3.99%) |
+| Events / tickets on COFEE in year 1 | 53 / 630 | 91 / 1,088 | Derived |
+| Year-1 ticket value through COFEE | ₹6.93 L | ₹15.23 L | Derived |
+| Year-1 COFEE revenue | ₹27.7k | ₹60.8k | Derived |
+| Break-even organisers selling | 21.4 (35% of targeted) | 16.4 (16% of targeted) | Derived |
+| Selling at month 12 / 24 | 7.7 / 8.6 | 13.3 / 14.9 | Derived |
 
-These figures use 3% + 3% fees in Kochi + Bengaluru, from `projection_v2.csv`.
+### The fee level is where the pushback shows (base case)
 
-**Why the mid case is so small:**
-- Only about 1 in 30 organisers who could use COFEE ends up running a paid event on it: 50% reached × 20% become a lead × 30% run a first event.
-- The starting pool is small: about 300 active paid workshop organisers in the two cities combined, in the mid case.
+| Fee | COFEE keeps | Kochi year-1 revenue | Kochi break-even | Bengaluru year-1 revenue | Bengaluru break-even |
+|---|---|---|---|---|---|
+| 3% + 3% = 6% | 3.99% | ₹27.7k | 21.4 (35% of targeted) | ₹60.8k | 16.4 (16% of targeted) |
+| 2.5% + 2.5% = 5% | 3.00% | ₹20.8k | 29.7 (49% of targeted) | ₹45.7k | 22.5 (22% of targeted) |
+| 2% + 2% = 4% | 2.01% | ₹13.9k | 48.7 (80% of targeted) | ₹30.6k | 36.0 (34% of targeted) |
 
-**What decides it:** what decides the result is how many organisers COFEE can get to a first paid event, and how many keep running events after that. Neither can be researched from a desk; the small ad test and pilot are the only way to measure them.
+Lowering the fee does not win more organisers in this model, because there is no data yet on how much a lower fee lifts conversion. So a lower fee only raises the number needed: at 2% + 2%, Kochi needs about 80% of everyone targeted to be selling. The pilot can test whether a lower fee converts enough more to make up for it.
 
-**The deeper problem:** even in the mid case, monthly acquisition spend is only ~₹825 — the ₹10,000/month ops cost is 12× larger. The constraint is not funnel efficiency or ad cost: it is the small size of the addressable organiser pool (~300 in two cities). Improving the funnel does not fix this. The numbers only work at the high end of the organiser count, or by expanding to more cities.
+**The binding constraint is conversion, not market size.** Kochi base needs about 35% of targeted organisers selling every month to cover costs, against 15% assumed. Bengaluru needs about 16%. Nobody has measured that rate; the two-list count, the ₹50k ad test and the pilot do.
 
 ---
 
-## 2. Organisers found (Observed)
+## 2. Break-even first (from `model_v4.py`)
 
-| City | Organisers found | With price + date (A) | Researcher's estimate of real market | File |
-|---|---|---|---|---|
-| Kochi | 22 (~11 active in last 90 days) | 1 | Found = 10–20% of real supply | `orgs_kochi.csv` |
-| Bengaluru | 73 | 31 | ~190 active (range 100–350) | `orgs_bengaluru.csv` |
-| Delhi | 20 | 9 | No total found | `orgs_delhi.csv` |
-| Mumbai | 18 | 11 | No total found | `orgs_mumbai.csv` |
-| Hyderabad | 18 | 3 | No total found | `orgs_hyderabad.csv` |
+The break-even answers "how many organisers does COFEE need?" before asking "how many exist?"
+
+### What COFEE keeps per ticket
+
+COFEE charges 3% to the organiser (inside the ticket price) and 3% to the buyer (added on top). The 1.95% payment cost applies to the buyer's total (price + 3%):
+
+> COFEE keeps = 6.0% − (1.95% × 1.03) = **3.99% of ticket price**. At 2.5% + 2.5% it keeps 3.00%; at 2% + 2%, 2.01%.
+
+This is an input, not a constant. If CoFee Connect's real UPI cost is 0%, COFEE keeps the whole 6%.
+
+### Per-organiser economics (Kochi / Bengaluru)
+
+| Case | Events/mo | Tickets/event | Median price | Ticket value per org/mo | COFEE keeps per org/mo |
+|---|---|---|---|---|---|
+| Conservative | 0.5 | 9 | ₹1,100 / ₹1,399 | ₹4,950 / ₹6,296 | ₹198 / ₹251 |
+| Base | 1.0 | 12 | ₹1,100 / ₹1,399 | ₹13,200 / ₹16,788 | ₹527 / ₹670 |
+| Best case (unlikely) | 1.5 | 15 | ₹1,100 / ₹1,399 | ₹24,750 / ₹31,478 | ₹988 / ₹1,256 |
+
+### Break-even (including the cost of replacing organisers who stop)
+
+Break-even organisers = ₹10,000 monthly cost ÷ (COFEE keeps per organiser − drop-out × cost to win one).
+
+| Case | Kochi | Bengaluru |
+|---|---|---|
+| Conservative | not reachable | not reachable |
+| Base | 21.4 (35% of 60 targeted) | 16.4 (16% of 104 targeted) |
+| Best case (unlikely) | 10.3 (17% of 60 targeted) | 8.1 (8% of 104 targeted) |
+
+Monthly running cost: ₹10,000 (assumption). In the base case Kochi needs 35% of everyone it targets to be selling every month; the model assumes 15% convert. Bengaluru needs 16%.
+
+### Payment cost sensitivity (Kochi, base case, 3% + 3%)
+
+| Payment cost | COFEE keeps | Keeps per org/month | Break-even organisers |
+|---|---|---|---|
+| 0.00% | 6.00% | ₹792 | 13.7 |
+| 0.50% | 5.48% | ₹724 | 15.1 |
+| 1.00% | 4.97% | ₹656 | 16.8 |
+| 1.50% | 4.46% | ₹588 | 18.9 |
+| 1.95% (Cashfree list) | 3.99% | ₹527 | 21.4 |
+
+**CoFee Connect's real payment cost is the most useful internal number still missing.** If UPI costs COFEE nothing, Kochi's base break-even falls from about 21 organisers to about 14.
+
+---
+
+## 3. Organisers found (Observed)
+
+### 3A. What desk research found
+
+| City | Organisers found | With price + date (A/B) | File |
+|---|---|---|---|
+| Kochi | 22 (~11 active in last 90 days) | 7 | `orgs_kochi.csv` |
+| Bengaluru | 73 | 31 | `orgs_bengaluru.csv` |
+| Delhi | 20 | 9 | `orgs_delhi.csv` |
+| Mumbai | 18 | 11 | `orgs_mumbai.csv` |
+| Hyderabad | 18 | 3 | `orgs_hyderabad.csv` |
 
 **What the data shows:**
-1. **Web search can't see COFEE's target organisers.** These are people who sell by Instagram DM, UPI or Google Forms. Almost every row came from District, Allevents or organiser websites. The market estimates are therefore floors, and they are uncertain.
-2. **Platform supply is concentrated, not a long tail.** In every metro, most District workshops come from one or two cafe-based operators: SOL Garden Cafe (Delhi), Mixsy Club and Hitchki (Mumbai), Third Wave Coffee (Hyderabad), and an operator running ~48 formats at Social venues (Bengaluru). In Bengaluru there is about 1 organiser per 3–4 listings.
-3. **Arts and crafts dominate what is visible.** Professional and technical workshops are almost absent because they list on Luma, Meetup or their own sites, which were not searched.
+1. **Web search cannot see COFEE's target organisers.** These are people who sell by Instagram DM, UPI or Google Forms. Almost every row came from District, Allevents or organiser websites. The 22 for Kochi is a floor, not an estimate.
+2. **Platform supply is concentrated.** In every metro, most District workshops come from one or two cafe-based operators. In Bengaluru there is about 1 organiser per 3–4 listings.
+3. **Arts and crafts dominate what is visible.** Professional and technical workshops are almost absent because they list on Luma, Meetup or their own sites.
 4. **Prices** (median of rows with a price):
-   - Arts/crafts: Kochi ~₹1,300, Bengaluru ~₹1,500, Delhi ₹499–699, Mumbai ₹999–1,200, Hyderabad ₹599–899.
+   - Arts/crafts: Kochi ~₹1,300, Bengaluru ~₹1,500.
    - Bengaluru, other segments: Hobby ~₹2,500, Tech ~₹1,850.
 
-**How the Bengaluru total is estimated:**
-- **The one observed number:** 392 events listed on ohblr.in on 17 Dec.
-- **Workshops visible on platforms:** ~25% of those are workshops, giving ~30 organisers visible at once.
-- **Calculation:** 30 × 2.5 ÷ 0.4 ≈ 190 active paid organisers (range 100–350).
-- **The ×2.5 turnover over 90 days and ÷0.4 platform share are assumptions.**
+### 3B. Three groups, not six
 
-**How the Kochi total is estimated:**
-- **The observed number:** 11 organisers active in the last 90 days.
-- **The scaling:** ÷ the researcher's 10–20% coverage judgement gives 55–110 organisers. The high case of 220 allows for coverage being worse.
+Most Kochi segments have 1–5 rows. Six categories gives false precision. The model uses 3 groups:
+
+| Group | Segments included | Kochi rows | Price (label) |
+|---|---|---|---|
+| Arts + hobby | 1 Arts/crafts + 5 Hobby learning | 11 | ₹1,300 (observed median) |
+| Fitness + niche | 4 Fitness/wellness + 6 Niche experiences | 8 | ₹1,450 (assumption, thin: only Trodly ₹1,450 priced) |
+| Professional + tech | 2 Professional + 3 Software/technical | 3 | ₹600 (observed, single source: DevFest ₹399–599) |
+
+Each group carries its own events/month, seats, and price. The capture-recapture city-wide total is split across groups by their share of the list.
+
+### 3C. How the Kochi total will be estimated: capture-recapture
+
+The v2 estimate (55–220 organisers) was derived from a "10–20% coverage" guess. That guess is replaced by the **Lincoln-Petersen capture-recapture method** (Chapman correction for small samples):
+
+> Estimated total = (list A count × list B count) / overlap
+
+**How it works:**
+1. **List A:** count every paid workshop organiser found by scrolling Instagram hashtags (#kochiworkshop, #kochievents, #ernakulamworkshop) and local repost accounts, within the same 90-day window (17 Sep – 16 Dec 2026).
+2. **List B:** the 16 platform-listed organisers already in `orgs_kochi.csv` (District, Allevents, KonfHub, Viator, Trodly, MindsetMingle).
+3. **Overlap:** organisers who appear on both lists. Each organiser in `orgs_kochi.csv` now has a `source_list` column to track this.
+
+**Example:** if Instagram finds 60, platforms found 16, and 8 appear on both: estimated total = 60 × 16 / 8 = 120.
+
+**The method reports a range, not a point estimate:**
+- **Low:** Chapman-corrected estimate.
+- **High:** Chapman × 1.4 (assumption). The correction is for positive correlation: bigger, more established organisers tend to appear on both lists, which inflates the overlap and underestimates the total. The 1.3–1.5× factor is an assumption labelled as such.
+
+**Caveats:**
+- The two lists must be **independent** in who they capture. If the same organisers always appear on both Instagram and platforms, the overlap is high and the estimate is low. The correlation factor partially corrects for this.
+- The count runs **city-wide for all of Kochi**, not per category, because per-category samples (about 9 on one list) are too small. The total is split across the 3 groups by each group's share of the combined list.
+- Both lists must use the **same 90-day window** and the **same definition** of "organiser" (ran or listed a paid event in the window, price ₹300–10,000, in Kochi metro).
+- A **third list** (e.g. local event repost pages, kochi2go) can cross-check the estimate.
+
+**Template:** `capture_recapture_kochi.csv` has the structure for this count. List B is pre-filled. List A (Instagram) needs about 1 hour of manual scrolling.
+
+**How the Bengaluru total was estimated (v2, not updated):**
+- 392 events on ohblr.in on 17 Dec → ~25% workshops → ~30 organisers visible → 30 × 2.5 ÷ 0.4 ≈ 190 (range 100–350). The ×2.5 and ÷0.4 are assumptions. This is not a capture-recapture estimate and cannot be compared directly with Kochi once the two-list count is done.
 
 ---
 
-## 3. Market size: TAM and SAM (derived; every input labelled)
+## 4. Filters: from total organisers to what COFEE can serve
 
-**Formula:**
-> TAM = active organisers × events a year × paid seats per event × price
+The v2 model applied three filters to get from total organisers to the serviceable market (SAM). Two of those filters were read from missing data and have been reset to "not yet measured":
 
-> SAM = TAM × share not dependent on a platform's buyers
+| Filter | v2 value | v3 value | Why changed |
+|---|---|---|---|
+| Platform-dependent (buyers come from BMS/District) | 30–60% (assumed) | **Not yet measured** | "Listed on District" does not mean "buyers come from District." Many list on platforms and still sell mostly to their Instagram followers. Answer comes from interviews: "where did your last 3 events' buyers come from?" |
+| Outside price range (₹300–10,000) | ~0% | 0% (observed) | All Kochi rows fall within the range |
+| One-off (runs only one event a year) | 45% (from desk data) | **Not yet measured** | 15 of 22 Kochi rows are grade C with no dates. Having zero events in the data does not mean the organiser is one-off — it means the desk search did not find dates. Answer comes from interviews or grade-A/B dated rows only. |
 
-| Input | Low | Mid | High | Label |
-|---|---|---|---|---|
-| Active organisers, Kochi | 55 | 110 | 220 | Observed 11 ÷ coverage (assumption) |
-| Active organisers, Bengaluru | 100 | 190 | 350 | Section 2 estimate |
-| Events per organiser a year | 12 | 18 | 24 | Assumption. One Kochi studio (Loa Cafe) ran 6 in 6 weeks |
-| Paid seats per event | 10 | 15 | 20 | Assumption. No source showed seats sold |
-| Price | ₹1,300 Kochi / ₹1,500 Bengaluru | | | Observed medians |
-| Share not dependent on platform buyers | 40% | 55% | 70% | Assumption. Bengaluru sample is 47% own-site/unknown, but the sample is biased toward platforms |
-
-| | TAM (₹ cr a year) | SAM (₹ cr a year) |
-|---|---|---|
-| Kochi | 0.9 / **3.9** / 13.7 | 0.3 / **2.1** / 9.6 |
-| Bengaluru | 1.8 / **7.7** / 25.2 | 0.7 / **4.2** / 17.6 |
-
-Values are low / **mid** / high.
-
-**The range is wide (up to 15×), and that is the honest answer.** The two unknowns driving it are seats per event and organiser count. Interviews (seats) and a manual Instagram count (organisers) narrow it most.
-
-**Delhi, Mumbai and Hyderabad are not sized.** No source gave a total, and inventing a multiple of Bengaluru would be the arbitrary number the framework rules out.
+**Until these are measured, the model runs on the full organiser count (no filters applied) and prints a warning.** This is intentionally aggressive — it shows the ceiling, not a filtered midpoint. The interviews will narrow it.
 
 ---
 
-## 4. From SAM to COFEE: the conversion steps (benchmarks, not measured)
+## 5. Conversion funnel (benchmarks, not measured)
 
 Sources are in `funnel_benchmarks.md`. Most are vendor blogs.
 
 | Step | Low | Mid | High | Basis |
 |---|---|---|---|---|
-| SAM organisers reached by ads or referral, per year | 30% | 50% | 70% | Assumption |
-| Reached → lead | 10% | 20% | 35% | Assumption, informed by landing-page benchmarks of 1–6% of visits |
-| Lead → first paid event | 15% | 30% | 45% | In-app activation medians 37–42%, adjusted down because a paid event needs real buyers |
-| Monthly churn | 8% | 5% | 3% | SMB SaaS 3–7% a month |
+| Share of remaining pool reached per month | 3% | 5% | 7% | Assumption |
+| Reached → lead | 10% | 20% | 35% | Assumption, informed by landing-page benchmarks of 1–6% |
+| Lead → first paid event | 15% | 30% | 45% | Activation medians 37–42%, adjusted down |
+| Monthly permanent attrition | 3% | 3% | 3% | Assumption (SMB SaaS low end). v2 used 3–8%; v3 uses a flat 3% with no dormancy (see below) |
 | Cost per lead | ₹1,500 | ₹600 | ₹250 | India Meta CPL ₹150–2,000 |
-| Buyer drop-off from the 3% buyer fee | 14% | 7% | 0% | StubHub randomised trial: −14% |
-| Payment cost | 1.95% | | | Cashfree published rate. CoFee Connect's actual rate is still needed |
+| Payment cost | 1.95% | | | Cashfree published rate. CoFee Connect actual needed |
 
-**Combined, low / mid / high:** 0.5% / 3% / 11% of SAM organisers run a first paid event each year.
+### Why flat 3% churn and no dormancy
 
----
+v2 used case-varying churn (3–8%) from SaaS subscription benchmarks. That overstated attrition because workshop organisers are episodic, not subscribers: a pottery studio pauses during monsoon and returns in October.
 
-## 4B. Organiser LTV and what it means for the decision
+v3 uses a single 3% monthly rate for **permanent attrition only** (organiser tried COFEE and left for good). Seasonal variation is handled entirely by the seasonality index on ticket sales — that index already lowers GMV in monsoon months. Adding a dormancy mechanism on top would count the low season twice and introduce two new unobserved rates.
 
-Sources: derived from the funnel benchmarks (`funnel_benchmarks.md`) and pricing (`competitors.md`).
+Dormancy modelling is added only when CoFee's own event-module cohort data shows the pattern and can calibrate the rates.
 
-Numbers from `model_v2.py`, using case-specific events/year (12/18/24), seats (10/15/20), and avg price across both cities, at 3%+3% fees minus 1.95% PG.
+### The acquisition pool is finite
 
-| Case | Monthly rev/org | Expected lifetime | LTV | CAC | LTV:CAC | Payback | Annual ad spend |
-|---|---|---|---|---|---|---|---|
-| Low | ₹559 | 12.5 months | ₹6,985 | ₹10,000 | **0.7×** | 17.9 mo (exceeds lifetime) | ₹2,790 (₹232/mo) |
-| Mid | ₹1,257 | 20 months | ₹25,146 | ₹2,000 | **12.6×** | 1.6 mo | ₹9,900 (₹825/mo) |
-| High | ₹2,235 | 33 months | ₹74,508 | ₹556 | **134×** | 0.2 mo | ₹24,439 (₹2,037/mo) |
+v2 reached 1/12 of the same SAM pool every month, forever. In a city with ~100–200 organisers, the unreached pool runs out. v3 tracks the pool of not-yet-reached organisers and subtracts each month's reached organisers from it.
 
-**What this tells us:**
-- **Low case: acquisition destroys value.** LTV:CAC of 0.7× means CoFee loses ~₹3,000 on every organiser it acquires. Combined with ₹10,000/month ops, the business never breaks even.
-- **Mid case: per-organiser economics are healthy** (12.6×), but the annual ad spend is only ₹9,900 — that's how few organisers there are to acquire. There are only ~6 active organisers by month 24. Total year-2 fee income is ₹0.7L — the problem is the pool, not the unit economics.
-- **High case: everything works** — but it requires the organiser count, conversion rates, and churn to all land at the optimistic end simultaneously.
-
-### ⚠ The churn figures overstate attrition (known model bias)
-
-The 3–8% monthly churn rates are SaaS benchmarks for permanent subscription cancellations. Workshop organisers are **episodic**: a pottery studio pauses during monsoon and returns in October. The model treats this as permanent loss. It likely overstates attrition by 1.5–3×, which means:
-- Real LTV is probably **higher** than shown above.
-- Real active-organiser counts are probably **higher** than the projection shows, especially in seasonal dip months.
-- The low case may actually be closer to the mid case in practice.
-
-**Until COFEE has its own retention cohorts, all projection numbers carry this downward bias.** The correct fix is to separate permanent attrition (organiser leaves) from seasonal dormancy (organiser is between events), as described in `funnel_benchmarks.md`.
+Effect: year 1 acquisition is similar to v2, but year 2 slows as fewer new organisers remain. This is realistic and prevents the model from overstating late-period growth.
 
 ---
 
-## 5. Monthly projection, Jan 2027 – Dec 2028 (`projection_v2.csv`, `model_v2.py`)
+## 6. Monthly projection (what-if until the organiser count exists)
 
-**How each month is calculated:**
-> organisers selling × events ÷ 12 × seats × price × seasonality index for that month × (1 − buyer drop-off)
+`model_v4.py` projects 24 months for Kochi and Bengaluru, in conservative / base / best (unlikely) cases, on the estimated pools, each figure flagged "not yet counted". The month-by-month tables are in the dashboard (Monthly Projection tab), with toggles for city, case and fee. When `capture_recapture_kochi.csv` is filled in, the Kochi pool is replaced by the two-list count automatically.
 
-- **Fee income** = that GMV × 6%, minus the payment cost.
-- **Spending** = leads × cost per lead + ₹10,000 a month for support and admin (assumption).
-- **Acquisition pace:** the same in year 2 as in year 1.
-
-**Seasonality (Kochi, average of the six segments):**
+**Seasonality (Kochi, average of 6 segments, all low confidence):**
 
 | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1.18 | 1.14 | 0.94 | 0.95 | 1.03 | 0.91 | 0.85 | 0.87 | 0.94 | 1.01 | 1.10 | 1.10 |
 
-- **Busiest:** Jan–Feb (New Year, before the financial year ends) and Nov–Dec (festivals and holidays).
-- **Quietest:** Jun–Aug (monsoon) and March (exams and financial year close).
-- **Confidence: low.** The index is built from calendar drivers only. No listing archive or Google Trends series could be fetched. See `seasonality.md`.
-
-**When money arrives:** fees are collected at checkout, so income lands in the month tickets sell.
-
-**Mid case, year 1:** ~0.4 organisers selling in January rising to ~3.8 in December. Fee income goes from ~₹600 to ~₹4,800 a month, against ~₹10,800 of spending, so every month is a loss.
-
-**High case:** profitable from month 2 at 3% + 3%, because almost all the cost is fixed and leads are cheap.
-
-**2.5% all-in pricing (no buyer fee):**
-- What COFEE keeps after the 1.95% payment cost is about 0.5% of ticket sales.
-- It breaks even nowhere, unless CoFee Connect's real UPI cost is close to zero.
-- **The CoFee Connect rate card is the most useful single number still missing.**
+Applied to the number of events each organiser runs that month, so winter months (Nov–Feb, average 1.13) carry about 27% more events than monsoon months (Jun–Sep, average 0.89). No dormancy applied to organisers.
 
 ---
 
-## 6. Competitors and price (`competitors.md`)
+## 7. Competitors and price (`competitors.md`)
 
 | What the organiser pays for | Typical all-in fee | Examples |
 |---|---|---|
@@ -186,26 +242,32 @@ The 3–8% monthly churn rates are SaaS benchmarks for permanent subscription ca
 
 ---
 
-## 7. Hypotheses after week 1
+## 8. Hypotheses after week 1
 
 | Hypothesis | Status | Why |
 |---|---|---|
-| H1 Enough organisers | **Partly validated, borderline** | ~150–300 active in Kochi + Bengaluru (mid). The framework's floor of 150 is met only in the mid case. **But even 300 organisers is a small pool: the model produces only ~6 active organisers at month 24 in the mid case. The market size, not the funnel, is the binding constraint.** |
+| H1 Enough organisers | **Not yet measured** | Kochi 55–220 and Bengaluru 100–350 are estimates until the two-list count. Base break-even: about 21 selling in Kochi (35% of targeted), 16 in Bengaluru (16%). |
 | H2 Real problem | **Not yet tested** | Needs interviews |
 | H3 Would adopt | **Not yet tested** | Needs pilot |
-| H4 3% + 3% works | **At risk** | 2.5–3× payment-page prices for admin-only value. The buyer fee adds friction vs. free alternatives (UPI, Razorpay). Note: the StubHub 14% figure measures the cost of *fee transparency*, not the cost of *adding a fee* (see `funnel_benchmarks.md` row 6). The real buyer drop-off from a 3% surcharge vs. no surcharge is unknown. |
-| H5 Digital acquisition | **Not yet tested** | Per-organiser payback is 1.7 months (mid) to 12.7 months (low). LTV:CAC is 12× (mid) to 1.0× (low). The mid case per-organiser economics are healthy, but total acquisition spend is tiny (~₹10k/year) because the market is small — there simply aren't enough organisers to acquire. |
-| H6 2.5% all-in pricing | **Disproved on desk evidence** | At 2.5% all-in with 1.95% PG cost, COFEE keeps ~0.55% of GMV. The projection shows this never breaks even in any case. Unless CoFee Connect's UPI cost is near zero, this pricing is eliminated. |
+| H4 3% + 3% works | **At risk** | 2.5–3× payment-page prices for admin-only value. The buyer fee adds friction vs. free alternatives (UPI, Razorpay). The StubHub 14% figure measures the cost of *fee transparency*, not the cost of *adding a fee*. The real buyer drop-off from a 3% surcharge is unknown. |
+| H5 Digital acquisition | **Not yet tested** | The cost to win an organiser (₹2,000 base) is earned back in about 4 months. The constraint is how many convert, not the cost of each. |
+| H6 Lower fee (4–5% total) | **At risk** | At 2% + 2% COFEE keeps 2.01%, and Kochi's base break-even rises to about 49 organisers (80% of targeted). Works only if a lower fee converts far more organisers. |
 
 ---
 
-## 8. What would change the answer, cheapest first
+## 9. What would change the answer (order of work)
 
-1. **CoFee Connect rate card for UPI and cards.** One internal email. This decides whether 2–2.5% pricing can work. It also decides whether the 2.5% all-in scenario (currently dead) can be revived.
-2. **CoFee's own event-module data:** events, seats sold and repeat rate by month. This gives real seats per event, seasonality, and — critically — the split between permanent attrition and seasonal dormancy (which the current model conflates as "churn"). This single dataset could move the low case toward the mid case.
-3. **Manual Instagram count:** 1 hour per segment in Kochi. This is the **highest-leverage research action** because the binding constraint is market size, not cost or conversion. If the real organiser count is 2–3× what desk research found (plausible, since DM+UPI organisers are invisible to web search), the mid case improves significantly.
-4. **20 organiser interviews:** this gives seats, current costs, the problem, and whether they will run a pilot event. **Ask explicitly about their monthly/seasonal rhythm** — this replaces the SaaS churn assumption with real episodic-usage data.
-5. **₹50k Meta lead-ads test over 2–4 weeks:** this gives the real cost per lead and lead → first-event rate. Note: this test matters less than items 1–4 because the model's ad spend is tiny (~₹10k/year in the mid case). The test is still worth running to validate that digital acquisition works at all, but it cannot fix a market-size problem.
+1. **CoFee Connect's payment-cost rate card.** One internal email. This fixes what COFEE keeps per ticket. At 0% payment cost, Kochi's base break-even drops from about 21 to about 14 organisers. Also decides whether a lower total fee (4–5%) is workable.
+
+2. **CoFee's own event-module data.** Events, seats sold, and repeat rate by month. Gives real seats per event (the biggest unknown after organiser count), the monthly pattern, and actual retention. This single dataset could move the low case toward the mid case.
+
+3. **The two-list count for Kochi.** Instagram hashtag scroll (about 1 hour per group) + existing platform list → capture-recapture range. Template in `capture_recapture_kochi.csv`. This unblocks the projection.
+
+4. **20 organiser interviews.** Gives events/month, seats, current costs, the problem, and the two filters still unmeasured (platform-dependent share, one-off share). Ask: "where did your last 3 events' buyers come from?" and "how many paid seats did you fill?"
+
+5. **₹50k Meta lead-ads test over 2–4 weeks.** Gives real CPL and lead → first-event rate. Worth running to validate digital acquisition works at all, but cannot fix a market-size problem.
+
+6. **Only then, the full 24-month projection.** Same model structure (`model_v3.py`), with each assumption swapped for a measured number as it arrives.
 
 ---
 
@@ -213,9 +275,12 @@ The 3–8% monthly churn rates are SaaS benchmarks for permanent subscription ca
 
 | File | Contents |
 |---|---|
-| `orgs_*.csv` + `*_notes.md` | Organiser databases, one row per organiser, with source URLs |
+| `orgs_*.csv` + `*_notes.md` | Organiser databases, one row per organiser, with source URLs. `orgs_kochi.csv` has a `source_list` column for capture-recapture. |
+| `capture_recapture_kochi.csv` | Template for the two-list count. List B pre-filled, list A blank. |
 | `competitors.csv` / `.md` | 22 tools, fees with source and published/reported label |
 | `seasonality.csv` / `.md` | Index for 5 cities × 6 segments × 12 months, with confidence |
 | `funnel_benchmarks.md` | Conversion, ad cost, churn, payment cost, buyer-fee evidence |
-| `model_v2.py` | Every assumption at the top. Change and re-run |
-| `projection_v2.csv` | 24 months × 3 cases × 2 pricings |
+| `model_v2.py` | Previous model (Kochi + Bengaluru, guessed counts, infinite pool). Kept for comparison. |
+| `model_v3.py` | Current model (Kochi only, capture-recapture, finite pool, 3 groups, break-even first). |
+| `projection_v2.csv` | v2 output: 24 months × 3 cases × 2 pricings |
+| `projection_v3.csv` | v3 output: created when the Kochi organiser count is filled in |

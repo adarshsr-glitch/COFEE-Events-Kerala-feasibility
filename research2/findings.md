@@ -5,7 +5,7 @@
 - **Bengaluru:** desk sample, projected with the same model; its organiser pool is flagged "not yet counted".
 - **Delhi, Mumbai and Hyderabad:** sample only, no sizing.
 - **Acquisition:** no sales team; digital only.
-- **Method:** follows `../research-framework.md`. The single model is `model_v4.py` (builds on v3); it also feeds the dashboard in `../cofee-skill-events/dashboard.html`.
+- **Method:** follows `../research-framework.md`. The single model is `model_v6.py` (format-based volume model, builds on v5); it also feeds the dashboard in `../cofee-skill-events/dashboard.html`.
 
 **Status of the evidence:**
 - **Desk research only.** No interviews, ad test or pilot have been run yet.
@@ -59,6 +59,62 @@ The best case puts every unmeasured input at its favourable end at once. It is a
 Lowering the fee does not win more organisers in this model, because there is no data yet on how much a lower fee lifts conversion. So a lower fee only raises the number needed: at 2% + 2%, Kochi needs about 80% of everyone targeted to be selling. The pilot can test whether a lower fee converts enough more to make up for it.
 
 **The binding constraint is conversion, not market size.** Kochi base needs about 35% of targeted organisers selling every month to cover costs, against 15% assumed. Bengaluru needs about 16%. Nobody has measured that rate; the two-list count, the ₹50k ad test and the pilot do.
+
+---
+
+## 1B. v6 Volume Model — Format-Based Projections (from `model_v6.py`)
+
+### Why v6?
+
+v5 assigned one average venue size per price band. The low band (under ₹500) got 50 seats × 65% sold = **32 tickets/event**. But the listings show two distinct animals at ₹200–499: a 15-seat pottery class and a NYE party at Kaloor Exhibition Ground with "thousands expected." Averaging them into 32 wipes out exactly the mass-entry events where volume lives. v6 splits each band into 2–3 event **formats**, each with its own ticket count, share of events, and (in the volume-led scenario) its own conversion and open-share assumptions.
+
+### The 7 event formats
+
+| Band | Format | Tix/event (con/base/best) | Evidence |
+|---|---|---|---|
+| **Low** (< ₹500) | Small room | 20 / 40 / 60 | Pottery, cooking, small meetups |
+| | Mass entry | 500 / 1,500 / 3,000 | NYE, circus, food fests, college |
+| **Mid** (₹500–₹1,499) | Workshop | 10 / 15 / 25 | Multi-day courses, creative labs |
+| | Show / performance | 80 / 150 / 300 | Theatre, stand-up, concerts |
+| | Run / race | 300 / 800 / 1,500 | Marathons, triathlons, runs |
+| **High** (₹1,500+) | Concert / party | 300 / 800 / 1,500 | Big concerts, premium DJ, galas |
+| | Conference | 100 / 300 / 600 | Tech summits, industry events |
+
+Ticket counts are **Assumption** — the single biggest sensitivity. R2 (venue-capacity data) has not been done.
+
+### Two scenarios
+
+- **V5 Cautious:** uniform conversion (12–20%) and open-share (40–65%) per band, same as v5 logic, just with format-level ticket counts. Reproduces v5 Bengaluru base Y1 ≈ ₹83k when forced to single-format-per-band.
+- **Volume-led:** per-format conversion and open share that target mass-entry and race organisers first (open share up to 55–65%, conversion 20%). This is the aggressive scenario.
+
+### Results at 3% + 3% = 6% (COFEE keeps 3.99%)
+
+| Metric | Kochi Cautious | Kochi Volume-led | Bengaluru Cautious | Bengaluru Volume-led |
+|---|---|---|---|---|
+| **Y1 Revenue** | ₹1.84 L | ₹1.39 L | ₹3.67 L | ₹2.75 L |
+| **Y1 Cost** | ₹2.00 L | ₹2.02 L | ₹2.21 L | ₹2.24 L |
+| **Y1 P&L** | −₹16.0k | −₹63.3k | +₹1.46 L | +₹51.6k |
+| Tickets Y1 | 6,929 | 5,261 | 13,756 | 10,424 |
+| Break-even conv. | 2% of 74 | 2% of 77 | 1% of 148 | 1% of 153 |
+
+Cautious actually produces *more* revenue because uniform conversion means every format gets the same 15% rate, so even low-share formats contribute meaningfully. Volume-led focuses on fewer formats at higher conversion, but the formats with the highest ticket counts (mass entry, races) make up a tiny share of organiser pool — so more conversions from a small base ≈ fewer total onboarded organisers.
+
+**Key insight: Bengaluru breaks even in year 1 under both scenarios.** Kochi does not (small pool, same fixed costs).
+
+### Hard ceiling
+
+COFEE keeps **₹16 per ₹400 ticket** (3.99%). If 100% of Kerala's ~₹30 cr switchable market flowed through COFEE, that is ~₹1.2 cr in revenue. The base case asks for ₹1.39–1.84 L, which is **0.5–5% of each category's annual market** — well under the 25% red-flag threshold.
+
+The best case pushes Theatre + Fort Kochi shows above 50% — clearly unreachable, but that's what ceiling checks are for: surface the impossible before anyone believes it.
+
+### UPI sensitivity
+
+If CoFee Connect pays **0% on UPI** and 70% of payments are UPI:
+- Effective PG cost: 1.95% × 30% = 0.585%
+- COFEE keeps: **5.40%** (up from 3.99%)
+- This raises revenue ~35% and dramatically lowers break-even
+
+This is the single biggest unknown input. One internal email settles it.
 
 ---
 
@@ -281,6 +337,8 @@ Applied to the number of events each organiser runs that month, so winter months
 | `seasonality.csv` / `.md` | Index for 5 cities × 6 segments × 12 months, with confidence |
 | `funnel_benchmarks.md` | Conversion, ad cost, churn, payment cost, buyer-fee evidence |
 | `model_v2.py` | Previous model (Kochi + Bengaluru, guessed counts, infinite pool). Kept for comparison. |
-| `model_v3.py` | Current model (Kochi only, capture-recapture, finite pool, 3 groups, break-even first). |
+| `model_v3.py` | Intermediate model (Kochi only, capture-recapture, finite pool, 3 groups, break-even first). |
+| `model_v5.py` | Band-level model (Kochi + Bengaluru, 3 bands, single capacity per band). |
+| `model_v6.py` | **Current model.** Format-based volume model: 3 bands × 7 formats, two scenarios (cautious/volume-led), UPI toggle, ceiling check. Outputs `bottomup_v6.json`. |
 | `projection_v2.csv` | v2 output: 24 months × 3 cases × 2 pricings |
 | `projection_v3.csv` | v3 output: created when the Kochi organiser count is filled in |
